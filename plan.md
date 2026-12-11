@@ -452,6 +452,28 @@ make
 
 ---
 
+## TODO
+
+### 翻訳
+
+- [ ] 日本語を直書きしている箇所を `JP_TEXT` 化する（現状は英語版でも日本語が表示される）
+  - `Source_Files/CSeries/csalerts.mm` - macOS のエラーダイアログ、シナリオ選択パネル
+  - `Source_Files/Misc/Statistics.cpp` - 統計情報アップロード中のダイアログ
+  - `Source_Files/Network/Metaserver/metaserver_dialogs.cpp` - 更新案内、メタサーバーに登録するゲーム名など
+  - `Source_Files/Network/network_dialog_widgets_sdl.cpp` - ゲーム一覧の「（募集中）」表記
+- [ ] 上流で新しく追加された UI の翻訳（インターフェースサイズ、ゲーム内設定、RETURN TO GAME / QUIT TO DESKTOP など）
+- [ ] Steam ワークショップのアップロード画面の翻訳（`interface.cpp`）
+
+### ビルド・動作確認
+
+- [ ] ゲームデータを使った日本語表示の確認（ターミナル画面、ダイアログ、HUD）
+- [ ] Windows ビルドの確認（`build-windows.ps1`、`VisualStudio/Japanese.props`）
+- [ ] 英語版（`ENABLE_JAPANESE` 未定義）のビルド修正 - `FontHandler.cpp` の `next_utf8` が未定義
+- [ ] Xcode プロジェクトの macOS デプロイメントターゲット（10.13）を Xcode 26 以降の下限（12.0）に合わせるか検討
+  （現状は `build-macos.sh` でコマンドラインから上書き）
+
+---
+
 ## 参考情報
 
 - **上流リポジトリ:** https://github.com/Aleph-One-Marathon/alephone
