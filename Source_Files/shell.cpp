@@ -248,9 +248,9 @@ void initialize_application(void)
 	{
 		const char *sdl_err = SDL_GetError();
 		if (sdl_err)
-			fprintf(stderr, "Couldn't initialize SDL (%s)\n", sdl_err);
+			fprintf(stderr, JP_TEXT("Couldn't initialize SDL (%s)\n", "SDLの初期化ができませんでした。(%s)\n"), sdl_err);
 		else
-			fprintf(stderr, "Couldn't initialize SDL\n");
+			fprintf(stderr, JP_TEXT("Couldn't initialize SDL\n", "SDLの初期化ができませんでした。\n"));
 		exit(1);
 	}
 #if defined(HAVE_SDL_IMAGE)
@@ -530,7 +530,7 @@ void initialize_application(void)
 		if (scen.length())
 			scen.erase(std::remove_if(scen.begin(), scen.end(), char_is_not_filesafe), scen.end());
 		if (!scen.length())
-			scen = "Unknown";
+			scen = JP_TEXT("Unknown", "不明");
 		quick_saves_dir += scen;
 		quick_saves_dir.MakeDirectory();
 	}
@@ -633,7 +633,7 @@ short get_level_number_from_user(void)
 	if (!get_entry_points(levels, AllPlayableLevels)) {
 		entry_point dummy;
 		dummy.level_number = 0;
-		strcpy(dummy.level_name, "Untitled Level");
+		strcpy(dummy.level_name, JP_TEXT("Untitled Level", "名称未設定レベル"));
 		levels.push_back(dummy);
 	}
 
@@ -664,22 +664,22 @@ short get_level_number_from_user(void)
 		placer->dual_add(new w_static_text("Before proceeding any further, you"), d);
 		placer->dual_add(new w_static_text ("must take the oath of the vidmaster:"), d);
 		placer->add(new w_spacer(), true);
-		placer->dual_add(new w_static_text("\xd2I pledge to punch all switches,"), d);
-		placer->dual_add(new w_static_text("to never shoot where I could use grenades,"), d);
-		placer->dual_add(new w_static_text("to admit the existence of no level"), d);
-		placer->dual_add(new w_static_text("except Total Carnage,"), d);
-		placer->dual_add(new w_static_text("to never use Caps Lock as my \xd4run\xd5 key,"), d);
-		placer->dual_add(new w_static_text("and to never, ever, leave a single Bob alive.\xd3"), d);
+		placer->dual_add(new w_static_text(JP_TEXT("\xd2I pledge to punch all switches,", "『宣誓、")), d);
+		placer->dual_add(new w_static_text(JP_TEXT("to never shoot where I could use grenades,", "全てのスイッチを拳で殴ってオンにし、")), d);
+		placer->dual_add(new w_static_text(JP_TEXT("to admit the existence of no level", "グレネードを使える場所でも決して発射せず、")), d);
+		placer->dual_add(new w_static_text(JP_TEXT("except Total Carnage,", "最高難易度「虐殺」以外で遊ばず、")), d);
+		placer->dual_add(new w_static_text(JP_TEXT("to never use Caps Lock as my \xd4run\xd5 key,", "Caps Loockを「走る」キーとしては決して使わず、")), d);
+		placer->dual_add(new w_static_text(JP_TEXT("and to never, ever, leave a single Bob alive.\xd3", "そして、一人残らずボブ市民を皆殺しにしまーす。』")), d);
 	}
 
 	placer->add(new w_spacer(), true);
-	placer->dual_add(new w_static_text("Start at level:"), d);
+	placer->dual_add(new w_static_text(JP_TEXT("Start at level:", "開始レベル：")), d);
 
 	w_levels *level_w = new w_levels(levels, &d);
 	level_w->set_offset(vidmasterLevelOffset);
 	placer->dual_add(level_w, d);
 	placer->add(new w_spacer(), true);
-	placer->dual_add(new w_button("CANCEL", dialog_cancel, &d), d);
+	placer->dual_add(new w_button(JP_TEXT("CANCEL", "キャンセル"), dialog_cancel, &d), d);
 
 	d.activate_widget(level_w);
 	d.set_widget_placer(placer);

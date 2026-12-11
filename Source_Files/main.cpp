@@ -1,3 +1,4 @@
+#include "cseries.h"
 #include "shell_options.h"
 #include "shell.h"
 #include "csstrings.h"
@@ -16,19 +17,19 @@ int main(int argc, char** argv)
 		"TCP/IP networking by Woody Zenfell\n"
 		"SDL port by Christian Bauer <Christian.Bauer@uni-mainz.de>\n"
 #if defined(__MACH__) && defined(__APPLE__)
-		"Mac OS X/SDL version by Chris Lovell, Alexander Strange, and Woody Zenfell\n"
+		JP_TEXT("Mac OS X/SDL version by Chris Lovell, Alexander Strange, and Woody Zenfell\n", "Mac OS X/SDLバージョンは、Chris Lovell, Alexander Strange, and Woody Zenfell氏らによって作られました。\n")
 #endif
-		"\nThis is free software with ABSOLUTELY NO WARRANTY.\n"
-		"You are welcome to redistribute it under certain conditions.\n"
-		"For details, see the file COPYING.\n"
+		JP_TEXT("\nThis is free software with ABSOLUTELY NO WARRANTY.\n", "\nこのプログラムは有用であることを願って頒布されますが、*全くの無保証 *です。\n")
+		JP_TEXT("You are welcome to redistribute it under certain conditions.\n", "商業可能性の保証や特定目的への適合性は、言外に示されたものも 含め、全く存在しません。\n")
+		JP_TEXT("For details, see the file COPYING.\n", "詳しくはGNU 一般公衆利用許諾書をご覧ください。\n")
 #if defined(__WIN32__)
 		// Windows is statically linked against SDL, so we have to include this:
-		"\nSimple DirectMedia Layer (SDL) Library included under the terms of the\n"
-		"GNU Library General Public License.\n"
-		"For details, see the file COPYING.SDL.\n"
+		JP_TEXT("\nSimple DirectMedia Layer (SDL) Library included under the terms of the\n", "\nSimple DirectMedia Layer (SDL) ライブラリは、\n")
+		JP_TEXT("GNU Library General Public License.\n", "GNU 一般公衆利用許諾書によってライセンスされています。\n")
+		JP_TEXT("For details, see the file COPYING.SDL.\n", "詳細については、COPYING.SDLを参考にしてください。\n")
 #endif
 #if !defined(DISABLE_NETWORKING)
-		"\nBuilt with network play enabled.\n"
+		JP_TEXT("\nBuilt with network play enabled.\n", "\nこのビルドは、ネットワークプレイが有効です。\n")
 #endif
 		, app_name_version, A1_HOMEPAGE_URL
 	);
@@ -54,7 +55,7 @@ int main(int argc, char** argv)
 	catch (std::exception& e) {
 		try
 		{
-			logFatal("Unhandled exception: %s", e.what());
+			logFatal(JP_TEXT("Unhandled exception: %s", "捕捉されなかった例外が発生しました：%s"), e.what());
 		}
 		catch (...)
 		{
@@ -64,7 +65,7 @@ int main(int argc, char** argv)
 	catch (...) {
 		try
 		{
-			logFatal("Unknown exception");
+			logFatal(JP_TEXT("Unknown exception", "例外が発生しました。"));
 		}
 		catch (...)
 		{

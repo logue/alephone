@@ -612,6 +612,28 @@ while (*start) {
 - **vcpkg.json**: 上流版を採用し、`boost-locale` と `libiconv` を再追加
 - **Marathon1-3 / Steam の Info.plist**: 上流版を採用
 
+### 2026年12月12日 - UI翻訳の復元
+
+2026年1月のマージで上流版に置き換えられ失われていた日本語UI文字列を、旧 `master`（2019年版）から復元。
+
+- 新マクロ `JP_TEXT("English", "日本語")`（`cseries.h`）: ENABLE_JAPANESE 時のみ日本語リテラルに展開。
+  英語ビルドは上流と同一の文字列になり、上流マージ時のコンフリクトも行単位で済む
+- 旧版の差分（基準: 上流 1.4 `0812dca6` → `master`）から英日ペアを機械抽出し、現行ソースの同一リテラルを置換
+  （約590箇所: preferences.cpp, preference_dialogs.cpp, sdl_widgets.cpp, network_dialogs.cpp, shell_options.cpp,
+  FileHandler.cpp, csalerts_sdl.cpp, preprocess_map_sdl.cpp, preferences_widgets_sdl.cpp, main.cpp, interface.cpp）
+- `DefaultStringSets.cpp`: 日本語テーブルを `DefaultStringSets_ja.h` に分離し `#ifdef ENABLE_JAPANESE` で切替。
+  ファイル名テーブル（STR# 129）は上流の値を維持（旧版の Shapes.shpA 等はデータ検出に影響するため）
+- About画面の「日本語化」タブ（スタッフ一覧）を復元
+- 上流で新たに追加された文字列（Steamアップロード、リモートハブ接続など）は新規翻訳
+- `InfoTree.cpp`: JP用の Shift_JIS 変換を `#ifdef ENABLE_JAPANESE` で保護し、
+  `put_attr_cstr` が `put()` を呼んでいた不具合（プレイヤー名が属性として保存されない）を `put_attr()` に修正
+
+#### 未翻訳・要確認
+
+- 上流で新規追加されたUI（インターフェースサイズ、ゲーム内設定、RETURN TO GAME 等）は英語のまま
+- 旧版にあったが現行コードで削除・変更された文字列（OpenGL詳細設定の一部、マイク設定など）は対象外
+- 英語ビルド: FontHandler.cpp の `next_utf8` が未定義でビルド不可（既存の問題、未対応）
+
 ---
 
 _最終更新: 2026年12月12日_

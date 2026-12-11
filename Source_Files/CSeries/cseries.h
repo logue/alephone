@@ -113,4 +113,12 @@ const int kFontIDCourier = 22;
 #include "converter.h"
 #endif
 
+// UI text for the Japanese build. Expands to one of two string literals, so
+// it can be used anywhere a literal can (including static initializers).
+#ifdef ENABLE_JAPANESE
+#define JP_TEXT(en, ja) ja
+#else
+#define JP_TEXT(en, ja) en
+#endif
+
 #endif

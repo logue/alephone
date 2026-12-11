@@ -768,7 +768,7 @@ void w_select_button::place(const SDL_Rect &r, placement_flags flags)
 // if no valid labels, returns -1 when asked for selection
 // draw(), get_selection() check num_labels directly instead of trying to keep selection set at -1
 
-static const char* sNoValidOptionsString = "(no valid options)"; // XXX should be moved outside compiled code e.g. to MML
+static const char* sNoValidOptionsString = JP_TEXT("(no valid options)", "（無効なオプション）"); // XXX should be moved outside compiled code e.g. to MML
 
 w_select::w_select(size_t s, const char **l) : widget(LABEL_WIDGET), labels(l), we_own_labels(false), selection(s), selection_changed_callback(NULL), utf8(false)
 {
@@ -1103,7 +1103,7 @@ void w_color_picker::click(int, int)
 	dialog d;
 	
 	vertical_placer *placer = new vertical_placer;
-	placer->dual_add(new w_title("CHOOSE A COLOR"), d);
+	placer->dual_add(new w_title(JP_TEXT("CHOOSE A COLOR", "色を選択")), d);
 	placer->add(new w_spacer(), true);
 
 	w_color_block *color_block = new w_color_block(&m_color);
@@ -1113,22 +1113,22 @@ void w_color_picker::click(int, int)
 	table->col_flags(0, placeable::kAlignRight);
 
 	w_percentage_slider *red_w = new w_percentage_slider(16, m_color.red >> 12);
-	table->dual_add(red_w->label("Red"), d);
+	table->dual_add(red_w->label(JP_TEXT("Red", "赤")), d);
 	table->dual_add(red_w, d);
 
 	w_percentage_slider *green_w = new w_percentage_slider(16, m_color.green >> 12);
-	table->dual_add(green_w->label("Green"), d);
+	table->dual_add(green_w->label(JP_TEXT("Green", "緑")), d);
 	table->dual_add(green_w, d);
 
 	w_percentage_slider *blue_w = new w_percentage_slider(16, m_color.blue >> 12);
-	table->dual_add(blue_w->label("Blue"), d);
+	table->dual_add(blue_w->label(JP_TEXT("Blue", "青")), d);
 	table->dual_add(blue_w, d);
 
 	placer->add(table, true);
 	placer->add(new w_spacer(), true);
 	
 	horizontal_placer *button_placer = new horizontal_placer;
-	button_placer->dual_add(new w_button("CANCEL", dialog_cancel, &d), d);
+	button_placer->dual_add(new w_button(JP_TEXT("CANCEL", "キャンセル"), dialog_cancel, &d), d);
 	button_placer->dual_add(new w_button("OK", dialog_ok, &d), d);
 	
 	placer->add(button_placer, true);
@@ -1498,8 +1498,8 @@ void w_password_entry::draw(SDL_Surface *s) const
  *  Key name widget
  */
 
-static const std::vector<std::string> WAITING_TEXT = { "waiting for key", "waiting for button", "waiting for button" };
-static const std::vector<std::string> UNBOUND_TEXT = { "none", "none", "none" };
+static const std::vector<std::string> WAITING_TEXT = { JP_TEXT("waiting for key", "キー入力待ち"), JP_TEXT("waiting for button", "ボタン入力待ち"), JP_TEXT("waiting for button", "ボタン入力待ち") };
+static const std::vector<std::string> UNBOUND_TEXT = { JP_TEXT("none", "なし"), JP_TEXT("none", "なし"), JP_TEXT("none", "なし") };
 
 w_key::w_key(SDL_Scancode key, w_key::Type event_type) : widget(LABEL_WIDGET), binding(false), event_type(event_type)
 {
@@ -1521,31 +1521,31 @@ void w_key::place(const SDL_Rect& r, placement_flags flags)
 		
 // ZZZ: we provide phony key names for the phony keys used for mouse buttons.
 static const char* sMouseButtonKeyName[NUM_SDL_MOUSE_BUTTONS] = {
-        "Mouse Left",
-        "Mouse Middle",
-        "Mouse Right",
-        "Mouse X1",
-        "Mouse X2",
-        "Mouse Scroll Up",
-        "Mouse Scroll Down"
+        JP_TEXT("Mouse Left", "左クリック"),
+        JP_TEXT("Mouse Middle", "中央クリック"),
+        JP_TEXT("Mouse Right", "右クリック"),
+        JP_TEXT("Mouse X1", "進むボタン"),
+        JP_TEXT("Mouse X2", "戻るボタン"),
+        JP_TEXT("Mouse Scroll Up", "ホイールアップ"),
+        JP_TEXT("Mouse Scroll Down", "ホイールダウン")
 };
 
 static const char* get_joystick_button_key_name(int offset)
 {
 	static_assert(SDL_CONTROLLER_BUTTON_MAX <= 21 &&
 				  SDL_CONTROLLER_AXIS_MAX <= 12,
-				  "SDL changed the number of buttons/axes again!");
+				  JP_TEXT("SDL changed the number of buttons/axes again!", "SDLはボタン/軸の数を再び変更しました！"));
 
 	static const char* buttons[] = {
-		"A", "B", "X", "Y", "Back", "Guide", "Start",
-		"LS", "RS", "LB", "RB", "Up", "Down", "Left", "Right",
+		JP_TEXT("A", "A（×）"), JP_TEXT("B", "B（○）"), JP_TEXT("X", "X（□）"), JP_TEXT("Y", "Y（△）"), JP_TEXT("Back", "Back（Share）"), JP_TEXT("Guide", "Guide（PS）"), "Start",
+		JP_TEXT("LS", "左スティック"), JP_TEXT("RS", "右スティック"), JP_TEXT("LB", "Lボタン"), JP_TEXT("RB", "Rボタン"), "Up", "Down", "Left", "Right",
 		// new in SDL 2.0.14
-		"Misc", "Paddle 1", "Paddle 2", "Paddle 3", "Paddle 4", "TP Button",
+		JP_TEXT("Misc", "その他"), JP_TEXT("Paddle 1", "パドル1"), JP_TEXT("Paddle 2", "パドル 2"), JP_TEXT("Paddle 3", "パドル3"), JP_TEXT("Paddle 4", "パドル4"), JP_TEXT("TP Button", "タッチパットボタン"),
 	};
 
 	static const char* axes[] = {
-		"LS Right", "LS Down", "RS Right", "RS Down", "LT", "RT",
-		"LS Left", "LS Up", "RS Left", "RS Up", "LT Neg", "RT Neg"
+		JP_TEXT("LS Right", "左スティック→"), JP_TEXT("LS Down", "左スティック↓"), JP_TEXT("RS Right", "右スティック→"), JP_TEXT("RS Down", "右スティック↓"), JP_TEXT("LT", "Lトリガー"), JP_TEXT("RT", "Rトリガー"),
+		JP_TEXT("LS Left", "左スティック←"), JP_TEXT("LS Up", "左スティック↑"), JP_TEXT("RS Left", "右スティック←"), JP_TEXT("RS Up", "右スティック↑"), JP_TEXT("LT Neg", "Lトリガー反転"), JP_TEXT("RT Neg", "Rトリガー反転")
 	};
 
 	if (offset < SDL_CONTROLLER_BUTTON_MAX)
@@ -2381,7 +2381,7 @@ void w_select_popup::gotSelected ()
 }
 
 
-const char* const sFileChooserInvalidFileString = "(no valid selection)";
+const char* const sFileChooserInvalidFileString = JP_TEXT("(no valid selection)", "（無効な選択）");
 
 w_file_chooser::w_file_chooser(const char* inDialogPrompt, Typecode inTypecode)
 	: w_select_button("", std::bind(&w_file_chooser::proc, this), nullptr, true), typecode(inTypecode)
@@ -2543,16 +2543,16 @@ void w_games_in_room::draw_item(const GameListMessage::GameListEntry& item, SDL_
 		{
 			if (item.minutes_remaining() == 1)
 			{
-				time_or_ping << "~1 Minute";
+				time_or_ping << JP_TEXT("~1 Minute", "1分未満");
 			}
 			else
 			{
-				time_or_ping << item.minutes_remaining() << " Minutes";
+				time_or_ping << item.minutes_remaining() << JP_TEXT(" Minutes", "分");
 			}
 		}
 		else
 		{
-			time_or_ping << "Untimed";
+			time_or_ping << JP_TEXT("Untimed", "無制限");
 		}
 	}
 	else if (item.m_description.m_latency != UINT16_MAX)
@@ -2579,7 +2579,7 @@ void w_games_in_room::draw_item(const GameListMessage::GameListEntry& item, SDL_
 		game_and_map << "|i" << item.m_description.m_scenarioName;
 		if (item.m_description.m_scenarioVersion != "")
 		{
-			game_and_map << ", Version " << item.m_description.m_scenarioVersion;
+			game_and_map << JP_TEXT(", Version ", ", バージョン ") << item.m_description.m_scenarioVersion;
 		}
 	} 
 	else
@@ -2601,11 +2601,11 @@ void w_games_in_room::draw_item(const GameListMessage::GameListEntry& item, SDL_
 	{
 		if (item.m_description.m_numPlayers == 1)
 		{
-			game_settings << "1 Player";
+			game_settings << JP_TEXT("1 Player", "1プレイヤー");
 		}
 		else
 		{
-			game_settings << static_cast<uint16>(item.m_description.m_numPlayers) << " Players";
+			game_settings << static_cast<uint16>(item.m_description.m_numPlayers) << JP_TEXT(" Players", "プレイヤー");
 		}
 	}
 	else
@@ -2613,19 +2613,19 @@ void w_games_in_room::draw_item(const GameListMessage::GameListEntry& item, SDL_
 		game_settings << static_cast<uint16>(item.m_description.m_numPlayers)
 			      << "/"
 			      << item.m_description.m_maxPlayers
-			      << " Players";
+			      << JP_TEXT(" Players", "プレイヤー");
 	}
 
 	if (item.m_description.m_timeLimit && !(item.m_description.m_timeLimit == INT32_MAX || item.m_description.m_timeLimit == -1))
 	{
 		game_settings << ", " 
 			      << item.m_description.m_timeLimit / 60 / TICKS_PER_SECOND 
-			      << " Minutes";
+			      << JP_TEXT(" Minutes", "分");
 	}
 
 	if (item.m_description.m_teamsAllowed)
 	{
-		game_settings << ", Teams";
+		game_settings << JP_TEXT(", Teams", ", チーム");
 	}
 
 	draw_text(s, game_settings.str().c_str(), x, y, fg, font, game_style);

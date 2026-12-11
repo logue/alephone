@@ -28,6 +28,7 @@
  *  file Mar 1, 2002 by Woody Zenfell, for sharing.
  */
 
+#include    "cseries.h"
 #include    "preferences_widgets_sdl.h"
 
 #include <cstring>
@@ -206,7 +207,7 @@ void w_env_select::select_item(dialog *parent)
 	w_button* other_w = new w_button("LOAD OTHER", [&](void* p) { load_other = true; dialog_cancel(p); }, &d);
 	button_placer->dual_add(other_w, d);
 #endif
-	button_placer->dual_add(new w_button("CANCEL", dialog_cancel, &d), d);
+	button_placer->dual_add(new w_button(JP_TEXT("CANCEL", "キャンセル"), dialog_cancel, &d), d);
 	placer->add(button_placer, true);
 
 	d.activate_widget(list_w);
@@ -318,19 +319,19 @@ void w_plugins::draw_item(Plugins::iterator it, SDL_Surface* s, int16 x, int16 y
 	std::string enabled;
 	if (!it->compatible()) 
 	{
-		enabled = " Incompatible";
+		enabled = JP_TEXT(" Incompatible", " 互換性なし");
 	}
 	else if (!it->allowed())
 	{
-		enabled = " Disallowed";
+		enabled = JP_TEXT(" Disallowed", " 不許可");
 	}
 	else if (it->enabled)
 	{
-		enabled = " Enabled";
+		enabled = JP_TEXT(" Enabled", " 有効");
 	}
 	else 
 	{
-		enabled = " Disabled";
+		enabled = JP_TEXT(" Disabled", " 無効");
 	}
 
 	int right_text_width = text_width(enabled.c_str(), font, style);
@@ -345,22 +346,22 @@ void w_plugins::draw_item(Plugins::iterator it, SDL_Surface* s, int16 x, int16 y
 	y += font->get_ascent() + 1;
 	std::string types;
 	if (it->solo_luas.size()) {
-		types += ", Solo Lua";
+		types += JP_TEXT(", Solo Lua", ", ソロ Lua");
 	}
 	if (it->hud_lua.size()) {
 		types += ", HUD";
 	}
 	if (it->theme.size()) {
-		types += ", Theme";
+		types += JP_TEXT(", Theme", ", テーマ");
 	}
 	if (it->shapes_patches.size()) {
-		types += ", Shapes Patch";
+		types += JP_TEXT(", Shapes Patch", ", 形態パッチ");
 	}
 	if (it->mmls.size()) {
 		types += ", MML";
 	}
 	if (it->stats_lua.size()) {
-		types += ", Stats";
+		types += JP_TEXT(", Stats", ", ステータス");
 	}
 	if (it->map_patches.size())
 	{
@@ -375,7 +376,7 @@ void w_plugins::draw_item(Plugins::iterator it, SDL_Surface* s, int16 x, int16 y
 	if (it->description.size()) {
 		draw_text(s, it->description.c_str(), x, y, color, font, style);
 	} else {
-		draw_text(s, "No description", x, y, color, font, style);
+		draw_text(s, JP_TEXT("No description", "説明無し"), x, y, color, font, style);
 	}
 	
 	set_drawing_clip_rectangle(SHRT_MIN, SHRT_MIN, SHRT_MAX, SHRT_MAX);

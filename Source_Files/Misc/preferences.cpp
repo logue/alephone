@@ -227,24 +227,24 @@ void handle_preferences(void)
 	// Create top-level dialog
 	dialog d;
 	vertical_placer *placer = new vertical_placer;
-	w_title *w_header = new w_title("PREFERENCES");
+	w_title *w_header = new w_title(JP_TEXT("PREFERENCES", "初期設定"));
 	d.add(w_header);
-	w_button *w_player = new w_button("PLAYER", player_dialog, &d);
+	w_button *w_player = new w_button(JP_TEXT("PLAYER", "プレーヤー"), player_dialog, &d);
 	d.add(w_player);
-	w_button *w_online = new w_button("INTERNET", online_dialog, &d);
+	w_button *w_online = new w_button(JP_TEXT("INTERNET", "インターネット"), online_dialog, &d);
 	d.add(w_online);
-	w_button *w_graphics = new w_button("GRAPHICS", graphics_dialog, &d);
+	w_button *w_graphics = new w_button(JP_TEXT("GRAPHICS", "グラフィック"), graphics_dialog, &d);
 	d.add(w_graphics);
-	w_button *w_sound = new w_button("SOUND", [](void*) { sound_dialog(false); });
+	w_button *w_sound = new w_button(JP_TEXT("SOUND", "サウンド"), [](void*) { sound_dialog(false); });
 	d.add(w_sound);
-	w_button *w_controls = new w_button("CONTROLS", [](void*) { controls_dialog(false); });
+	w_button *w_controls = new w_button(JP_TEXT("CONTROLS", "操作"), [](void*) { controls_dialog(false); });
 	d.add(w_controls);
-	w_button *w_environment = new w_button("ENVIRONMENT", environment_dialog, &d);
+	w_button *w_environment = new w_button(JP_TEXT("ENVIRONMENT", "環境"), environment_dialog, &d);
 	d.add(w_environment);
-	w_button *w_plugins = new w_button("PLUGINS", plugins_dialog, &d);
+	w_button *w_plugins = new w_button(JP_TEXT("PLUGINS", "プラグイン"), plugins_dialog, &d);
 	d.add(w_plugins);
 
-	w_button *w_return = new w_button("RETURN", dialog_cancel, &d);
+	w_button *w_return = new w_button(JP_TEXT("RETURN", "戻る"), dialog_cancel, &d);
 	d.add(w_return);
 
 	placer->add(w_header);
@@ -322,7 +322,7 @@ protected:
 };
 
 static const char *shape_labels[3] = {
-	"Cross", "Octagon", NULL
+	JP_TEXT("Cross", "十字"), JP_TEXT("Octagon", "多角形"), NULL
 };
 
 enum { kCrosshairWidget };
@@ -359,11 +359,11 @@ static void crosshair_dialog(void *arg)
 
 	dialog d;
 	vertical_placer *placer = new vertical_placer;
-	w_title *w_header = new w_title("CROSSHAIR SETTINGS");
+	w_title *w_header = new w_title(JP_TEXT("CROSSHAIR SETTINGS", "クロスヘアー設定"));
 	placer->dual_add(w_header, d);
 	placer->add(new w_spacer, true);
 
-	placer->dual_add(new w_static_text("HUD plugins may override these settings."), d);
+	placer->dual_add(new w_static_text(JP_TEXT("HUD plugins may override these settings.", "クロスヘアーを表示")), d);
 	placer->add(new w_spacer, true);
 
 	w_crosshair_display *crosshair_w = new w_crosshair_display();
@@ -379,7 +379,7 @@ static void crosshair_dialog(void *arg)
 	SelectSelectorWidget shapeWidget(shape_w);
 	Int16Pref shapePref(player_preferences->Crosshairs.Shape);
 	crosshair_binders->insert<int> (&shapeWidget, &shapePref);
-	table->dual_add(shape_w->label("Shape"), d);
+	table->dual_add(shape_w->label(JP_TEXT("Shape", "形状")), d);
 	table->dual_add(shape_w, d);
 
 	table->add_row(new w_spacer(), true);
@@ -389,7 +389,7 @@ static void crosshair_dialog(void *arg)
 	SliderSelectorWidget thicknessWidget(thickness_w);
 	CrosshairPref thicknessPref(player_preferences->Crosshairs.Thickness);
 	crosshair_binders->insert<int> (&thicknessWidget, &thicknessPref);
-	table->dual_add(thickness_w->label("Width"), d);
+	table->dual_add(thickness_w->label(JP_TEXT("Width", "太さ")), d);
 	table->dual_add(thickness_w, d);
 
 	// From Center
@@ -397,7 +397,7 @@ static void crosshair_dialog(void *arg)
 	SliderSelectorWidget fromCenterWidget(from_center_w);
 	Int16Pref fromCenterPref(player_preferences->Crosshairs.FromCenter);
 	crosshair_binders->insert<int> (&fromCenterWidget, &fromCenterPref);
-	table->dual_add(from_center_w->label("Gap"), d);
+	table->dual_add(from_center_w->label(JP_TEXT("Gap", "間隔")), d);
 	table->dual_add(from_center_w, d);
 
 	// Length
@@ -405,42 +405,42 @@ static void crosshair_dialog(void *arg)
 	SliderSelectorWidget lengthWidget(length_w);
 	CrosshairPref lengthPref(player_preferences->Crosshairs.Length);
 	crosshair_binders->insert<int> (&lengthWidget, &lengthPref);
-	table->dual_add(length_w->label("Size"), d);
+	table->dual_add(length_w->label(JP_TEXT("Size", "大きさ")), d);
 	table->dual_add(length_w, d);
 
 	table->add_row(new w_spacer(), true);
-	table->dual_add_row(new w_static_text("Color"), d);
+	table->dual_add_row(new w_static_text(JP_TEXT("Color", "色")), d);
 
 	// Color
 	w_slider *red_w = new w_percentage_slider(16, 0);
 	SliderSelectorWidget redWidget(red_w);
 	ColorComponentPref redPref(player_preferences->Crosshairs.Color.red);
 	crosshair_binders->insert<int> (&redWidget, &redPref);
-	table->dual_add(red_w->label("Red"), d);
+	table->dual_add(red_w->label(JP_TEXT("Red", "赤")), d);
 	table->dual_add(red_w, d);
 
 	w_slider *green_w = new w_percentage_slider(16, 0);
 	SliderSelectorWidget greenWidget(green_w);
 	ColorComponentPref greenPref(player_preferences->Crosshairs.Color.green);
 	crosshair_binders->insert<int> (&greenWidget, &greenPref);
-	table->dual_add(green_w->label("Green"), d);
+	table->dual_add(green_w->label(JP_TEXT("Green", "緑")), d);
 	table->dual_add(green_w, d);
 
 	w_slider *blue_w = new w_percentage_slider(16, 0);
 	SliderSelectorWidget blueWidget(blue_w);
 	ColorComponentPref bluePref(player_preferences->Crosshairs.Color.blue);
 	crosshair_binders->insert<int> (&blueWidget, &bluePref);
-	table->dual_add(blue_w->label("Blue"), d);
+	table->dual_add(blue_w->label(JP_TEXT("Blue", "青")), d);
 	table->dual_add(blue_w, d);
 
 	table->add_row(new w_spacer(), true);
-	table->dual_add_row(new w_static_text("OpenGL Only (no preview)"), d);
+	table->dual_add_row(new w_static_text(JP_TEXT("OpenGL Only (no preview)", "OpenGLモード時のみ（プレビューなし）")), d);
 
 	w_slider *opacity_w = new w_percentage_slider(16, 0);
 	SliderSelectorWidget opacityWidget(opacity_w);
 	OpacityPref opacityPref(player_preferences->Crosshairs.Opacity);
 	crosshair_binders->insert<int> (&opacityWidget, &opacityPref);
-	table->dual_add(opacity_w->label("Opacity"), d);
+	table->dual_add(opacity_w->label(JP_TEXT("Opacity", "透過度")), d);
 	table->dual_add(opacity_w, d);
 
 	placer->add(table, true);
@@ -449,7 +449,7 @@ static void crosshair_dialog(void *arg)
 	horizontal_placer *button_placer = new horizontal_placer;
 	w_button *w_accept = new w_button("ACCEPT", dialog_ok, &d);
 	button_placer->dual_add(w_accept, d);
-	w_button *w_cancel = new w_button("CANCEL", dialog_cancel, &d);
+	w_button *w_cancel = new w_button(JP_TEXT("CANCEL", "キャンセル"), dialog_cancel, &d);
 	button_placer->dual_add(w_cancel, d);
 	placer->add(button_placer, true);
 
@@ -495,7 +495,7 @@ static void player_dialog(void *arg)
 	// Create dialog
 	dialog d;
 	vertical_placer *placer = new vertical_placer;
-	placer->dual_add(new w_title("PLAYER SETTINGS"), d);
+	placer->dual_add(new w_title(JP_TEXT("PLAYER SETTINGS", "プレーヤー設定")), d);
 	placer->add(new w_spacer());
 
 	table_placer *table = new table_placer(2, get_theme_space(ITEM_WIDGET), true);
@@ -504,7 +504,7 @@ static void player_dialog(void *arg)
 
 	w_select *level_w = new w_select(player_preferences->difficulty_level, NULL /*level_labels*/);
 	level_w->set_labels_stringset(kDifficultyLevelsStringSetID);
-	table->dual_add(level_w->label("Difficulty"), d);
+	table->dual_add(level_w->label(JP_TEXT("Difficulty", "難易度")), d);
 	table->dual_add(level_w, d);
 
 	w_select* solo_profile_w;
@@ -524,35 +524,35 @@ static void player_dialog(void *arg)
 	
 	table->add_row(new w_spacer(), true);
 
-	table->dual_add_row(new w_static_text("Appearance"), d);
+	table->dual_add_row(new w_static_text(JP_TEXT("Appearance", "外観")), d);
 
 	w_text_entry *name_w = new w_text_entry(PREFERENCES_NAME_LENGTH, player_preferences->name);
 	name_w->set_identifier(NAME_W);
 	name_w->set_enter_pressed_callback(dialog_try_ok);
 	name_w->set_value_changed_callback(dialog_disable_ok_if_empty);
 	name_w->enable_mac_roman_input();
-	table->dual_add(name_w->label("Name"), d);
+	table->dual_add(name_w->label(JP_TEXT("Name", "名前")), d);
 	table->dual_add(name_w, d);
 
 	w_player_color *pcolor_w = new w_player_color(player_preferences->color);
-	table->dual_add(pcolor_w->label("Color"), d);
+	table->dual_add(pcolor_w->label(JP_TEXT("Color", "色")), d);
 	table->dual_add(pcolor_w, d);
 
 	w_player_color *tcolor_w = new w_player_color(player_preferences->team);
-	table->dual_add(tcolor_w->label("Team"), d);
+	table->dual_add(tcolor_w->label(JP_TEXT("Team", "チーム")), d);
 	table->dual_add(tcolor_w, d);
 
 	table->add_row(new w_spacer(), true);
 
 	w_toggle *crosshairs_active_w = new w_toggle(player_preferences->crosshairs_active);
-	table->dual_add(crosshairs_active_w->label("Show crosshairs"), d);
+	table->dual_add(crosshairs_active_w->label(JP_TEXT("Show crosshairs", "クロスヘアーを表示")), d);
 	table->dual_add(crosshairs_active_w, d);
 
 	placer->add(table, true);
 
 	placer->add(new w_spacer(), true);
 
-	w_button *crosshair_button = new w_button("CROSSHAIR SETTINGS", crosshair_dialog, &d);
+	w_button *crosshair_button = new w_button(JP_TEXT("CROSSHAIR SETTINGS", "クロスヘアー設定"), crosshair_dialog, &d);
 	placer->dual_add(crosshair_button, d);
 
 	placer->add(new w_spacer(), true);
@@ -562,7 +562,7 @@ static void player_dialog(void *arg)
 	w_button* ok_button = new w_button("ACCEPT", dialog_ok, &d);
 	ok_button->set_identifier(iOK);
 	button_placer->dual_add(ok_button, d);
-	button_placer->dual_add(new w_button("CANCEL", dialog_cancel, &d), d);
+	button_placer->dual_add(new w_button(JP_TEXT("CANCEL", "キャンセル"), dialog_cancel, &d), d);
 
 	placer->add(button_placer, true);
 
@@ -671,15 +671,15 @@ static void signup_dialog_ok(void *arg)
 	// check that fields are filled out
 	if (strlen(email_w->get_text()) == 0)
 	{
-		alert_user("Please enter your email address.", infoError);
+		alert_user(JP_TEXT("Please enter your email address.", "メールアドレスを入力してください"), infoError);
 	}
 	else if (strlen(login_w->get_text()) == 0)
 	{
-		alert_user("Please enter a username.", infoError);
+		alert_user(JP_TEXT("Please enter a username.", "ユーザ名を入力してください"), infoError);
 	}
 	else if (strlen(password_w->get_text()) == 0)
 	{
-		alert_user("Please enter a password.", infoError);
+		alert_user(JP_TEXT("Please enter a password.", "パスワードを入力してください"), infoError);
 	}
 	else
 	{
@@ -707,7 +707,7 @@ static void signup_dialog_ok(void *arg)
 		}
 		else
 		{
-			alert_user("There was a problem contacting the server.", infoError);
+			alert_user(JP_TEXT("There was a problem contacting the server.", "サーバー接続中に問題が発生しました"), infoError);
 		}
 	}
 }
@@ -716,7 +716,7 @@ static void signup_dialog(void *arg)
 {
 	dialog d;
 	vertical_placer *placer = new vertical_placer;
-	placer->dual_add(new w_title("ACCOUNT SIGN UP"), d);
+	placer->dual_add(new w_title(JP_TEXT("ACCOUNT SIGN UP", "アカウント登録")), d);
 	placer->add(new w_spacer());
 	
 	table_placer *table = new table_placer(2, get_theme_space(ITEM_WIDGET), true);
@@ -725,17 +725,17 @@ static void signup_dialog(void *arg)
 	
 	w_text_entry *email_w = new w_text_entry(256, "");
 	email_w->set_identifier(iSIGNUP_EMAIL_W);
-	table->dual_add(email_w->label("Email Address"), d);
+	table->dual_add(email_w->label(JP_TEXT("Email Address", "メールアドレス")), d);
 	table->dual_add(email_w, d);
 	
 	w_text_entry *login_w = new w_text_entry(network_preferences_data::kMetaserverLoginLength, network_preferences->metaserver_login);
 	login_w->set_identifier(iSIGNUP_USERNAME_W);
-	table->dual_add(login_w->label("Username"), d);
+	table->dual_add(login_w->label(JP_TEXT("Username", "ユーザ名")), d);
 	table->dual_add(login_w, d);
 	
 	w_password_entry *password_w = new w_password_entry(network_preferences_data::kMetaserverLoginLength, network_preferences->metaserver_password);
 	password_w->set_identifier(iSIGNUP_PASSWORD_W);
-	table->dual_add(password_w->label("Password"), d);
+	table->dual_add(password_w->label(JP_TEXT("Password", "パスワード")), d);
 	table->dual_add(password_w, d);
 	
 	table->add_row(new w_spacer(), true);
@@ -743,10 +743,10 @@ static void signup_dialog(void *arg)
 	
 	horizontal_placer *button_placer = new horizontal_placer;
 	
-	w_button* ok_button = new w_button("SIGN UP", signup_dialog_ok, &d);
+	w_button* ok_button = new w_button(JP_TEXT("SIGN UP", "登録"), signup_dialog_ok, &d);
 	ok_button->set_identifier(iOK);
 	button_placer->dual_add(ok_button, d);
-	button_placer->dual_add(new w_button("CANCEL", dialog_cancel, &d), d);
+	button_placer->dual_add(new w_button(JP_TEXT("CANCEL", "キャンセル"), dialog_cancel, &d), d);
 	
 	placer->add(button_placer, true);
 	
@@ -770,15 +770,15 @@ static void online_dialog(void *arg)
 	// Create dialog
 	dialog d;
 	vertical_placer *placer = new vertical_placer;
-	placer->dual_add(new w_title("INTERNET GAME SETUP"), d);
+	placer->dual_add(new w_title(JP_TEXT("INTERNET GAME SETUP", "インターネットゲーム設定")), d);
 	placer->add(new w_spacer());
 	
 	tab_placer* tabs = new tab_placer();
 	
 	std::vector<std::string> labels;
-	labels.push_back("ACCOUNT");
-	labels.push_back("PREGAME LOBBY");
-	labels.push_back("STATS");
+	labels.push_back(JP_TEXT("ACCOUNT", "アカウント"));
+	labels.push_back(JP_TEXT("PREGAME LOBBY", "ゲーム前ロビー"));
+	labels.push_back(JP_TEXT("STATS", "統計"));
 	w_tab *tab_w = new w_tab(labels, tabs);
 	
 	placer->dual_add(tab_w, d);
@@ -791,21 +791,21 @@ static void online_dialog(void *arg)
 	
 	w_text_entry *login_w = new w_text_entry(network_preferences_data::kMetaserverLoginLength, network_preferences->metaserver_login);
 	login_w->set_identifier(iONLINE_USERNAME_W);
-	account_table->dual_add(login_w->label("Username"), d);
+	account_table->dual_add(login_w->label(JP_TEXT("Username", "ユーザ名")), d);
 	account_table->dual_add(login_w, d);
 	
 	w_password_entry *password_w = new w_password_entry(network_preferences_data::kMetaserverLoginLength, network_preferences->metaserver_password);
 	password_w->set_identifier(iONLINE_PASSWORD_W);
-	account_table->dual_add(password_w->label("Password"), d);
+	account_table->dual_add(password_w->label(JP_TEXT("Password", "パスワード")), d);
 	account_table->dual_add(password_w, d);
 	
-	w_hyperlink *account_link_w = new w_hyperlink("", "Visit my lhowon.org account page");
+	w_hyperlink *account_link_w = new w_hyperlink("", JP_TEXT("Visit my lhowon.org account page", "lhowon.orgアカウントページへ飛ぶ"));
 	account_link_w->set_callback(proc_account_link, &d);
 	account_table->dual_add_row(account_link_w, d);
 	
 	account_table->add_row(new w_spacer(), true);
 	
-	w_button *signup_button = new w_button("SIGN UP", signup_dialog, &d);
+	w_button *signup_button = new w_button(JP_TEXT("SIGN UP", "登録"), signup_dialog, &d);
 	account_table->dual_add_row(signup_button, d);
 	
 	account_table->add_row(new w_spacer(), true);
@@ -822,32 +822,32 @@ static void online_dialog(void *arg)
 	name_w->set_enter_pressed_callback(dialog_try_ok);
 	name_w->set_value_changed_callback(dialog_disable_ok_if_empty);
 	name_w->enable_mac_roman_input();
-	lobby_table->dual_add(name_w->label("Name"), d);
+	lobby_table->dual_add(name_w->label(JP_TEXT("Name", "名前")), d);
 	lobby_table->dual_add(name_w, d);
 	
 	w_enabling_toggle *custom_colors_w = new w_enabling_toggle(network_preferences->use_custom_metaserver_colors);
-	lobby_table->dual_add(custom_colors_w->label("Custom Chat Colors"), d);
+	lobby_table->dual_add(custom_colors_w->label(JP_TEXT("Custom Chat Colors", "カスタムチャットカラー")), d);
 	lobby_table->dual_add(custom_colors_w, d);
 	
 	w_color_picker *primary_w = new w_color_picker(network_preferences->metaserver_colors[0]);
-	lobby_table->dual_add(primary_w->label("Primary"), d);
+	lobby_table->dual_add(primary_w->label(JP_TEXT("Primary", "プライマリ")), d);
 	lobby_table->dual_add(primary_w, d);
 	
 	w_color_picker *secondary_w = new w_color_picker(network_preferences->metaserver_colors[1]);
-	lobby_table->dual_add(secondary_w->label("Secondary"), d);
+	lobby_table->dual_add(secondary_w->label(JP_TEXT("Secondary", "セカンダリ")), d);
 	lobby_table->dual_add(secondary_w, d);
 	
 	custom_colors_w->add_dependent_widget(primary_w);
 	custom_colors_w->add_dependent_widget(secondary_w);
 
 	w_toggle *mute_guests_w = new w_toggle(network_preferences->mute_metaserver_guests);
-	lobby_table->dual_add(mute_guests_w->label("Mute All Guest Chat"), d);
+	lobby_table->dual_add(mute_guests_w->label(JP_TEXT("Mute All Guest Chat", "全てのゲストチャットを表示ししない")), d);
 	lobby_table->dual_add(mute_guests_w, d);
 
 	lobby_table->add_row(new w_spacer(), true);
 	
 	w_toggle *join_meta_w = new w_toggle(network_preferences->join_metaserver_by_default);
-	lobby_table->dual_add(join_meta_w->label("Join Pregame Lobby by Default"), d);
+	lobby_table->dual_add(join_meta_w->label(JP_TEXT("Join Pregame Lobby by Default", "ゲーム前ロビーにデフォルトで参加する")), d);
 	lobby_table->dual_add(join_meta_w, d);
 	
 	lobby_table->add_row(new w_spacer(), true);
@@ -855,24 +855,24 @@ static void online_dialog(void *arg)
 	lobby->add(lobby_table, true);
 	
 	vertical_placer *stats = new vertical_placer();
-	stats->dual_add(new w_hyperlink(A1_LEADERBOARD_URL, "Visit the leaderboards"), d);
+	stats->dual_add(new w_hyperlink(A1_LEADERBOARD_URL, JP_TEXT("Visit the leaderboards", "リーダーボードへ飛ぶ")), d);
 	stats->add(new w_spacer(), true);
 	
 	horizontal_placer *stats_box = new horizontal_placer();
 	
 	w_toggle *allow_stats_w = new w_toggle(network_preferences->allow_stats);
 	stats_box->dual_add(allow_stats_w, d);
-	stats_box->dual_add(allow_stats_w->label("Send Stats to Lhowon.org"), d);
+	stats_box->dual_add(allow_stats_w->label(JP_TEXT("Send Stats to Lhowon.org", "Lhowon.orgへ統計を送信")), d);
 	
 	stats->add(stats_box, true);
 	stats->add(new w_spacer(), true);
 	
-	stats->dual_add(new w_static_text("To compete on the leaderboards,"), d);
-	stats->dual_add(new w_static_text("you need an online account, and a"), d);
-	stats->dual_add(new w_static_text("Stats plugin installed and enabled."), d);
+	stats->dual_add(new w_static_text(JP_TEXT("To compete on the leaderboards,", "リーダーボードで競争するためには、")), d);
+	stats->dual_add(new w_static_text(JP_TEXT("you need an online account, and a", "オンラインアカウントを作成の上、統計プラグインを")), d);
+	stats->dual_add(new w_static_text(JP_TEXT("Stats plugin installed and enabled.", "インストールして有効にする必要があります。")), d);
 	
 	stats->add(new w_spacer(), true);
-	stats->dual_add(new w_button("PLUGINS", plugins_dialog, &d), d);
+	stats->dual_add(new w_button(JP_TEXT("PLUGINS", "プラグイン"), plugins_dialog, &d), d);
 	
 	stats->add(new w_spacer(), true);
 	
@@ -888,7 +888,7 @@ static void online_dialog(void *arg)
 	w_button* ok_button = new w_button("ACCEPT", dialog_ok, &d);
 	ok_button->set_identifier(iOK);
 	button_placer->dual_add(ok_button, d);
-	button_placer->dual_add(new w_button("CANCEL", dialog_cancel, &d), d);
+	button_placer->dual_add(new w_button(JP_TEXT("CANCEL", "キャンセル"), dialog_cancel, &d), d);
 	
 	placer->add(button_placer, true);
 	
@@ -988,67 +988,67 @@ static void online_dialog(void *arg)
 
 #ifdef TRUE_COLOR_ONLY
 static const char* depth_labels[3] = {
-	"16 Bit", "32 Bit", NULL
+	JP_TEXT("16 Bit", "16ビット"), JP_TEXT("32 Bit", "32ビット"), NULL
 };
 #else
 static const char *depth_labels[4] = {
-	"8 Bit", "16 Bit", "32 Bit", NULL
+	JP_TEXT("8 Bit", "8ビット"), JP_TEXT("16 Bit", "16ビット"), JP_TEXT("32 Bit", "32ビット"), NULL
 };
 #endif
 
 static const char *resolution_labels[3] = {
-	"Low", "High", NULL
+	JP_TEXT("Low", "低"), JP_TEXT("High", "高"), NULL
 };
 
 static const char *sw_alpha_blending_labels[4] = {
-	"Off", "Fast", "Nice", NULL
+	JP_TEXT("Off", "なし"), JP_TEXT("Fast", "速度優先"), JP_TEXT("Nice", "画質優先"), NULL
 };
 
 static const char *sw_sdl_driver_labels[5] = {
-	"Default", "None", "Direct3D", "OpenGL", NULL
+	JP_TEXT("Default", "デフォルト"), JP_TEXT("None", "なし"), "Direct3D", "OpenGL", NULL
 };
 
 
 static const char* ephemera_quality_labels[] = {
-	"Off", "Low", "Medium", "High", "Ultra", NULL
+	JP_TEXT("Off", "なし"), JP_TEXT("Low", "低"), JP_TEXT("Medium", "中"), JP_TEXT("High", "高"), JP_TEXT("Ultra", "最高"), NULL
 };
 
 static const char *fps_target_labels[] = {
-	"30", "60 (interpolated)", "120 (interpolated)", "Unlimited (interpolated)", NULL
+	"30", JP_TEXT("60 (interpolated)", "60（フレーム補間）"), JP_TEXT("120 (interpolated)", "120（フレーム補間）"), JP_TEXT("Unlimited (interpolated)", "無制限（フレーム補間）"), NULL
 };
 static const int16_t fps_target_values[] = {
 	30, 60, 120, 0
 };
 
 static const char *gamma_labels[9] = {
-	"Darkest", "Darker", "Dark", "Normal", "Light", "Really Light", "Even Lighter", "Lightest", NULL
+	JP_TEXT("Darkest", "とても暗い"), JP_TEXT("Darker", "暗い"), JP_TEXT("Dark", "やや暗い"), JP_TEXT("Normal", "通常"), JP_TEXT("Light", "やや明るい"), JP_TEXT("Really Light", "明るい"), JP_TEXT("Even Lighter", "より明るい"), JP_TEXT("Lightest", "とても明るい"), NULL
 };
 
 static const char* renderer_labels[] = {
-	"Software", "OpenGL", NULL
+	JP_TEXT("Software", "ソフトウェア"), "OpenGL", NULL
 };
 
 static const char *bobbing_view_labels[] = {
-	"None", "Default", "Weapon Only", NULL
+	JP_TEXT("None", "なし"), JP_TEXT("Default", "デフォルト"), "Weapon Only", NULL
 };
 
 static const char* ui_scale_labels[] = {
-"Normal", "1x", "2x", "3x", "4x", "Largest", NULL
+JP_TEXT("Normal", "通常"), "1x", "2x", "3x", "4x", JP_TEXT("Largest", "最大"), NULL
 };
 
 static const char* hud_scale_labels[] = {
-"Normal", "Double", "Largest", NULL
+JP_TEXT("Normal", "通常"), JP_TEXT("Double", "２倍"), JP_TEXT("Largest", "最大"), NULL
 };
 
 static const char* term_scale_labels[] = {
-"Normal", "Double", "Largest", NULL
+JP_TEXT("Normal", "通常"), JP_TEXT("Double", "２倍"), JP_TEXT("Largest", "最大"), NULL
 };
 
 static const char* max_saves_labels[] = {
 #ifdef HAVE_STEAM
 	"20", "100", "500", NULL
 #else
-	"20", "100", "500", "Unlimited", NULL
+	"20", "100", "500", JP_TEXT("Unlimited", "無制限"), NULL
 #endif
 };
 static const uint32 max_saves_values[] = {
@@ -1097,7 +1097,7 @@ static void software_rendering_options_dialog(void* arg)
 	// Create dialog
 	dialog d;
 	vertical_placer *placer = new vertical_placer;
-	placer->dual_add(new w_title("SOFTWARE RENDERING OPTIONS"), d);
+	placer->dual_add(new w_title(JP_TEXT("SOFTWARE RENDERING OPTIONS", "ソフトウェアレンダリング時のオプション")), d);
 	placer->add(new w_spacer(), true);
 
 	table_placer *table = new table_placer(2, get_theme_space(ITEM_WIDGET), true);
@@ -1108,25 +1108,25 @@ static void software_rendering_options_dialog(void* arg)
 #else
 	w_select *depth_w = new w_select(graphics_preferences->screen_mode.bit_depth == 8 ? 0 : graphics_preferences->screen_mode.bit_depth == 16 ? 1 : 2, depth_labels);
 #endif
-	table->dual_add(depth_w->label("Color Depth"), d);
+	table->dual_add(depth_w->label(JP_TEXT("Color Depth", "色深度")), d);
 	table->dual_add(depth_w, d);
 
 	w_toggle *resolution_w = new w_toggle(graphics_preferences->screen_mode.high_resolution, resolution_labels);
-	table->dual_add(resolution_w->label("Resolution"), d);
+	table->dual_add(resolution_w->label(JP_TEXT("Resolution", "解像度")), d);
 	table->dual_add(resolution_w, d);
 
 	table->add_row(new w_spacer(), true);
 
 	w_select *sw_alpha_blending_w = new w_select(graphics_preferences->software_alpha_blending, sw_alpha_blending_labels);
-	table->dual_add(sw_alpha_blending_w->label("Transparent Liquids"), d);
+	table->dual_add(sw_alpha_blending_w->label(JP_TEXT("Transparent Liquids", "液面を半透明化")), d);
 	table->dual_add(sw_alpha_blending_w, d);
 
 	w_select* ephemera_quality_w = new w_select(graphics_preferences->ephemera_quality, ephemera_quality_labels);
-	table->dual_add(ephemera_quality_w->label("Scripted Effects Quality"), d);
+	table->dual_add(ephemera_quality_w->label(JP_TEXT("Scripted Effects Quality", "スクリプトによるエフェクトのクオリティ")), d);
 	table->dual_add(ephemera_quality_w, d);
 
 	w_select *sw_driver_w = new w_select(graphics_preferences->software_sdl_driver, sw_sdl_driver_labels);
-	table->dual_add(sw_driver_w->label("Acceleration"), d);
+	table->dual_add(sw_driver_w->label(JP_TEXT("Acceleration", "アクセラーション")), d);
 	table->dual_add(sw_driver_w, d);
 
 	placer->add(table, true);
@@ -1134,7 +1134,7 @@ static void software_rendering_options_dialog(void* arg)
 	placer->add(new w_spacer(), true);
 	horizontal_placer *button_placer = new horizontal_placer;
 	button_placer->dual_add(new w_button("ACCEPT", dialog_ok, &d), d);
-	button_placer->dual_add(new w_button("CANCEL", dialog_cancel, &d), d);
+	button_placer->dual_add(new w_button(JP_TEXT("CANCEL", "キャンセル"), dialog_cancel, &d), d);
 	placer->add(button_placer, true);
 
 	d.set_widget_placer(placer);
@@ -1215,7 +1215,7 @@ std::vector<std::string> build_resolution_labels()
 		os << it->first << "x" << it->second;
 		if (first_mode)
 		{
-			result.push_back("Automatic");
+			result.push_back(JP_TEXT("Automatic", "自動"));
 			first_mode = false;
 		}
 		result.push_back(os.str());
@@ -1250,7 +1250,7 @@ static void graphics_dialog(void *arg)
 	dialog d;
 
 	vertical_placer *placer = new vertical_placer;
-	placer->dual_add(new w_title("GRAPHICS SETUP"), d);
+	placer->dual_add(new w_title(JP_TEXT("GRAPHICS SETUP", "グラフィック設定")), d);
 	placer->add(new w_spacer(), true);
 
 	table_placer *table = new table_placer(2, get_theme_space(ITEM_WIDGET), true);
@@ -1263,7 +1263,7 @@ static void graphics_dialog(void *arg)
 	renderer_w->set_selection(_no_acceleration);
 	renderer_w->set_enabled(false);
 #endif
-	table->dual_add(renderer_w->label("Rendering System"), d);
+	table->dual_add(renderer_w->label(JP_TEXT("Rendering System", "レンダリングシステム")), d);
 	table->dual_add(renderer_w, d);
 
 	table->add_row(new w_spacer(), true);
@@ -1274,25 +1274,25 @@ static void graphics_dialog(void *arg)
 		size_w->set_selection(0);
 	else
 		size_w->set_selection(Screen::instance()->FindMode(graphics_preferences->screen_mode.width, graphics_preferences->screen_mode.height) + 1);
-	table->dual_add(size_w->label("Screen Size"), d);
+	table->dual_add(size_w->label(JP_TEXT("Screen Size", "画面の大きさ")), d);
 	table->dual_add(size_w, d);
 		
 	w_toggle *fullscreen_w = new w_toggle(!graphics_preferences->screen_mode.fullscreen);
-	table->dual_add(fullscreen_w->label("Windowed Mode"), d);
+	table->dual_add(fullscreen_w->label(JP_TEXT("Windowed Mode", "ウィンドウモード")), d);
 	table->dual_add(fullscreen_w, d);
 
 	w_toggle *high_dpi_w = NULL;
 	high_dpi_w = new w_toggle(graphics_preferences->screen_mode.high_dpi);
 #if (defined(__APPLE__) && defined(__MACH__))
 	// SDL's DPI support only enabled on macOS
-	table->dual_add(high_dpi_w->label("Use High DPI"), d);
+	table->dual_add(high_dpi_w->label(JP_TEXT("Use High DPI", "高DPIを使う")), d);
 	table->dual_add(high_dpi_w, d);
 #endif
 
 	w_select_popup *gamma_w = new w_select_popup();
 	gamma_w->set_labels(build_stringvector_from_cstring_array(gamma_labels));
 	gamma_w->set_selection(graphics_preferences->screen_mode.gamma_level);
-	table->dual_add(gamma_w->label("Brightness"), d);
+	table->dual_add(gamma_w->label(JP_TEXT("Brightness", "明るさ")), d);
 	table->dual_add(gamma_w, d);
 
 	w_select *fps_target_w = new w_select(0, fps_target_labels);
@@ -1303,13 +1303,13 @@ static void graphics_dialog(void *arg)
 			fps_target_w->set_selection(i);
 		}
 	}
-	table->dual_add(fps_target_w->label("Framerate Target"), d);
+	table->dual_add(fps_target_w->label(JP_TEXT("Framerate Target", "目標フレームレート")), d);
 	table->dual_add(fps_target_w, d);
 
 	table->add_row(new w_spacer(), true);
 	
 	w_toggle *fixh_w = new w_toggle(!graphics_preferences->screen_mode.fix_h_not_v);
-	table->dual_add(fixh_w->label("Limit Vertical View"), d);
+	table->dual_add(fixh_w->label(JP_TEXT("Limit Vertical View", "垂直方向の視野を制限")), d);
 	table->dual_add(fixh_w, d);
 
 	w_toggle *override_fov_w = new w_toggle(graphics_preferences->screen_mode.fov != 0);
@@ -1345,10 +1345,10 @@ static void graphics_dialog(void *arg)
 	table->dual_add(bobbing_type_w, d);
 
 	table->add_row(new w_spacer(), true);
-	table->dual_add_row(new w_static_text("Heads-Up Display"), d);
+	table->dual_add_row(new w_static_text(JP_TEXT("Heads-Up Display", "ヘッドアップディスプレイ(HUD)")), d);
 
 	w_enabling_toggle *hud_w = new w_enabling_toggle(graphics_preferences->screen_mode.hud);
-	table->dual_add(hud_w->label("Show HUD"), d);
+	table->dual_add(hud_w->label(JP_TEXT("Show HUD", "HUDを表示")), d);
 	table->dual_add(hud_w, d);
 	
 	std::vector<Plugin*> hud_plugins;
@@ -1380,7 +1380,7 @@ static void graphics_dialog(void *arg)
 	table->dual_add(hud_plugin_w, d);
 	
 	w_toggle *map_w = new w_toggle(graphics_preferences->screen_mode.translucent_map);
-	table->dual_add(map_w->label("Overlay Map"), d);
+	table->dual_add(map_w->label(JP_TEXT("Overlay Map", "マップをオーバーレイ表示にする")), d);
 	table->dual_add(map_w, d);
 
 	table->add_row(new w_spacer(), true);
@@ -1395,31 +1395,31 @@ static void graphics_dialog(void *arg)
 	w_select_popup *hud_scale_w = new w_select_popup();
 	hud_scale_w->set_labels(build_stringvector_from_cstring_array(hud_scale_labels));
 	hud_scale_w->set_selection(graphics_preferences->screen_mode.hud_scale_level);
-	table->dual_add(hud_scale_w->label("HUD Size"), d);
+	table->dual_add(hud_scale_w->label(JP_TEXT("HUD Size", "HUDサイズ")), d);
 	table->dual_add(hud_scale_w, d);
 	hud_w->add_dependent_widget(hud_scale_w);
 	
 	w_select_popup *term_scale_w = new w_select_popup();
 	term_scale_w->set_labels(build_stringvector_from_cstring_array(term_scale_labels));
 	term_scale_w->set_selection(graphics_preferences->screen_mode.term_scale_level);
-	table->dual_add(term_scale_w->label("Terminal Size"), d);
+	table->dual_add(term_scale_w->label(JP_TEXT("Terminal Size", "ターミナルサイズ")), d);
 	table->dual_add(term_scale_w, d);
 	
 	placer->add(table, true);
 
 	placer->add(new w_spacer(), true);
-	placer->dual_add(new w_button("RENDERING OPTIONS", rendering_options_dialog_demux, &d), d);
+	placer->dual_add(new w_button(JP_TEXT("RENDERING OPTIONS", "レンダリングオプション"), rendering_options_dialog_demux, &d), d);
 	placer->add(new w_spacer(), true);
 
 #ifndef HAVE_OPENGL
-	expand_app_variables(temporary, "This copy of $appName$ was built without OpenGL support.");
+	expand_app_variables(temporary, JP_TEXT("This copy of $appName$ was built without OpenGL support.", "この$appName$のコピーは、OpenGLをサポートしていません。"));
 	placer->dual_add(new w_static_text(temporary), d);
 #endif
 	placer->add(new w_spacer(), true);
 
 	horizontal_placer *button_placer = new horizontal_placer;
 	button_placer->dual_add(new w_button("ACCEPT", dialog_ok, &d), d);
-	button_placer->dual_add(new w_button("CANCEL", dialog_cancel, &d), d);
+	button_placer->dual_add(new w_button(JP_TEXT("CANCEL", "キャンセル"), dialog_cancel, &d), d);
 
 	placer->add(button_placer, true);
     
@@ -1571,7 +1571,7 @@ void graphics_dialog_ingame()
 	auto d = std::make_unique<dialog>();
 
 	vertical_placer *placer = new vertical_placer;
-	placer->dual_add(new w_title("GRAPHICS SETUP"), *d);
+	placer->dual_add(new w_title(JP_TEXT("GRAPHICS SETUP", "グラフィック設定")), *d);
 	placer->add(new w_spacer(), true);
 
 	table_placer *table = new table_placer(2, get_theme_space(ITEM_WIDGET), true);
@@ -1580,7 +1580,7 @@ void graphics_dialog_ingame()
 
 	w_select *gamma_w = new w_select(0, gamma_labels);
 	gamma_w->set_selection(graphics_preferences->screen_mode.gamma_level);
-	table->dual_add(gamma_w->label("Brightness"), *d);
+	table->dual_add(gamma_w->label(JP_TEXT("Brightness", "明るさ")), *d);
 	table->dual_add(gamma_w, *d);
 
 	w_select *fps_target_w = new w_select(0, fps_target_labels);
@@ -1591,7 +1591,7 @@ void graphics_dialog_ingame()
 			fps_target_w->set_selection(i);
 		}
 	}
-	table->dual_add(fps_target_w->label("Framerate Target"), *d);
+	table->dual_add(fps_target_w->label(JP_TEXT("Framerate Target", "目標フレームレート")), *d);
 	table->dual_add(fps_target_w, *d);
 
 	table->add_row(new w_spacer(), true);
@@ -1663,7 +1663,7 @@ void graphics_dialog_ingame()
 											 accept();
 											 dialog_ok(d);
 										 }, d.get()), *d);
-	button_placer->dual_add(new w_button("CANCEL", dialog_cancel, d.get()), *d);
+	button_placer->dual_add(new w_button(JP_TEXT("CANCEL", "キャンセル"), dialog_cancel, d.get()), *d);
 	placer->add(button_placer, true);
     
 	d->set_widget_placer(placer);
@@ -1716,17 +1716,17 @@ void sound_dialog(bool in_game)
 	// Create dialog
 	auto d = std::make_unique<dialog>();
 	vertical_placer *placer = new vertical_placer;
-	placer->dual_add(new w_title("SOUND SETUP"), *d);
+	placer->dual_add(new w_title(JP_TEXT("SOUND SETUP", "サウンド設定")), *d);
 	placer->add(new w_spacer(), true);
 
 	table_placer *table = new table_placer(2, get_theme_space(ITEM_WIDGET), true);
 	table->col_flags(0, placeable::kAlignRight);
 
-	static const std::vector<std::string> channel_labels = { "Mono", "Stereo", "Quad", "5.1", "6.1", "7.1" };
+	static const std::vector<std::string> channel_labels = { "Mono", JP_TEXT("Stereo", "ステレオ"), "Quad", "5.1", "6.1", "7.1" };
 	w_select_popup* channel_w = new w_select_popup();
 	channel_w->set_labels(channel_labels);
 	channel_w->set_selection(mapping_channel_index.at(sound_preferences->channel_type));
-	table->dual_add(channel_w->label("Channels"), *d);
+	table->dual_add(channel_w->label(JP_TEXT("Channels", "チャンネル数")), *d);
 	table->dual_add(channel_w, *d);
 	if (in_game)
 	{
@@ -1734,7 +1734,7 @@ void sound_dialog(bool in_game)
 	}
 
 	w_toggle* dynamic_w = new w_toggle(TEST_FLAG(sound_preferences->flags, _dynamic_tracking_flag));
-	table->dual_add(dynamic_w->label("Active Panning"), *d);
+	table->dual_add(dynamic_w->label(JP_TEXT("Active Panning", "音の定位を変化させる")), *d);
 	table->dual_add(dynamic_w, *d);
 
 	bool is_3d_sounds_enabled = sound_preferences->flags & _3d_sounds_flag;
@@ -1769,11 +1769,11 @@ void sound_dialog(bool in_game)
 	table->add_row(new w_spacer(), true);
 
 	w_volume_slider *volume_w = new w_volume_slider(static_cast<int>(sound_preferences->volume_db / 2 + 20));
-	table->dual_add(volume_w->label("Master Volume"), *d);
+	table->dual_add(volume_w->label(JP_TEXT("Master Volume", "音量")), *d);
 	table->dual_add(volume_w, *d);
 
 	w_slider *music_volume_w = new w_music_slider(sound_preferences->music_db + 20);
-	table->dual_add(music_volume_w->label("Music Volume"), *d);
+	table->dual_add(music_volume_w->label(JP_TEXT("Music Volume", "音楽の音量")), *d);
 	table->dual_add(music_volume_w, *d);
 
 	table->add_row(new w_spacer(), true);
@@ -1784,11 +1784,11 @@ void sound_dialog(bool in_game)
 	table->dual_add(quality_w, *d);
 
 	w_toggle *ambient_w = new w_toggle(TEST_FLAG(sound_preferences->flags, _ambient_sound_flag));
-	table->dual_add(ambient_w->label("Ambient Sounds"), *d);
+	table->dual_add(ambient_w->label(JP_TEXT("Ambient Sounds", "周辺サウンド")), *d);
 	table->dual_add(ambient_w, *d);
 
 	w_toggle *more_w = new w_toggle(TEST_FLAG(sound_preferences->flags, _more_sounds_flag));
-	table->dual_add(more_w->label("More Sounds"), *d);
+	table->dual_add(more_w->label(JP_TEXT("More Sounds", "追加のサウンド")), *d);
 	table->dual_add(more_w, *d);
 
 	table->add_row(new w_spacer(), true);
@@ -1803,7 +1803,7 @@ void sound_dialog(bool in_game)
 	table->dual_add(dialog_sounds_w, *d);
 
 	table->add_row(new w_spacer(), true);
-	table->dual_add_row(new w_static_text("Experimental Sound Options"), *d);
+	table->dual_add_row(new w_static_text(JP_TEXT("Experimental Sound Options", "実験中のサウンドオプション")), *d);
 		w_toggle *zrd_w = new w_toggle(TEST_FLAG(sound_preferences->flags, _lower_restart_delay));
 	table->dual_add(zrd_w->label("Rapid-fire Sounds"), *d);
 	table->dual_add(zrd_w, *d);
@@ -1878,7 +1878,7 @@ void sound_dialog(bool in_game)
 											 accept();
 											 dialog_ok(d);
 										 }, d.get()), *d);
-	button_placer->dual_add(new w_button("CANCEL",
+	button_placer->dual_add(new w_button(JP_TEXT("CANCEL", "キャンセル"),
 										 [=](void* d) {
 											 cancel();
 											 dialog_cancel(d);
@@ -1944,11 +1944,11 @@ public:
 const int NUM_KEYS = 21;
 
 static const char *action_name[NUM_KEYS] = {
-	"Move Forward", "Move Backward", "Turn Left", "Turn Right", "Sidestep Left", "Sidestep Right",
-	"Glance Left", "Glance Right", "Look Up", "Look Down", "Recenter View",
-	"Previous Weapon", "Next Weapon", "Trigger", "2nd Trigger",
-	"Turn -> Sidestep", "Run/Swim", "Move -> Look",
-	"Action", "Auto Map", "Aux Trigger"
+	JP_TEXT("Move Forward", "前進"), JP_TEXT("Move Backward", "後退"), JP_TEXT("Turn Left", "左を向く"), JP_TEXT("Turn Right", "右を向く"), JP_TEXT("Sidestep Left", "左に移動"), JP_TEXT("Sidestep Right", "右に移動"),
+	JP_TEXT("Glance Left", "左を見る"), JP_TEXT("Glance Right", "右を見る"), JP_TEXT("Look Up", "上を見る"), JP_TEXT("Look Down", "下を見る"), JP_TEXT("Recenter View", "正面を見る"),
+	JP_TEXT("Previous Weapon", "前の武器"), JP_TEXT("Next Weapon", "次の武器"), JP_TEXT("Trigger", "主砲"), JP_TEXT("2nd Trigger", "副砲"),
+	JP_TEXT("Turn -> Sidestep", "サイドステップ"), JP_TEXT("Run/Swim", "走る／泳ぐ"), JP_TEXT("Move -> Look", "見る"),
+	JP_TEXT("Action", "アクション"), JP_TEXT("Auto Map", "地図"), "Aux Trigger"
 };
 
 static key_binding_map default_key_bindings = {
@@ -2020,7 +2020,7 @@ static key_binding_map default_key_bindings = {
 };
 
 static const char *shell_action_name[NUMBER_OF_SHELL_KEYS] = {
-	"Inventory Left", "Inventory Right", "Switch Player View", "Volume Up", "Volume Down", "Zoom Map In", "Zoom Map Out", "Toggle FPS", "Chat/Console", "Network Stats"
+	JP_TEXT("Inventory Left", "前の武器"), JP_TEXT("Inventory Right", "次の武器"), JP_TEXT("Switch Player View", "主観／客観切り替え"), JP_TEXT("Volume Up", "音量を上げる"), JP_TEXT("Volume Down", "音量を下げる"), JP_TEXT("Zoom Map In", "マップ拡大"), JP_TEXT("Zoom Map Out", "マップ縮小"), JP_TEXT("Toggle FPS", "FPS表示／非表示"), JP_TEXT("Chat/Console", "チャット／コンソール"), JP_TEXT("Network Stats", "ネットワーク状況")
 };
 
 static key_binding_map default_shell_key_bindings = {
@@ -2049,18 +2049,18 @@ static key_binding_map default_shell_key_bindings = {
 };
 
 static const char* hotkey_action_name[NUMBER_OF_HOTKEYS] = {
-	"Hotkey 1",
-	"Hotkey 2",
-	"Hotkey 3",
-	"Hotkey 4",
-	"Hotkey 5",
-	"Hotkey 6",
-	"Hotkey 7",
-	"Hotkey 8",
-	"Hotkey 9",
-	"Hotkey 10",
-	"Hotkey 11",
-	"Hotkey 12",
+	JP_TEXT("Hotkey 1", "ホットキー1"),
+	JP_TEXT("Hotkey 2", "ホットキー2"),
+	JP_TEXT("Hotkey 3", "ホットキー3"),
+	JP_TEXT("Hotkey 4", "ホットキー4"),
+	JP_TEXT("Hotkey 5", "ホットキー5"),
+	JP_TEXT("Hotkey 6", "ホットキー6"),
+	JP_TEXT("Hotkey 7", "ホットキー7"),
+	JP_TEXT("Hotkey 8", "ホットキー8"),
+	JP_TEXT("Hotkey 9", "ホットキー9"),
+	JP_TEXT("Hotkey 10", "ホットキー10"),
+	JP_TEXT("Hotkey 11", "ホットキー11"),
+	JP_TEXT("Hotkey 12", "ホットキー12"),
 };
 
 static key_binding_map default_hotkey_bindings = {
@@ -2292,7 +2292,7 @@ enum {
 	TAB_MORE_KEYS
 };
 
-const std::vector<std::string> mouse_feel_labels = { "Classic", "Modern", "(custom)" };
+const std::vector<std::string> mouse_feel_labels = { JP_TEXT("Classic", "クラシック"), JP_TEXT("Modern", "モダン"), JP_TEXT("(custom)", "（カスタム）") };
 static w_select_popup *mouse_feel_w;
 static w_select_popup *mouse_feel_details_w;
 static w_toggle *mouse_raw_w;
@@ -2442,7 +2442,7 @@ static void mouse_custom_dialog(bool in_game)
 	auto d = std::make_unique<dialog>();
 	
 	vertical_placer *placer = new vertical_placer;
-	placer->dual_add(new w_title("MOUSE ADVANCED"), *d);
+	placer->dual_add(new w_title(JP_TEXT("MOUSE ADVANCED", "マウス拡張設定")), *d);
 	placer->add(new w_spacer());
 	
 	table_placer *table = new table_placer(2, get_theme_space(ITEM_WIDGET), true);
@@ -2454,7 +2454,7 @@ static void mouse_custom_dialog(bool in_game)
 	int hSliderPosition =
 		(int) ((hSensitivityLog - kMinSensitivityLog) * (1000.0f / kSensitivityLogRange) + 0.5f);
 	w_sens_slider *mouse_h_sens_w = new w_sens_slider(1000, hSliderPosition);
-	table->dual_add(mouse_h_sens_w->label("Horizontal Sensitivity"), *d);
+	table->dual_add(mouse_h_sens_w->label(JP_TEXT("Horizontal Sensitivity", "水平方向の感度")), *d);
 	table->dual_add(mouse_h_sens_w, *d);
 
 	float vSensitivity = ((float) input_preferences->sens_vertical) / FIXED_ONE;
@@ -2463,12 +2463,12 @@ static void mouse_custom_dialog(bool in_game)
 	int vSliderPosition =
 		(int) ((vSensitivityLog - kMinSensitivityLog) * (1000.0f / kSensitivityLogRange) + 0.5f);
 	w_sens_slider *mouse_v_sens_w = new w_sens_slider(1000, vSliderPosition);
-	table->dual_add(mouse_v_sens_w->label("Vertical Sensitivity"), *d);
+	table->dual_add(mouse_v_sens_w->label(JP_TEXT("Vertical Sensitivity", "垂直方向の感度")), *d);
 	table->dual_add(mouse_v_sens_w, *d);
 
 	w_toggle *mouse_v_invert_w = new w_toggle(input_preferences->modifiers & _inputmod_invert_mouse);
 	mouse_v_invert_w->set_selection_changed_callback(update_mouse_feel_details);
-	table->dual_add(mouse_v_invert_w->label("Invert Vertical Aim"), *d);
+	table->dual_add(mouse_v_invert_w->label(JP_TEXT("Invert Vertical Aim", "垂直方向のエイミングを反転")), *d);
 	table->dual_add(mouse_v_invert_w, *d);
 
 	table->add_row(new w_spacer(), true);
@@ -2477,27 +2477,27 @@ static void mouse_custom_dialog(bool in_game)
 	mouse_feel_details_w->set_labels(mouse_feel_labels);
 	mouse_feel_details_w->set_selection(mouse_feel_w->get_selection());
 	mouse_feel_details_w->set_popup_callback(mouse_feel_details_changed, NULL);
-	table->dual_add(mouse_feel_details_w->label("Mouse Feel"), *d);
+	table->dual_add(mouse_feel_details_w->label(JP_TEXT("Mouse Feel", "マウスの感覚")), *d);
 	table->dual_add(mouse_feel_details_w, *d);
 	
 	mouse_raw_w = new w_toggle(input_preferences->raw_mouse_input);
 	mouse_raw_w->set_selection_changed_callback(update_mouse_feel_details);
-	table->dual_add(mouse_raw_w->label("Raw Input Mode"), *d);
+	table->dual_add(mouse_raw_w->label(JP_TEXT("Raw Input Mode", "生の入力モード")), *d);
 	table->dual_add(mouse_raw_w, *d);
 	
 	mouse_accel_w = new w_toggle(input_preferences->mouse_accel_type == _mouse_accel_classic);
 	mouse_accel_w->set_selection_changed_callback(update_mouse_feel_details);
-	table->dual_add(mouse_accel_w->label("Acceleration"), *d);
+	table->dual_add(mouse_accel_w->label(JP_TEXT("Acceleration", "マウス移動の加速")), *d);
 	table->dual_add(mouse_accel_w, *d);
 	
 	mouse_vertical_w = new w_toggle(input_preferences->classic_vertical_aim);
 	mouse_vertical_w->set_selection_changed_callback(update_mouse_feel_details);
-	table->dual_add(mouse_vertical_w->label("Adjust Vertical Speed"), *d);
+	table->dual_add(mouse_vertical_w->label(JP_TEXT("Adjust Vertical Speed", "垂直方向の速度の調整")), *d);
 	table->dual_add(mouse_vertical_w, *d);
 	
 	mouse_precision_w = new w_toggle(!input_preferences->extra_mouse_precision);
 	mouse_precision_w->set_selection_changed_callback(update_mouse_feel_details);
-	table->dual_add(mouse_precision_w->label("Snap View to Weapon Aim"), *d);
+	table->dual_add(mouse_precision_w->label(JP_TEXT("Snap View to Weapon Aim", "武器照準のスナップ")), *d);
 	table->dual_add(mouse_precision_w, *d);
 
 	mouse_speed_limit_w = new w_toggle(input_preferences->classic_aim_speed_limits);
@@ -2575,7 +2575,7 @@ static void mouse_custom_dialog(bool in_game)
 
 	horizontal_placer *button_placer = new horizontal_placer;
 	button_placer->dual_add(new w_button("ACCEPT", [=](void* d) { accept(); dialog_ok(d); }, d.get()), *d);
-	button_placer->dual_add(new w_button("CANCEL", dialog_cancel, d.get()), *d);
+	button_placer->dual_add(new w_button(JP_TEXT("CANCEL", "キャンセル"), dialog_cancel, d.get()), *d);
 	placer->add(button_placer, true);
 
 	d->set_widget_placer(placer);
@@ -2596,7 +2596,7 @@ static void controller_details_dialog(bool in_game)
 {
 	auto d = std::make_unique<dialog>();
 	vertical_placer *placer = new vertical_placer;
-	placer->dual_add(new w_title("CONTROLLER ADVANCED"), *d);
+	placer->dual_add(new w_title(JP_TEXT("CONTROLLER ADVANCED", "コントローラー拡張設定")), *d);
 	placer->add(new w_spacer());
 	
 	table_placer *table = new table_placer(2, get_theme_space(ITEM_WIDGET), true);
@@ -2631,7 +2631,7 @@ static void controller_details_dialog(bool in_game)
 	table->dual_add(dead_joy_w_y, *d);
 
 	w_toggle* controller_inverted = new w_toggle(input_preferences->controller_aim_inverted);
-	table->dual_add(controller_inverted->label("Invert Vertical Aim"), *d);
+	table->dual_add(controller_inverted->label(JP_TEXT("Invert Vertical Aim", "垂直方向のエイミングを反転")), *d);
 	table->dual_add(controller_inverted, *d);
 	
 	table->add_row(new w_spacer(), true);
@@ -2683,7 +2683,7 @@ static void controller_details_dialog(bool in_game)
 
 	horizontal_placer *button_placer = new horizontal_placer;
 	button_placer->dual_add(new w_button("ACCEPT", [=](void* d) { accept(); dialog_ok(d); }, d.get()), *d);
-	button_placer->dual_add(new w_button("CANCEL", dialog_cancel, d.get()), *d);
+	button_placer->dual_add(new w_button(JP_TEXT("CANCEL", "キャンセル"), dialog_cancel, d.get()), *d);
 	placer->add(button_placer, true);
 	
 	d->set_widget_placer(placer);
@@ -2709,7 +2709,7 @@ void controls_dialog(bool in_game)
 	// Create dialog
 	auto d = std::make_unique<dialog>();
 	vertical_placer *placer = new vertical_placer;
-	placer->dual_add(new w_title("CONTROLS"), *d);
+	placer->dual_add(new w_title(JP_TEXT("CONTROLS", "操作設定")), *d);
 	placer->add(new w_spacer());
 	
 	// create all key widgets
@@ -2772,7 +2772,7 @@ void controls_dialog(bool in_game)
 	
 	tab_placer* tabs = new tab_placer();
 	
-	std::vector<std::string> labels = { "AIM", "MOVE", "ACTIONS", "HOTKEYS", "INTERFACE", "OTHER" };
+	std::vector<std::string> labels = { JP_TEXT("AIM", "照準"), JP_TEXT("MOVE", "移動"), JP_TEXT("ACTIONS", "アクション"), JP_TEXT("HOTKEYS", "ホットキー"), JP_TEXT("INTERFACE", "インターフェイス"), JP_TEXT("OTHER", "その他") };
 	w_tab *tab_w = new w_tab(labels, tabs);
 	
 	placer->dual_add(tab_w, *d);
@@ -2785,9 +2785,9 @@ void controls_dialog(bool in_game)
 	move_table->col_flags(2, placeable::kAlignLeft);
 	move_table->col_flags(3, placeable::kAlignLeft);
 	move_table->add(new w_spacer(), true);
-	move_table->dual_add(new w_label("Keyboard"), *d);
-	move_table->dual_add(new w_label("Mouse"), *d);
-	move_table->dual_add(new w_label("Controller"), *d);
+	move_table->dual_add(new w_label(JP_TEXT("Keyboard", "キーボード")), *d);
+	move_table->dual_add(new w_label(JP_TEXT("Mouse", "マウス")), *d);
+	move_table->dual_add(new w_label(JP_TEXT("Controller", "コントローラー")), *d);
 	
 	std::vector<int> move_keys = { 0, 1, 4, 5, -1, 16, 15, 17 };
 	for (auto it = move_keys.begin(); it != move_keys.end(); ++it) {
@@ -2817,14 +2817,14 @@ void controls_dialog(bool in_game)
 
 	static const char* run_option_labels[] = {
 		"Hold to Run",
-		"Always Run",
+		JP_TEXT("Always Run", "常時走行"),
 		"Toggle",
 		nullptr
 	};
 
 	static const char* swim_option_labels[] = {
 		"Hold to Swim",
-		"Always Swim",
+		JP_TEXT("Always Swim", "常時泳ぐ"),
 		nullptr
 	};
 
@@ -2870,9 +2870,9 @@ void controls_dialog(bool in_game)
 	look_table->col_flags(2, placeable::kAlignLeft);
 	look_table->col_flags(3, placeable::kAlignLeft);
 	look_table->add(new w_spacer(), true);
-	look_table->dual_add(new w_label("Keyboard"), *d);
-	look_table->dual_add(new w_label("Mouse"), *d);
-	look_table->dual_add(new w_label("Controller"), *d);
+	look_table->dual_add(new w_label(JP_TEXT("Keyboard", "キーボード")), *d);
+	look_table->dual_add(new w_label(JP_TEXT("Mouse", "マウス")), *d);
+	look_table->dual_add(new w_label(JP_TEXT("Controller", "コントローラー")), *d);
 	
 	std::vector<int> look_keys = { 8, 9, 2, 3, -1, 6, 7, 10 };
 	for (auto it = look_keys.begin(); it != look_keys.end(); ++it) {
@@ -2894,16 +2894,16 @@ void controls_dialog(bool in_game)
 					w_text_entry* txt = NULL;
 					switch (i) {
 						case 8:
-							txt = new w_text_entry(12, "move up");
+							txt = new w_text_entry(12, JP_TEXT("move up", "上"));
 							break;
 						case 9:
-							txt = new w_text_entry(12, "move down");
+							txt = new w_text_entry(12, JP_TEXT("move down", "下"));
 							break;
 						case 2:
-							txt = new w_text_entry(12, "move left");
+							txt = new w_text_entry(12, JP_TEXT("move left", "左"));
 							break;
 						case 3:
-							txt = new w_text_entry(12, "move right");
+							txt = new w_text_entry(12, JP_TEXT("move right", "右"));
 							break;
 						default:
 							break;
@@ -2926,7 +2926,7 @@ void controls_dialog(bool in_game)
 	look_options->col_flags(0, placeable::kAlignRight);
 	
 	w_toggle* auto_recenter_w = new w_toggle(!(input_preferences->modifiers & _inputmod_dont_auto_recenter));
-	look_options->dual_add(auto_recenter_w->label("Auto-Recenter View"), *d);
+	look_options->dual_add(auto_recenter_w->label(JP_TEXT("Auto-Recenter View", "視点の自動中央補正")), *d);
 	look_options->dual_add(auto_recenter_w, *d);
 	
 	look_options->add_row(new w_spacer(), true);
@@ -2936,17 +2936,17 @@ void controls_dialog(bool in_game)
 	mouse_options->col_flags(1, placeable::kAlignLeft);
 
 	w_toggle *enable_mouse_w = new w_toggle(input_preferences->input_device == _mouse_yaw_pitch);
-	mouse_options->dual_add(enable_mouse_w->label("Mouse Aiming"), *d);
+	mouse_options->dual_add(enable_mouse_w->label(JP_TEXT("Mouse Aiming", "マウス操作")), *d);
 	mouse_options->dual_add(enable_mouse_w, *d);
 	
 	mouse_feel_w = new w_select_popup();
 	mouse_feel_w->set_labels(mouse_feel_labels);
 	update_mouse_feel(NULL);
-	mouse_options->dual_add(mouse_feel_w->label("Mouse Feel"), *d);
+	mouse_options->dual_add(mouse_feel_w->label(JP_TEXT("Mouse Feel", "マウスの左右")), *d);
 	mouse_options->dual_add(mouse_feel_w, *d);
 	
 	mouse_options->add_row(new w_spacer(), true);
-	mouse_options->dual_add_row(new w_button("MOUSE ADVANCED", [=](void*) { mouse_custom_dialog(in_game); }), *d);
+	mouse_options->dual_add_row(new w_button(JP_TEXT("MOUSE ADVANCED", "マウス拡張"), [=](void*) { mouse_custom_dialog(in_game); }), *d);
 	
 	look_options->add(mouse_options, true);
 	
@@ -2955,15 +2955,15 @@ void controls_dialog(bool in_game)
 	controller_options->col_flags(1, placeable::kAlignLeft);
 	
 	controller_options->dual_add_row(new w_label(""), *d);
-	std::vector<std::string> joystick_aiming_labels = { "Treat as Analog Stick", "Treat as D-Pad" };
+	std::vector<std::string> joystick_aiming_labels = { JP_TEXT("Treat as Analog Stick", "アナログスティック"), JP_TEXT("Treat as D-Pad", "十字キー") };
 	w_select_popup *joystick_aiming_w = new w_select_popup();
 	joystick_aiming_w->set_labels(joystick_aiming_labels);
 	joystick_aiming_w->set_selection(input_preferences->controller_analog ? 0 : 1);
-	controller_options->dual_add(joystick_aiming_w->label("Controller Feel"), *d);
+	controller_options->dual_add(joystick_aiming_w->label(JP_TEXT("Controller Feel", "コントローラーの照準")), *d);
 	controller_options->dual_add(joystick_aiming_w, *d);
 	
 	controller_options->add_row(new w_spacer(), true);
-	controller_options->dual_add_row(new w_button("CONTROLLER ADVANCED", [=](void*) { controller_details_dialog(in_game); }), *d);
+	controller_options->dual_add_row(new w_button(JP_TEXT("CONTROLLER ADVANCED", "コントローラー拡張"), [=](void*) { controller_details_dialog(in_game); }), *d);
 	
 	look_options->add(controller_options, true);
 
@@ -2976,9 +2976,9 @@ void controls_dialog(bool in_game)
 	actions_table->col_flags(2, placeable::kAlignLeft);
 	actions_table->col_flags(3, placeable::kAlignLeft);
 	actions_table->add(new w_spacer(), true);
-	actions_table->dual_add(new w_label("Keyboard"), *d);
-	actions_table->dual_add(new w_label("Mouse"), *d);
-	actions_table->dual_add(new w_label("Controller"), *d);
+	actions_table->dual_add(new w_label(JP_TEXT("Keyboard", "キーボード")), *d);
+	actions_table->dual_add(new w_label(JP_TEXT("Mouse", "マウス")), *d);
+	actions_table->dual_add(new w_label(JP_TEXT("Controller", "コントローラー")), *d);
 	
 	std::vector<int> actions_keys = { 13, 14, 11, 12, -1, 18, -1, 20, 108 };
 	for (auto it = actions_keys.begin(); it != actions_keys.end(); ++it) {
@@ -3007,15 +3007,15 @@ void controls_dialog(bool in_game)
 	actions_options->col_flags(0, placeable::kAlignRight);
 
 	w_toggle *weapon_w = new w_toggle(!(input_preferences->modifiers & _inputmod_dont_switch_to_new_weapon));
-	actions_options->dual_add(weapon_w->label("Auto-Switch Weapons"), *d);
+	actions_options->dual_add(weapon_w->label(JP_TEXT("Auto-Switch Weapons", "武器の自動切り替え")), *d);
 	actions_options->dual_add(weapon_w, *d);
 	
 	actions->add(actions_options, true);
 	
 	actions->add(new w_spacer(), true);
-	actions->dual_add(new w_static_text("Warning: Auto-Switch Weapons is always ON in"), *d);
-	actions->dual_add(new w_static_text("network play.  Turning it OFF will also disable"), *d);
-	actions->dual_add(new w_static_text("film recording for single-player games."), *d);
+	actions->dual_add(new w_static_text(JP_TEXT("Warning: Auto-Switch Weapons is always ON in", "注意：武器の自動切換えと視点の自動中央補正は、ネットワークプレイで")), *d);
+	actions->dual_add(new w_static_text(JP_TEXT("network play.  Turning it OFF will also disable", "自動的にオンになります。シングルプレイヤーモードでどちらかをオフにすると、")), *d);
+	actions->dual_add(new w_static_text(JP_TEXT("film recording for single-player games.", "映画の録画が自動的に無効化されます。")), *d);
 
 	vertical_placer* hotkeys = new vertical_placer();
 	table_placer* hotkey_table = new table_placer(4, get_theme_space(ITEM_WIDGET), true);
@@ -3024,9 +3024,9 @@ void controls_dialog(bool in_game)
 	hotkey_table->col_flags(2, placeable::kAlignLeft);
 	hotkey_table->col_flags(3, placeable::kAlignLeft);
 	hotkey_table->add(new w_spacer(), true);
-	hotkey_table->dual_add(new w_label("Keyboard"), *d);
-	hotkey_table->dual_add(new w_label("Mouse"), *d);
-	hotkey_table->dual_add(new w_label("Controller"), *d);
+	hotkey_table->dual_add(new w_label(JP_TEXT("Keyboard", "キーボード")), *d);
+	hotkey_table->dual_add(new w_label(JP_TEXT("Mouse", "マウス")), *d);
+	hotkey_table->dual_add(new w_label(JP_TEXT("Controller", "コントローラー")), *d);
 
 	for (auto i = 0; i < NUMBER_OF_HOTKEYS; ++i)
 	{
@@ -3046,7 +3046,7 @@ void controls_dialog(bool in_game)
 
 	hotkeys->add(new w_spacer(), true);
 	hotkeys->dual_add(new w_static_text("Hotkeys 1-9 are used to switch weapons, but can be overridden by Lua scripts"), *d);
-	hotkeys->dual_add(new w_static_text("Hotkeys 10-12 are reserved for Lua scripts"), *d);
+	hotkeys->dual_add(new w_static_text(JP_TEXT("Hotkeys 10-12 are reserved for Lua scripts", "ホットキー10〜12はLuaスクリプト用に予約されています。")), *d);
 
 	vertical_placer *iface = new vertical_placer();
 	table_placer *interface_table = new table_placer(4, get_theme_space(ITEM_WIDGET), true);
@@ -3055,14 +3055,14 @@ void controls_dialog(bool in_game)
 	interface_table->col_flags(2, placeable::kAlignLeft);
 	interface_table->col_flags(3, placeable::kAlignLeft);
 	interface_table->add(new w_spacer(), true);
-	interface_table->dual_add(new w_label("Keyboard"), *d);
-	interface_table->dual_add(new w_label("Mouse"), *d);
-	interface_table->dual_add(new w_label("Controller"), *d);
+	interface_table->dual_add(new w_label(JP_TEXT("Keyboard", "キーボード")), *d);
+	interface_table->dual_add(new w_label(JP_TEXT("Mouse", "マウス")), *d);
+	interface_table->dual_add(new w_label(JP_TEXT("Controller", "コントローラー")), *d);
 	
 	std::vector<int> interface_keys = { 19, 105, 106, -1, 103, 104, -1, 100, 101, -1, 102, 107, 109, -1, -2 };
 	for (auto it = interface_keys.begin(); it != interface_keys.end(); ++it) {
 		if (*it == -2) {
-			interface_table->dual_add(new w_label("Exit Game"), *d);
+			interface_table->dual_add(new w_label(JP_TEXT("Exit Game", "ゲーム終了")), *d);
 			w_prefs_key *kb = new w_prefs_key(SDL_SCANCODE_ESCAPE, w_key::KeyboardKey);
 			kb->set_enabled(false);
 			interface_table->dual_add(kb, *d);
@@ -3091,35 +3091,35 @@ void controls_dialog(bool in_game)
 	iface->add(interface_table, true);
 
 	vertical_placer *other = new vertical_placer();
-	other->dual_add(new w_static_text("These keyboard shortcuts cannot be changed."), *d);
+	other->dual_add(new w_static_text(JP_TEXT("These keyboard shortcuts cannot be changed.", "これらのキーボードショートカットは変更できません。")), *d);
 	other->add(new w_spacer());
 
 	table_placer *other_table = new table_placer(2, get_theme_space(ITEM_WIDGET), true);
-	other_table->dual_add(new w_label("Main Menu"), *d);
-	other_table->dual_add(new w_label("In Game"), *d);
+	other_table->dual_add(new w_label(JP_TEXT("Main Menu", "メインメニュー")), *d);
+	other_table->dual_add(new w_label(JP_TEXT("In Game", "ゲーム中")), *d);
 
 	table_placer *other_menu = new table_placer(2, get_theme_space(ITEM_WIDGET), false);
 	other_menu->col_flags(0, placeable::kAlignRight);
 	other_menu->col_flags(1, placeable::kAlignLeft);
 	std::vector<std::string> menu_shortcuts = {
-		"N", "Begin new game",
+		"N", JP_TEXT("Begin new game", "新規ゲーム開始"),
 #if (defined(__APPLE__) && defined(__MACH__))
-		"Cmd-Option-N", "Level select",
+		"Cmd-Option-N", JP_TEXT("Level select", "レベル選択"),
 #else
-		"Ctrl+Shift+N", "Level select",
+		"Ctrl+Shift+N", JP_TEXT("Level select", "レベル選択"),
 #endif
-		"O", "Continue saved game",
-		"G", "Gather network game",
-		"J", "Join network game",
-		"R", "Replay saved film",
-		"P", "Preferences",
-		"Q", "Quit",
-		"C", "Scenario credits",
-		"A", "About Aleph One",
+		"O", JP_TEXT("Continue saved game", "保存したゲームを再開"),
+		"G", JP_TEXT("Gather network game", "ネットワークゲーム集合"),
+		"J", JP_TEXT("Join network game", "ネットワークゲーム参加"),
+		"R", JP_TEXT("Replay saved film", "保存した映画の再生"),
+		"P", JP_TEXT("Preferences", "初期設定"),
+		"Q", JP_TEXT("Quit", "終了"),
+		"C", JP_TEXT("Scenario credits", "シナリオクレジット"),
+		"A", JP_TEXT("About Aleph One", "Aleph Oneについて"),
 #if (defined(__APPLE__) && defined(__MACH__))
-		"Cmd-Return", "Toggle fullscreen",
+		"Cmd-Return", JP_TEXT("Toggle fullscreen", "フルスクリーン切り替え"),
 #else
-		"Alt+Enter", "Toggle fullscreen",
+		"Alt+Enter", JP_TEXT("Toggle fullscreen", "フルスクリーン切り替え"),
 #endif
 	};
 	for (auto it = menu_shortcuts.begin(); it != menu_shortcuts.end(); ++it) {
@@ -3131,24 +3131,24 @@ void controls_dialog(bool in_game)
 	other_game->col_flags(0, placeable::kAlignRight);
 	other_game->col_flags(1, placeable::kAlignLeft);
 	std::vector<std::string> game_shortcuts = {
-		"F1", "Decrease resolution",
-		"F2", "Increase resolution",
-		"F8", "Crosshairs",
-		"F9", "Screenshot",
-		"F10", "Debug info",
+		"F1", JP_TEXT("Decrease resolution", "解像度を下げる"),
+		"F2", JP_TEXT("Increase resolution", "解像度を上げる"),
+		"F8", JP_TEXT("Crosshairs", "クロスヘアー"),
+		"F9", JP_TEXT("Screenshot", "スクリーンショット"),
+		"F10", JP_TEXT("Debug info", "デバッグ情報"),
 #ifdef HAVE_STEAM
-		"Shift+F11", "Decrease brightness",
-		"Shift+F12", "Increase brightness",
+		"Shift+F11", JP_TEXT("Decrease brightness", "暗くする"),
+		"Shift+F12", JP_TEXT("Increase brightness", "明るくする"),
 #else
-		"F11", "Decrease brightness",
-		"F12", "Increase brightness",
+		"F11", JP_TEXT("Decrease brightness", "暗くする"),
+		"F12", JP_TEXT("Increase brightness", "明るくする"),
 #endif
 #if (defined(__APPLE__) && defined(__MACH__))
-		"Cmd-Return", "Toggle fullscreen",
+		"Cmd-Return", JP_TEXT("Toggle fullscreen", "フルスクリーン切り替え"),
 #else
-		"Alt+Enter", "Toggle fullscreen",
+		"Alt+Enter", JP_TEXT("Toggle fullscreen", "フルスクリーン切り替え"),
 #endif
-		"Escape", "Exit game"
+		"Escape", JP_TEXT("Exit game", "ゲーム終了")
 	};
 	for (auto it = game_shortcuts.begin(); it != game_shortcuts.end(); ++it) {
 		other_game->dual_add(new w_label(it->c_str()), *d);
@@ -3166,7 +3166,7 @@ void controls_dialog(bool in_game)
 	placer->add(tabs, true);
 
 	placer->add(new w_spacer(), true);
-	placer->dual_add(new w_button("RESET ALL KEYS TO DEFAULTS", load_default_keys, d.get()), *d);
+	placer->dual_add(new w_button(JP_TEXT("RESET ALL KEYS TO DEFAULTS", "初期設定に戻す"), load_default_keys, d.get()), *d);
 	placer->add(new w_spacer(), true);
 	
 	const auto accept = [=]()
@@ -3263,7 +3263,7 @@ void controls_dialog(bool in_game)
 											 accept();
 											 dialog_ok(d);
 										 }, d.get()), *d);
-	button_placer->dual_add(new w_button("CANCEL", dialog_cancel, d.get()), *d);
+	button_placer->dual_add(new w_button(JP_TEXT("CANCEL", "キャンセル"), dialog_cancel, d.get()), *d);
 	placer->add(button_placer, true);
 
 	d->set_widget_placer(placer);
@@ -3282,7 +3282,7 @@ void controls_dialog(bool in_game)
 }
 
 static const char* solo_lua_compatibility_labels[3] = {
-	"Automatic", "Manual", nullptr
+	JP_TEXT("Automatic", "自動"), "Manual", nullptr
 };
 
 static void plugins_dialog(void* arg)
@@ -3291,7 +3291,7 @@ static void plugins_dialog(void* arg)
 
 	dialog d;
 	vertical_placer *placer = new vertical_placer;
-	w_title *w_header = new w_title("PLUGINS");
+	w_title *w_header = new w_title(JP_TEXT("PLUGINS", "プラグイン"));
 	placer->dual_add(w_header, d);
 	placer->add(new w_spacer, true);
 
@@ -3315,7 +3315,7 @@ static void plugins_dialog(void* arg)
 	horizontal_placer* button_placer = new horizontal_placer;
 	w_button* accept_w = new w_button("ACCEPT", dialog_ok, &d);
 	button_placer->dual_add(accept_w, d);
-	w_button* cancel_w = new w_button("CANCEL", dialog_cancel, &d);
+	w_button* cancel_w = new w_button(JP_TEXT("CANCEL", "キャンセル"), dialog_cancel, &d);
 	button_placer->dual_add(cancel_w, d);
 
 	placer->add(button_placer, true);
@@ -3389,7 +3389,7 @@ static void environment_dialog(void *arg)
 	// Create dialog
 	dialog d;
 	vertical_placer *placer = new vertical_placer;
-	w_title *w_header = new w_title("ENVIRONMENT SETTINGS");
+	w_title *w_header = new w_title(JP_TEXT("ENVIRONMENT SETTINGS", "環境設定"));
 	placer->dual_add(w_header, d);
 	placer->add(new w_spacer, true);
 
@@ -3397,42 +3397,42 @@ static void environment_dialog(void *arg)
 	table->col_flags(0, placeable::kAlignRight);
 	
 #ifndef MAC_APP_STORE
-	w_env_select *map_w = new w_env_select(environment_preferences->map_file, "AVAILABLE MAPS", _typecode_scenario, &d);
-	table->dual_add(map_w->label("Map"), d);
+	w_env_select *map_w = new w_env_select(environment_preferences->map_file, JP_TEXT("AVAILABLE MAPS", "利用可能なマップ"), _typecode_scenario, &d);
+	table->dual_add(map_w->label(JP_TEXT("Map", "マップ")), d);
 	table->dual_add(map_w, d);
 	
-	w_env_select *physics_w = new w_env_select(environment_preferences->physics_file, "AVAILABLE PHYSICS MODELS", _typecode_physics, &d);
-	table->dual_add(physics_w->label("Physics"), d);
+	w_env_select *physics_w = new w_env_select(environment_preferences->physics_file, JP_TEXT("AVAILABLE PHYSICS MODELS", "利用可能な物理モデル"), _typecode_physics, &d);
+	table->dual_add(physics_w->label(JP_TEXT("Physics", "物理モデル")), d);
 	table->dual_add(physics_w, d);
 
-	w_env_select *shapes_w = new w_env_select(environment_preferences->shapes_file, "AVAILABLE SHAPES", _typecode_shapes, &d);
-	table->dual_add(shapes_w->label("Shapes"), d);
+	w_env_select *shapes_w = new w_env_select(environment_preferences->shapes_file, JP_TEXT("AVAILABLE SHAPES", "利用可能な形態"), _typecode_shapes, &d);
+	table->dual_add(shapes_w->label(JP_TEXT("Shapes", "形態")), d);
 	table->dual_add(shapes_w, d);
 
-	w_env_select *sounds_w = new w_env_select(environment_preferences->sounds_file, "AVAILABLE SOUNDS", _typecode_sounds, &d);
-	table->dual_add(sounds_w->label("Sounds"), d);
+	w_env_select *sounds_w = new w_env_select(environment_preferences->sounds_file, JP_TEXT("AVAILABLE SOUNDS", "利用可能なサウンド"), _typecode_sounds, &d);
+	table->dual_add(sounds_w->label(JP_TEXT("Sounds", "サウンド")), d);
 	table->dual_add(sounds_w, d);
 
-	w_env_select* resources_w = new w_env_select(environment_preferences->resources_file, "AVAILABLE FILES", _typecode_application, &d);
-	table->dual_add(resources_w->label("External Resources"), d);
+	w_env_select* resources_w = new w_env_select(environment_preferences->resources_file, JP_TEXT("AVAILABLE FILES", "利用可能なファイル"), _typecode_application, &d);
+	table->dual_add(resources_w->label(JP_TEXT("External Resources", "外部リソース")), d);
 	table->dual_add(resources_w, d);
 #endif
 
 #ifndef MAC_APP_STORE
 	table->add_row(new w_spacer, true);
-	table->dual_add_row(new w_static_text("Solo Script"), d);
+	table->dual_add_row(new w_static_text(JP_TEXT("Solo Script", "ソロスクリプト")), d);
 	w_enabling_toggle* use_solo_lua_w = new w_enabling_toggle(environment_preferences->use_solo_lua);
-	table->dual_add(use_solo_lua_w->label("Use Solo Script"), d);
+	table->dual_add(use_solo_lua_w->label(JP_TEXT("Use Solo Script", "ソロスクリプトを使用")), d);
 	table->dual_add(use_solo_lua_w, d);
 
 	w_env_select *solo_lua_w = new w_env_select(environment_preferences->solo_lua_file, "AVAILABLE SOLO SCRIPTS", _typecode_netscript, &d);
-	table->dual_add(solo_lua_w->label("Script File"), d);
+	table->dual_add(solo_lua_w->label(JP_TEXT("Script File", "スクリプトファイル")), d);
 	table->dual_add(solo_lua_w, d);
 	use_solo_lua_w->add_dependent_widget(solo_lua_w);
 #endif
 
 	table->add_row(new w_spacer, true);
-	table->dual_add_row(new w_static_text("Film Playback"), d);
+	table->dual_add_row(new w_static_text(JP_TEXT("Film Playback", "フィルム再生")), d);
 
 	w_select* film_profile_w = new w_select(environment_preferences->film_profile, film_profile_labels);
 	table->dual_add(film_profile_w->label("Unversioned Film Profile"), d);
@@ -3440,12 +3440,12 @@ static void environment_dialog(void *arg)
 	
 #ifndef MAC_APP_STORE
 	w_enabling_toggle* use_replay_net_lua_w = new w_enabling_toggle(environment_preferences->use_replay_net_lua);
-	table->dual_add(use_replay_net_lua_w->label("Use Netscript in Films"), d);
+	table->dual_add(use_replay_net_lua_w->label(JP_TEXT("Use Netscript in Films", "フィルムでのネットスクリプト")), d);
 	table->dual_add(use_replay_net_lua_w, d);
 	
 	w_env_select *replay_net_lua_w = new w_env_select(network_preferences->netscript_file, "AVAILABLE NETSCRIPTS", _typecode_netscript, &d);
 	replay_net_lua_w->set_prefer_net(true);
-	table->dual_add(replay_net_lua_w->label("Netscript File"), d);
+	table->dual_add(replay_net_lua_w->label(JP_TEXT("Netscript File", "ネットスクリプトファイル")), d);
 	table->dual_add(replay_net_lua_w, d);
 	use_replay_net_lua_w->add_dependent_widget(replay_net_lua_w);
 #endif
@@ -3455,11 +3455,11 @@ static void environment_dialog(void *arg)
 	table->dual_add(auto_play_demos_w, d);
 	
 	table->add_row(new w_spacer, true);
-	table->dual_add_row(new w_static_text("Options"), d);
+	table->dual_add_row(new w_static_text(JP_TEXT("Options", "オプション")), d);
 
 #ifndef MAC_APP_STORE
 	w_toggle *hide_extensions_w = new w_toggle(environment_preferences->hide_extensions);
-	table->dual_add(hide_extensions_w->label("Hide File Extensions"), d);
+	table->dual_add(hide_extensions_w->label(JP_TEXT("Hide File Extensions", "ファイル拡張子を隠す")), d);
 	table->dual_add(hide_extensions_w, d);
 #endif
 
@@ -3474,7 +3474,7 @@ static void environment_dialog(void *arg)
 		if (max_saves_values[i] == environment_preferences->maximum_quick_saves)
 			max_saves_w->set_selection(i);
 	}
-	table->dual_add(max_saves_w->label("Unnamed Saves to Keep"), d);
+	table->dual_add(max_saves_w->label(JP_TEXT("Unnamed Saves to Keep", "保持するデータ件数")), d);
 	table->dual_add(max_saves_w, d);
 
 	placer->add(table, true);
@@ -3484,7 +3484,7 @@ static void environment_dialog(void *arg)
 	horizontal_placer *button_placer = new horizontal_placer;
 	w_button *w_accept = new w_button("ACCEPT", dialog_ok, &d);
 	button_placer->dual_add(w_accept, d);
-	w_button *w_cancel = new w_button("CANCEL", dialog_cancel, &d);
+	w_button *w_cancel = new w_button(JP_TEXT("CANCEL", "キャンセル"), dialog_cancel, &d);
 	button_placer->dual_add(w_cancel, d);
 	placer->add(button_placer, true);
 
@@ -3616,7 +3616,7 @@ struct set_latency_tolerance
 {
 	void operator() (const std::string& arg) const {
 		hub_set_minimum_send_period(atoi(arg.c_str()));
-		screen_printf("latency tolerance is now %i", atoi(arg.c_str()));
+		screen_printf(JP_TEXT("latency tolerance is now %i", "現在の待ち時間の許容範囲は、 %i です。"), atoi(arg.c_str()));
 		write_preferences();
 	}
 };
@@ -3624,7 +3624,7 @@ struct set_latency_tolerance
 struct get_latency_tolerance
 {
 	void operator() (const std::string&) const {
-		screen_printf("latency tolerance is %i", hub_get_minimum_send_period());
+		screen_printf(JP_TEXT("latency tolerance is %i", "遅延許容値は %i です。"), hub_get_minimum_send_period());
 	}
 };
 

@@ -15,7 +15,7 @@ STEAMSHIM_CHILD =
 endif
 
 libmisc_a_SOURCES = achievements.h ActionQueues.h alephversion.h binders.h CircularByteBuffer.h \
-  CircularQueue.h Console.h DefaultStringSets.h game_errors.h \
+  CircularQueue.h Console.h DefaultStringSets.h DefaultStringSets_ja.h game_errors.h \
   interface.h interface_menus.h key_definitions.h Logging.h \
   PlayerImage_sdl.h \
   PlayerName.h preference_dialogs.h preferences.h \

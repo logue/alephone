@@ -19,6 +19,7 @@
 	
 */
 
+#include "cseries.h"
 #include "preference_dialogs.h"
 #include "preferences.h"
 #include "binders.h"
@@ -262,19 +263,19 @@ void OpenGLDialog::OpenGLPrefsByRunning ()
 }
 
 static const char *far_filter_labels[5] = {
-	"None", "Linear", "Bilinear", "Trilinear", NULL
+	JP_TEXT("None", "なし"), JP_TEXT("Linear", "リニア"), JP_TEXT("Bilinear", "バイリニア"), JP_TEXT("Trilinear", "トリニア"), NULL
 };
 
 static const char *near_filter_labels[3] = {
-	"None", "Linear", NULL
+	JP_TEXT("None", "なし"), JP_TEXT("Linear", "リニア"), NULL
 };
 
 static std::vector<std::string> ephemera_quality_labels {
-	"Off",
-	"Low",
-	"Medium",
-	"High",
-	"Ultra"
+	JP_TEXT("Off", "切り"),
+	JP_TEXT("Low", "低"),
+	JP_TEXT("Medium", "中"),
+	JP_TEXT("High", "高"),
+	JP_TEXT("Ultra", "最高")
 };
 
 class w_aniso_slider : public w_slider {
@@ -298,7 +299,7 @@ public:
 	{
 
 		vertical_placer *placer = new vertical_placer;
-		placer->dual_add(new w_title("OPENGL OPTIONS"), m_dialog);
+		placer->dual_add(new w_title(JP_TEXT("OPENGL OPTIONS", "OpenGLのオプション")), m_dialog);
 		placer->add(new w_spacer(), true);
 		
 		// horizontal_placer *tabs_placer = new horizontal_placer;
@@ -313,8 +314,8 @@ public:
 		m_tabs = new tab_placer();
 
 		std::vector<std::string> labels;
-		labels.push_back("GENERAL");
-		labels.push_back("ADVANCED");
+		labels.push_back(JP_TEXT("GENERAL", "一般"));
+		labels.push_back(JP_TEXT("ADVANCED", "拡張"));
 		w_tab *tabs = new w_tab(labels, m_tabs);
 		placer->dual_add(tabs, m_dialog);
 		
@@ -325,23 +326,23 @@ public:
 		general_table->col_flags(1, placeable::kAlignLeft);
 		
 		w_toggle *fog_w = new w_toggle(false);
-		general_table->dual_add(fog_w->label("Fog"), m_dialog);
+		general_table->dual_add(fog_w->label(JP_TEXT("Fog", "フォグ")), m_dialog);
 		general_table->dual_add(fog_w, m_dialog);
 
 		w_toggle *fader_w = new w_toggle(false);
-		general_table->dual_add(fader_w->label("Color Effects"), m_dialog);
+		general_table->dual_add(fader_w->label(JP_TEXT("Color Effects", "カラーエフェクト")), m_dialog);
 		general_table->dual_add(fader_w, m_dialog);
 
 		w_toggle *liq_w = new w_toggle(false);
-		general_table->dual_add(liq_w->label("Transparent Liquids"), m_dialog);
+		general_table->dual_add(liq_w->label(JP_TEXT("Transparent Liquids", "液面を半透明化")), m_dialog);
 		general_table->dual_add(liq_w, m_dialog);
 
 		w_toggle *models_w = new w_toggle(false);
-		general_table->dual_add(models_w->label("3D Models"), m_dialog);
+		general_table->dual_add(models_w->label(JP_TEXT("3D Models", "3Dモデル")), m_dialog);
 		general_table->dual_add(models_w, m_dialog);
 
 		w_enabling_toggle *perspective_w = new w_enabling_toggle(false);
-		general_table->dual_add(perspective_w->label("3D Perspective"), m_dialog);
+		general_table->dual_add(perspective_w->label(JP_TEXT("3D Perspective", "3D 遠近法")), m_dialog);
 
 		auto billboard_placer = new horizontal_placer(get_theme_space(ITEM_WIDGET));
 
@@ -359,26 +360,26 @@ public:
 		general_table->add(billboard_placer, true);
 
 		w_toggle *blur_w = new w_toggle(false);
-		general_table->dual_add(blur_w->label("Bloom Effects"), m_dialog);
+		general_table->dual_add(blur_w->label(JP_TEXT("Bloom Effects", "ブルームエフェクト")), m_dialog);
 		general_table->dual_add(blur_w, m_dialog);
 		
 		w_toggle *bump_w = new w_toggle(false);
-		general_table->dual_add(bump_w->label("Bump Mapping"), m_dialog);
+		general_table->dual_add(bump_w->label(JP_TEXT("Bump Mapping", "バンプマッピング")), m_dialog);
 		general_table->dual_add(bump_w, m_dialog);
 
 		w_select_popup* ephemera_w = new w_select_popup();
 		ephemera_w->set_labels(ephemera_quality_labels);
-		general_table->dual_add(ephemera_w->label("Scripted Effects Quality"), m_dialog);
+		general_table->dual_add(ephemera_w->label(JP_TEXT("Scripted Effects Quality", "スクリプトによるエフェクトのクオリティ")), m_dialog);
 		general_table->dual_add(ephemera_w, m_dialog);
 		
 		general_table->add_row(new w_spacer(), true);
 
 		w_toggle *vsync_w = new w_toggle(false);
-		general_table->dual_add(vsync_w->label("VSync"), m_dialog);
+		general_table->dual_add(vsync_w->label(JP_TEXT("VSync", "垂直同期")), m_dialog);
 		general_table->dual_add(vsync_w, m_dialog);
 
 		w_aniso_slider* aniso_w = new w_aniso_slider(6, 1);
-		general_table->dual_add(aniso_w->label("Anisotropic Filtering"),m_dialog);
+		general_table->dual_add(aniso_w->label(JP_TEXT("Anisotropic Filtering", "異方性フィルタリング")),m_dialog);
 		general_table->dual_add(aniso_w, m_dialog);
 
 		w_toggle *srgb_w = new w_toggle(false);
@@ -388,25 +389,25 @@ public:
 
 		general_table->add_row(new w_spacer(), true);
 
-		general_table->dual_add_row(new w_static_text("Replacement Texture Quality"), m_dialog);
+		general_table->dual_add_row(new w_static_text(JP_TEXT("Replacement Texture Quality", "外部テスクチャのクオリティ")), m_dialog);
 	
 		w_select_popup *texture_quality_wa[OGL_NUMBER_OF_TEXTURE_TYPES];
 		for (int i = 0; i < OGL_NUMBER_OF_TEXTURE_TYPES; i++) texture_quality_wa[i] = NULL;
 		
 		texture_quality_wa[OGL_Txtr_Wall] =  new w_select_popup ();
-		general_table->dual_add(texture_quality_wa[OGL_Txtr_Wall]->label("Walls"), m_dialog);
+		general_table->dual_add(texture_quality_wa[OGL_Txtr_Wall]->label(JP_TEXT("Walls", "壁")), m_dialog);
 		general_table->dual_add(texture_quality_wa[OGL_Txtr_Wall], m_dialog);
 		
 		texture_quality_wa[OGL_Txtr_Landscape] = new w_select_popup ();
-		general_table->dual_add(texture_quality_wa[OGL_Txtr_Landscape]->label("Landscapes"), m_dialog);
+		general_table->dual_add(texture_quality_wa[OGL_Txtr_Landscape]->label(JP_TEXT("Landscapes", "背景")), m_dialog);
 		general_table->dual_add(texture_quality_wa[OGL_Txtr_Landscape], m_dialog);
 
 		texture_quality_wa[OGL_Txtr_Inhabitant] = new w_select_popup ();
-		general_table->dual_add(texture_quality_wa[OGL_Txtr_Inhabitant]->label("Sprites"), m_dialog);
+		general_table->dual_add(texture_quality_wa[OGL_Txtr_Inhabitant]->label(JP_TEXT("Sprites", "スプライト")), m_dialog);
 		general_table->dual_add(texture_quality_wa[OGL_Txtr_Inhabitant], m_dialog);
 
 		texture_quality_wa[OGL_Txtr_WeaponsInHand] = new w_select_popup ();
-		general_table->dual_add(texture_quality_wa[OGL_Txtr_WeaponsInHand]->label("Weapons in Hand"), m_dialog);
+		general_table->dual_add(texture_quality_wa[OGL_Txtr_WeaponsInHand]->label(JP_TEXT("Weapons in Hand", "手中の武器")), m_dialog);
 		general_table->dual_add(texture_quality_wa[OGL_Txtr_WeaponsInHand], m_dialog);
 
 		texture_quality_wa[OGL_Txtr_HUD] = new w_select_popup();
@@ -414,15 +415,15 @@ public:
 		general_table->dual_add(texture_quality_wa[OGL_Txtr_HUD], m_dialog);
 
 		w_select_popup *model_quality_w = new w_select_popup();
-		general_table->dual_add(model_quality_w->label("3D Model Skins"), m_dialog);
+		general_table->dual_add(model_quality_w->label(JP_TEXT("3D Model Skins", "3Dモデルのスキン")), m_dialog);
 		general_table->dual_add(model_quality_w, m_dialog);
 	
 		vector<string> tex_quality_strings;
-		tex_quality_strings.push_back ("Unlimited");
-		tex_quality_strings.push_back ("Normal");
-		tex_quality_strings.push_back ("High");
-		tex_quality_strings.push_back ("Higher");
-		tex_quality_strings.push_back ("Highest");
+		tex_quality_strings.push_back (JP_TEXT("Unlimited", "無制限"));
+		tex_quality_strings.push_back (JP_TEXT("Normal", "通常"));
+		tex_quality_strings.push_back (JP_TEXT("High", "高い"));
+		tex_quality_strings.push_back (JP_TEXT("Higher", "高品位"));
+		tex_quality_strings.push_back (JP_TEXT("Highest", "最高品位"));
 	
 		for (int i = 0; i < OGL_NUMBER_OF_TEXTURE_TYPES; i++) {
 			if (texture_quality_wa[i]) {
@@ -436,7 +437,7 @@ public:
 		table_placer *advanced_table = new table_placer(2, get_theme_space(ITEM_WIDGET), true);
 		advanced_table->col_flags(0, placeable::kAlignRight);
 	
-		advanced_table->dual_add_row(new w_static_text("Texture Filtering"), m_dialog);
+		advanced_table->dual_add_row(new w_static_text(JP_TEXT("Texture Filtering", "テスクチャのフィルタリング")), m_dialog);
 		advanced_placer->add(advanced_table, true);
 
 		w_select* near_filter_wa[OGL_NUMBER_OF_TEXTURE_TYPES];
@@ -451,10 +452,10 @@ public:
 		}
 		
 		w_label* near_filter_labels[OGL_NUMBER_OF_TEXTURE_TYPES];
-		near_filter_labels[OGL_Txtr_Wall] = new w_label("Walls");
-		near_filter_labels[OGL_Txtr_Inhabitant] = new w_label("Sprites");
-		near_filter_labels[OGL_Txtr_Landscape] = new w_label("Landscapes");
-		near_filter_labels[OGL_Txtr_WeaponsInHand] = new w_label("Weapons in Hand");
+		near_filter_labels[OGL_Txtr_Wall] = new w_label(JP_TEXT("Walls", "壁"));
+		near_filter_labels[OGL_Txtr_Inhabitant] = new w_label(JP_TEXT("Sprites", "スプライト"));
+		near_filter_labels[OGL_Txtr_Landscape] = new w_label(JP_TEXT("Landscapes", "背景"));
+		near_filter_labels[OGL_Txtr_WeaponsInHand] = new w_label(JP_TEXT("Weapons in Hand", "手中の武器"));
 		near_filter_labels[OGL_Txtr_HUD] = new w_label("HUD / Terminals");
 	
 		table_placer *ftable = new table_placer(3, get_theme_space(ITEM_WIDGET));
@@ -464,8 +465,8 @@ public:
 		ftable->col_flags(2, placeable::kAlignLeft);
 		
 		ftable->add(new w_spacer(), true);
-		ftable->dual_add(new w_label("Near"), m_dialog);
-		ftable->dual_add(new w_label("Distant"), m_dialog);
+		ftable->dual_add(new w_label(JP_TEXT("Near", "近距離")), m_dialog);
+		ftable->dual_add(new w_label(JP_TEXT("Distant", "遠距離")), m_dialog);
 		
 		for (int i = 0; i < OGL_NUMBER_OF_TEXTURE_TYPES; ++i)
 		{
@@ -497,10 +498,10 @@ public:
 		}
 
 		w_label *texture_labels[OGL_NUMBER_OF_TEXTURE_TYPES];
-		texture_labels[OGL_Txtr_Wall] = new w_label("Walls");
-		texture_labels[OGL_Txtr_Landscape] = new w_label("Landscapes");
-		texture_labels[OGL_Txtr_Inhabitant] = new w_label("Sprites");
-		texture_labels[OGL_Txtr_WeaponsInHand] = new w_label("Weapons in Hand");
+		texture_labels[OGL_Txtr_Wall] = new w_label(JP_TEXT("Walls", "壁"));
+		texture_labels[OGL_Txtr_Landscape] = new w_label(JP_TEXT("Landscapes", "背景"));
+		texture_labels[OGL_Txtr_Inhabitant] = new w_label(JP_TEXT("Sprites", "スプライト"));
+		texture_labels[OGL_Txtr_WeaponsInHand] = new w_label(JP_TEXT("Weapons in Hand", "手中の武器"));
 		texture_labels[OGL_Txtr_HUD] = new w_label("HUD / Terminals");
 
 		m_tabs->add(general_table, true);
@@ -513,7 +514,7 @@ public:
 		w_button* ok_w = new w_button("ACCEPT");
 		button_placer->dual_add(ok_w, m_dialog);
 		
-		w_button* cancel_w = new w_button("CANCEL");
+		w_button* cancel_w = new w_button(JP_TEXT("CANCEL", "キャンセル"));
 		button_placer->dual_add(cancel_w, m_dialog);
 		placer->add(button_placer, true);
 

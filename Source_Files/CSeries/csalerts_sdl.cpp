@@ -63,9 +63,9 @@ void system_alert_user(const char* message, short severity)
 	} else {
 		type = MB_ICONERROR|MB_OK;
 	}
-	MessageBoxW(NULL, utf8_to_wide(message).c_str(), severity == infoError ? L"Warning" : L"Error", type);
+	MessageBoxW(NULL, utf8_to_wide(message).c_str(), severity == infoError ? JP_TEXT(L"Warning", L"警告") : JP_TEXT(L"Error", L"エラー"), type);
 #else
-	fprintf(stderr, "%s: %s\n", severity == infoError ? "INFO" : "FATAL", message);
+	fprintf(stderr, "%s: %s\n", severity == infoError ? JP_TEXT("INFO", "情報") : JP_TEXT("FATAL", "致命的エラー"), message);
 #endif	
 }
 
@@ -92,7 +92,7 @@ bool system_alert_choose_scenario(char *chosen_dir)
 #if defined(__WIN32__)
 	BROWSEINFOW bi = { 0 };
 	wchar_t path[MAX_PATH];
-	bi.lpszTitle = L"Select a scenario to play:";
+	bi.lpszTitle = JP_TEXT(L"Select a scenario to play:", L"プレイしたいシナリオを選択してください：");
 	bi.pszDisplayName = path;
 	bi.lpfn = browse_callback_proc;
 	bi.ulFlags = BIF_RETURNONLYFSDIRS | BIF_NEWDIALOGSTYLE | 0x00000200; // no "New Folder" button
@@ -151,7 +151,7 @@ void alert_user(const char *message, short severity)
 		uint32 box_type;
 		switch (severity) {
 			case fatalError:
-				title = "Error";
+				title = JP_TEXT("Error", "エラー");
 				box_type = SDL_MESSAGEBOX_ERROR;
 				break;
 			case infoNoError:
@@ -160,7 +160,7 @@ void alert_user(const char *message, short severity)
 				break;
 			case infoError:
 			default:
-				title = "Warning";
+				title = JP_TEXT("Warning", "警告");
 				box_type = SDL_MESSAGEBOX_WARNING;
 				break;
 		}
@@ -171,8 +171,8 @@ void alert_user(const char *message, short severity)
 	std::string box_button;
 	switch (severity) {
 		case fatalError:
-			title = "ERROR";
-			box_button = "QUIT";
+			title = JP_TEXT("ERROR", "エラー");
+			box_button = JP_TEXT("QUIT", "終了");
 			break;
 		case infoNoError:
 			title = "INFORMATION";
@@ -180,7 +180,7 @@ void alert_user(const char *message, short severity)
 			break;
 		case infoError:
 		default:
-			title = "WARNING";
+			title = JP_TEXT("WARNING", "警告");
 			box_button = "OK";
 			break;
 	}

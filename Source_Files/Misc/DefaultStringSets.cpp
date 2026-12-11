@@ -42,6 +42,9 @@ static inline void BuildStringSet(short inStringSetID,
 
 
 // StringSets from original Bungie resources
+#ifdef ENABLE_JAPANESE
+#include "DefaultStringSets_ja.h"
+#else
 // -----------------------------------------------------------------------------------------
 // <!-- STR# Resource: "Errors" -->
 static const char* sStringSetNumber128[] = {
@@ -569,7 +572,7 @@ static const char* sTeamColorNamesStrings[] = {
     "Blue",
     "Green",
 };
-
+#endif // ENABLE_JAPANESE
 
 void InitDefaultStringSets() {
 	BUILD_STRINGSET(128, sStringSetNumber128);

@@ -989,17 +989,17 @@ void show_quit_without_saving(std::function<void()> accept_callback)
 {
 	auto d = std::make_unique<dialog>();
 	vertical_placer *placer = new vertical_placer;
-	placer->dual_add (new w_static_text("Are you sure you wish to"), *d);
-	placer->dual_add (new w_static_text("cancel the game in progress?"), *d);
+	placer->dual_add (new w_static_text(JP_TEXT("Are you sure you wish to", "本当にゲームを中断しても")), *d);
+	placer->dual_add (new w_static_text(JP_TEXT("cancel the game in progress?", "よろしいですか？")), *d);
 	placer->add (new w_spacer(), true);
 	
 	horizontal_placer *button_placer = new horizontal_placer;
-	w_button *default_button = new w_button("YES", [=](void* d) {
+	w_button *default_button = new w_button(JP_TEXT("YES", "はい"), [=](void* d) {
 		dialog_ok(d);
 		accept_callback();
 	}, d.get());
 	button_placer->dual_add (default_button, *d);
-	button_placer->dual_add (new w_button("NO", dialog_cancel, d.get()), *d);
+	button_placer->dual_add (new w_button(JP_TEXT("NO", "いいえ"), dialog_cancel, d.get()), *d);
 	d->activate_widget(default_button);
 	placer->add(button_placer, true);
 	d->set_widget_placer(placer);
@@ -2237,8 +2237,14 @@ static void display_about_dialog()
 
 	vertical_placer* placer = new vertical_placer;
 	std::vector<std::string> labels;
+#ifdef ENABLE_JAPANESE
+	labels.push_back("AlephOneについて");
+	labels.push_back("作者");
+	labels.push_back("日本語化");
+#else
 	labels.push_back("ABOUT");
 	labels.push_back("AUTHORS");
+#endif
 	w_tab *tab_w = new w_tab(labels, tabs);
 	
 	placer->dual_add(new w_title("ALEPH ONE"), d);
@@ -2265,17 +2271,17 @@ static void display_about_dialog()
 
 	about_placer->add(new w_spacer(2 * get_theme_space(SPACER_WIDGET)), true);
 	
-	about_placer->dual_add(new w_static_text(expand_app_variables("Aleph One is free software with ABSOLUTELY NO WARRANTY.").c_str()), d);
-	about_placer->dual_add(new w_static_text("You are welcome to redistribute it under certain conditions."), d);
+	about_placer->dual_add(new w_static_text(expand_app_variables(JP_TEXT("Aleph One is free software with ABSOLUTELY NO WARRANTY.", "Aleph Oneは、無料ですが無保証です。")).c_str()), d);
+	about_placer->dual_add(new w_static_text(JP_TEXT("You are welcome to redistribute it under certain conditions.", "以下の条件下で再配布することを歓迎します。")), d);
 	about_placer->dual_add(new w_hyperlink("http://www.gnu.org/licenses/gpl-3.0.html"), d);
 
 	about_placer->add(new w_spacer, true);
 
-	about_placer->dual_add(new w_static_text("This license does not apply to game content."), d);
+	about_placer->dual_add(new w_static_text(JP_TEXT("This license does not apply to game content.", "このライセンスはゲームコンテンツには適用されません。")), d);
 
 	about_placer->add(new w_spacer, true);
 
-	about_placer->dual_add(new w_static_text(expand_app_variables("Scenario loaded: $scenarioName$ $scenarioVersion$").c_str()), d);
+	about_placer->dual_add(new w_static_text(expand_app_variables(JP_TEXT("Scenario loaded: $scenarioName$ $scenarioVersion$", "以下のシナリオが読み込まれています：$scenarioName$ $scenarioVersion$")).c_str()), d);
 
 #ifdef HAVE_STEAM
 	about_placer->add(new w_spacer, true);
@@ -2284,12 +2290,12 @@ static void display_about_dialog()
 
 	vertical_placer *authors_placer = new vertical_placer();
 	
-	authors_placer->dual_add(new w_static_text("Aleph One is based on the source code for Marathon 2 and"), d);
-	authors_placer->dual_add(new w_static_text("Marathon Infinity, which was developed by Bungie software."), d);
+	authors_placer->dual_add(new w_static_text(JP_TEXT("Aleph One is based on the source code for Marathon 2 and", "Aleph Oneは、Bungie Softwareによって開発されたMarathon2および、")), d);
+	authors_placer->dual_add(new w_static_text(JP_TEXT("Marathon Infinity, which was developed by Bungie software.", "Marathon Infinityのソースコードに基づいています。")), d);
 	authors_placer->add(new w_spacer, true);
 	
-	authors_placer->dual_add(new w_static_text("The enhancements and extensions to Marathon 2 and Marathon"), d);
-	authors_placer->dual_add(new w_static_text("Infinity that constitute Aleph One have been made by:"), d);
+	authors_placer->dual_add(new w_static_text(JP_TEXT("The enhancements and extensions to Marathon 2 and Marathon", "AlephOneを構成するMarathon2およびMarathon Infinityの")), d);
+	authors_placer->dual_add(new w_static_text(JP_TEXT("Infinity that constitute Aleph One have been made by:", "機能強化と拡張は、以下のメンバーによって行われました：")), d);
 
 	authors_placer->add(new w_spacer, true);
 
@@ -2346,8 +2352,30 @@ static void display_about_dialog()
 	w_authors_list *authors_w = new w_authors_list(authors, &d);
 	authors_placer->dual_add(authors_w, d);
 
+#ifdef ENABLE_JAPANESE
+	vertical_placer *jp_staff_placer = new vertical_placer();
+	jp_staff_placer->dual_add(new w_static_text("Aleph One日本語版"), d);
+	jp_staff_placer->add(new w_spacer, true);
+	jp_staff_placer->dual_add(new w_hyperlink("https://osdn.jp/projects/marathon/"), d);
+	jp_staff_placer->add(new w_spacer(2 * get_theme_space(SPACER_WIDGET)), true);
+	jp_staff_placer->dual_add(new w_static_text("AlephOne日本語化スタッフ"), d);
+
+	std::vector<std::string> jp_staff;
+	jp_staff.push_back("Logue Takayama");
+	jp_staff.push_back("Pfhore (ookawa_mi)");
+	jp_staff.push_back("marathon");
+	jp_staff.push_back("HogePiyo (EviHoge)");
+	jp_staff.push_back("saiten");
+
+	w_authors_list *jp_staff_w = new w_authors_list(jp_staff, &d);
+	jp_staff_placer->dual_add(jp_staff_w, d);
+#endif
+
 	tabs->add(about_placer, true);
 	tabs->add(authors_placer, true);
+#ifdef ENABLE_JAPANESE
+	tabs->add(jp_staff_placer, true);
+#endif
 
 	placer->add(tabs, true);
 	
@@ -3809,13 +3837,13 @@ size_t should_restore_game_networked(FileSpecifier& file)
         dialog d;
 
 	vertical_placer *placer = new vertical_placer;
-	placer->dual_add(new w_title("RESUME GAME"), d);
+	placer->dual_add(new w_title(JP_TEXT("RESUME GAME", "ゲーム再開")), d);
 	placer->add(new w_spacer, true);
 
 	horizontal_placer *resume_as_placer = new horizontal_placer;
         w_toggle* theRestoreAsNetgameToggle = new w_toggle(dynamic_world->player_count > 1, 0);
         theRestoreAsNetgameToggle->set_labels_stringset(kSingleOrNetworkStringSetID);
-	resume_as_placer->dual_add(theRestoreAsNetgameToggle->label("Resume as"), d);
+	resume_as_placer->dual_add(theRestoreAsNetgameToggle->label(JP_TEXT("Resume as", "以下で再開：")), d);
 	resume_as_placer->dual_add(theRestoreAsNetgameToggle, d);
 
 	placer->add(resume_as_placer, true);
@@ -3824,8 +3852,8 @@ size_t should_restore_game_networked(FileSpecifier& file)
 	placer->add(new w_spacer(), true);
 
 	horizontal_placer *button_placer = new horizontal_placer;
-	button_placer->dual_add(new w_button("RESUME", dialog_ok, &d), d);
-	button_placer->dual_add(new w_button("CANCEL", dialog_cancel, &d), d);
+	button_placer->dual_add(new w_button(JP_TEXT("RESUME", "再開"), dialog_ok, &d), d);
+	button_placer->dual_add(new w_button(JP_TEXT("CANCEL", "キャンセル"), dialog_cancel, &d), d);
 
 	placer->add(button_placer, true);
 

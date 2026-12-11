@@ -1125,8 +1125,8 @@ private:
 };
 
 const char* sort_by_labels[] = {
-	"name",
-	"date",
+	JP_TEXT("name", "名前"),
+	JP_TEXT("date", "日付"),
 	0
 };
 
@@ -1154,7 +1154,7 @@ protected:
 	void Init(const FileSpecifier& dir, w_directory_browsing_list::SortOrder default_order, std::string filename) {
 		m_sort_by_w = new w_select(static_cast<size_t>(default_order), sort_by_labels);
 		m_sort_by_w->set_selection_changed_callback(std::bind(&FileDialog::on_change_sort_order, this));
-		m_up_button_w = new w_button("UP", std::bind(&FileDialog::on_up, this));
+		m_up_button_w = new w_button(JP_TEXT("UP", "上の階層へ"), std::bind(&FileDialog::on_up, this));
 		if (filename.empty()) 
 		{
 			m_list_w = new w_directory_browsing_list(dir, &m_dialog);
@@ -1208,13 +1208,13 @@ public:
 			switch(type) 
 			{
 			case _typecode_savegame:
-				m_prompt = "CONTINUE SAVED GAME";
+				m_prompt = JP_TEXT("CONTINUE SAVED GAME", "ゲーム再開");
 				break;
 			case _typecode_film:
-				m_prompt = "REPLAY SAVED FILM";
+				m_prompt = JP_TEXT("REPLAY SAVED FILM", "映画をリプレイ");
 				break;
 			default:
-				m_prompt = "OPEN FILE";
+				m_prompt = JP_TEXT("OPEN FILE", "ファイルを開く");
 				break;
 			}
 		}
@@ -1263,7 +1263,7 @@ public:
 
 		horizontal_placer* top_row_placer = new horizontal_placer;
 
-		top_row_placer->dual_add(m_sort_by_w->label("Sorted by: "), m_dialog);
+		top_row_placer->dual_add(m_sort_by_w->label(JP_TEXT("Sorted by: ", "ソート順：")), m_dialog);
 		top_row_placer->dual_add(m_sort_by_w, m_dialog);
 		top_row_placer->add_flags(placeable::kFill);
 		top_row_placer->add(new w_spacer, true);
@@ -1280,7 +1280,7 @@ public:
 		placer->add(new w_spacer, true);
 
 		horizontal_placer* button_placer = new horizontal_placer;
-		button_placer->dual_add(new w_button("CANCEL", dialog_cancel, &m_dialog), m_dialog);
+		button_placer->dual_add(new w_button(JP_TEXT("CANCEL", "キャンセル"), dialog_cancel, &m_dialog), m_dialog);
 		
 		placer->add(button_placer, true);
 		
@@ -1540,16 +1540,16 @@ public:
 			switch (type)
 			{
 			case _typecode_savegame:
-				m_prompt = "SAVE GAME";
+				m_prompt = JP_TEXT("SAVE GAME", "ゲーム保存");
 				break;
 			case _typecode_film:
-				m_prompt = "SAVE FILM";
+				m_prompt = JP_TEXT("SAVE FILM", "映画を保存");
 				break;
 			case _typecode_movie:
-				m_prompt = "EXPORT FILM";
+				m_prompt = JP_TEXT("EXPORT FILM", "映画をエクスポート");
 				break;
 			default:
-				m_prompt = "SAVE FILE";
+				m_prompt = JP_TEXT("SAVE FILE", "ファイル保存");
 				break;
 			}
 		}
@@ -1612,7 +1612,7 @@ public:
 
 		horizontal_placer* top_row_placer = new horizontal_placer;
 
-		top_row_placer->dual_add(m_sort_by_w->label("Sorted by: "), m_dialog);
+		top_row_placer->dual_add(m_sort_by_w->label(JP_TEXT("Sorted by: ", "ソート順：")), m_dialog);
 		top_row_placer->dual_add(m_sort_by_w, m_dialog);
 		top_row_placer->add_flags(placeable::kFill);
 		top_row_placer->add(new w_spacer, true);
@@ -1633,9 +1633,9 @@ public:
 		horizontal_placer* file_name_placer = new horizontal_placer;
 		m_name_w = new w_file_name(&m_dialog, m_default_name.c_str());
 #ifdef MAC_APP_STORE
-		file_name_placer->dual_add(m_name_w->label("Name:"), m_dialog);
+		file_name_placer->dual_add(m_name_w->label(JP_TEXT("Name:", "名前：")), m_dialog);
 #else
-		file_name_placer->dual_add(m_name_w->label("File Name:"), m_dialog);
+		file_name_placer->dual_add(m_name_w->label(JP_TEXT("File Name:", "ファイル名：")), m_dialog);
 #endif
 		file_name_placer->add_flags(placeable::kFill);
 		file_name_placer->dual_add(m_name_w, m_dialog);
@@ -1647,7 +1647,7 @@ public:
 
 		horizontal_placer* button_placer = new horizontal_placer;
 		button_placer->dual_add(new w_button("OK", dialog_ok, &m_dialog), m_dialog);
-		button_placer->dual_add(new w_button("CANCEL", dialog_cancel, &m_dialog), m_dialog);
+		button_placer->dual_add(new w_button(JP_TEXT("CANCEL", "キャンセル"), dialog_cancel, &m_dialog), m_dialog);
 		
 		placer->add(button_placer, true);
 		
@@ -1806,13 +1806,13 @@ static bool confirm_save_choice(FileSpecifier & file)
 	dialog d;
 	vertical_placer *placer = new vertical_placer;
 	placer->dual_add(new w_static_text(oss.str().c_str()), d);
-	placer->dual_add(new w_static_text("Ok to overwrite?"), d);
+	placer->dual_add(new w_static_text(JP_TEXT("Ok to overwrite?", "上書きしてもよろしいですか？")), d);
 	placer->add(new w_spacer(), true);
 
 	horizontal_placer *button_placer = new horizontal_placer;
-	w_button *default_button = new w_button("YES", dialog_ok, &d);
+	w_button *default_button = new w_button(JP_TEXT("YES", "はい"), dialog_ok, &d);
 	button_placer->dual_add(default_button, d);
-	button_placer->dual_add(new w_button("NO", dialog_cancel, &d), d);
+	button_placer->dual_add(new w_button(JP_TEXT("NO", "いいえ"), dialog_cancel, &d), d);
 
 	placer->add(button_placer, true);
 

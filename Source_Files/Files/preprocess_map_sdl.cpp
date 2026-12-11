@@ -132,9 +132,9 @@ bool save_game(void)
 {
     bool success = create_quick_save();
     if (success)
-        screen_printf("Game saved");
+        screen_printf(JP_TEXT("Game saved", "ゲームを保存しました。"));
     else
-        screen_printf("Save failed");
+        screen_printf(JP_TEXT("Save failed", "保存に失敗しました。"));
 
 	return success;
 }
