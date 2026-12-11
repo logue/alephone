@@ -644,6 +644,23 @@ while (*start) {
   fontTools を使う `data/Japanese_Font/build_fonts.py` に置き換え（`aleph` / `header` コマンド）
 - 源ノ等幅（1.002, 2019）と DotGothic16（1.001）は新版がないため変更なし
 
+### 2026年12月12日 - ビルドスクリプトの整備
+
+`mxe-build.sh`（MXEによるWindowsクロスビルド）を廃止し、ルートに各プラットフォーム用のスクリプトを追加。
+
+- `build-macos.sh` - vcpkg で依存関係を入れ、Xcode で "Aleph One JP" をビルド → `dist/macos/<arch>/`（動作確認済み）
+- `build-linux.sh` + `Dockerfile.linux` - Ubuntu 24.04 コンテナ内で `--enable-japanese` ビルド → `dist/linux/`
+  （`--native` でホスト上でもビルド可。動作確認済み、arm64 Docker で `--help` の日本語表示を確認）
+- `build-windows.ps1` - MSBuild + vcpkg マニフェストでビルド（**Windows 実機では未確認**）
+
+関連する修正:
+
+- `configure.ac`: glibc では iconv が libc に含まれるため `--enable-japanese` が iconv 未検出で失敗していたのを修正
+- Visual Studio: `VisualStudio/Japanese.props`（`ENABLE_JAPANESE=1`、`/utf-8`）を各プロジェクトで読み込み、
+  `converter.cpp/h` を LibAlephOne に追加
+- `vcpkg.json`: `libiconv` を Windows でも導入
+- `converter.cpp`: `iconv()` の入力引数が `char**` / `const char**` のどちらでもコンパイルできるようにした
+
 ---
 
 _最終更新: 2026年12月12日_

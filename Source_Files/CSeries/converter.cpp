@@ -8,6 +8,17 @@
 #include <boost/locale/encoding.hpp>
 #include "converter.h"
 
+namespace {
+// iconv() takes "char**" on macOS/glibc but "const char**" with some libiconv
+// builds (e.g. vcpkg on Windows). This converts to whichever one is declared.
+struct iconv_in
+{
+    char **p;
+    operator char **() const { return p; }
+    operator const char **() const { return const_cast<const char **>(p); }
+};
+}
+
 // Shift_JIS to UTF8
 std::string sjis2utf8(const std::string &input)
 {
@@ -31,7 +42,7 @@ std::string sjis2utf8(const char *str, size_t len)
     {
         return str;
     }
-    if (iconv(i, &strp, &len, &retp, &sz) == -1)
+    if (iconv(i, iconv_in{&strp}, &len, &retp, &sz) == -1)
     {
         static iconv_t j = iconv_open("UTF-8", "MACROMAN");
         if (j == iconv_t(-1))
@@ -41,7 +52,7 @@ std::string sjis2utf8(const char *str, size_t len)
         strp = (char *)str;
         retp = &text[0];
         sz = firstsize;
-        iconv(j, &strp, &len, &retp, &sz);
+        iconv(j, iconv_in{&strp}, &len, &retp, &sz);
     }
     text.resize(firstsize - sz);
     if (text.back() == MAC_LINE_END)
@@ -99,13 +110,13 @@ void sjisChar(const char *in, int *step, char *dst)
     char *retp = dst;
     size_t sz = 4;
     iconv_t i = iconv_open("UTF-8", "SHIFT-JIS");
-    if (iconv(i, &strp, &len, &retp, &sz) == -1)
+    if (iconv(i, iconv_in{&strp}, &len, &retp, &sz) == -1)
     {
         iconv_t j = iconv_open("UTF-8", "MACROMAN");
         strp = (char *)in;
         retp = dst;
         sz = 4;
-        iconv(j, &strp, &len, &retp, &sz);
+        iconv(j, iconv_in{&strp}, &len, &retp, &sz);
         iconv_close(j);
     }
     iconv_close(i);
@@ -141,12 +152,12 @@ uint16 sjisChar(char *in, int *step)
     size_t sz = 4;
     iconv_t i = iconv_open("UCS-2LE", "SHIFT-JIS");
     iconv_t j = iconv_open("UCS-2LE", "MACROMAN");
-    if (iconv(i, &strp, &len, &retp, &sz) == -1)
+    if (iconv(i, iconv_in{&strp}, &len, &retp, &sz) == -1)
     {
         strp = in;
         retp = (char *)text;
         sz = 4;
-        iconv(j, &strp, &len, &retp, &sz);
+        iconv(j, iconv_in{&strp}, &len, &retp, &sz);
     }
     iconv_close(i);
     iconv_close(j);

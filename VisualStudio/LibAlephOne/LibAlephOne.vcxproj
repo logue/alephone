@@ -417,6 +417,7 @@
     <ClCompile Include="..\..\Source_Files\CSeries\csmisc_sdl.cpp" />
     <ClCompile Include="..\..\Source_Files\CSeries\cspaths_sdl.cpp" />
     <ClCompile Include="..\..\Source_Files\CSeries\csstrings.cpp" />
+    <ClCompile Include="..\..\Source_Files\CSeries\converter.cpp" />
     <ClCompile Include="..\..\Source_Files\CSeries\FilmProfile.cpp" />
     <ClCompile Include="..\..\Source_Files\CSeries\mytm_sdl.cpp" />
     <ClCompile Include="..\..\Source_Files\Videos\Movie.cpp" />
@@ -650,6 +651,7 @@
     <ClInclude Include="..\..\Source_Files\CSeries\cspaths.h" />
     <ClInclude Include="..\..\Source_Files\CSeries\cspixels.h" />
     <ClInclude Include="..\..\Source_Files\CSeries\csstrings.h" />
+    <ClInclude Include="..\..\Source_Files\CSeries\converter.h" />
     <ClInclude Include="..\..\Source_Files\CSeries\cstypes.h" />
     <ClInclude Include="..\..\Source_Files\CSeries\FilmProfile.h" />
     <ClInclude Include="..\..\Source_Files\CSeries\mytm.h" />
@@ -872,6 +874,7 @@
       <Project>{272161cb-f5df-4f91-9c2f-d08e23ff1fdc}</Project>
     </ProjectReference>
   </ItemGroup>
+  <Import Project="..\Japanese.props" />
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets" />
 </Project>

@@ -39,3 +39,7 @@ lib*.a
 .vscode/
 .cache/
 compile_commands.json
+
+# Output of build-macos.sh / build-linux.sh / build-windows.ps1
+/dist/
+/vcpkg_binary/

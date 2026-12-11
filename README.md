@@ -14,6 +14,19 @@ Windows, and Linux Flatpak, visit
 
 # Build from source
 
+## AlephOne JP（日本語版）のビルド
+
+リポジトリ直下のスクリプトで、各プラットフォーム向けの日本語版をビルドできます。成果物は `dist/` に出力されます。
+
+| プラットフォーム | コマンド | 必要なもの | 出力先 |
+|---|---|---|---|
+| macOS | `./build-macos.sh [arm64\|x86_64]` | Xcode、[vcpkg](https://github.com/microsoft/vcpkg)（`VCPKG_ROOT`）、`brew install pkg-config nasm` | `dist/macos/<arch>/Aleph One.app` |
+| Linux | `./build-linux.sh`（Docker）／`./build-linux.sh --native` | Docker（`Dockerfile.linux` の Ubuntu 24.04 環境でビルド） | `dist/linux/usr/local/...` |
+| Windows | `.\build-windows.ps1 [-Platform x64\|x86] [-Package]` | Visual Studio 2022 以降（C++ デスクトップ開発） | `VisualStudio\x64\Release`（`-Package` で `dist\windows` に zip） |
+
+日本語対応は、macOS では Xcode プロジェクト、Windows では `VisualStudio/Japanese.props`、Linux では `./configure --enable-japanese` で有効になります。
+以下は上流（英語版）のビルド手順です。
+
 ## CI status
 
 [![Build Status](https://github.com/Aleph-One-Marathon/alephone/actions/workflows/ci-build.yml/badge.svg)](https://github.com/Aleph-One-Marathon/alephone/actions/workflows/ci-build.yml?query=branch%3Amaster+)

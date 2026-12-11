@@ -169,6 +169,9 @@
     <ClCompile Include="..\..\Source_Files\CSeries\csstrings.cpp">
       <Filter>CSeries\Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\Source_Files\CSeries\converter.cpp">
+      <Filter>CSeries\Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\Source_Files\CSeries\cspaths_sdl.cpp">
       <Filter>CSeries\Source Files</Filter>
     </ClCompile>
@@ -760,6 +763,9 @@
       <Filter>CSeries\Header Files</Filter>
     </ClInclude>
     <ClInclude Include="..\..\Source_Files\CSeries\csstrings.h">
+      <Filter>CSeries\Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\Source_Files\CSeries\converter.h">
       <Filter>CSeries\Header Files</Filter>
     </ClInclude>
     <ClInclude Include="..\..\Source_Files\CSeries\cstypes.h">

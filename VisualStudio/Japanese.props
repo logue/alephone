@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  AlephOne JP: build the Japanese edition.
+  Imported by LibAlephOne, AlephOne and Tests after their own item definitions,
+  so ENABLE_JAPANESE is appended to every configuration's defines
+  (libraries and executables must agree). The standalone hub has no UI and is left alone.
+-->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemDefinitionGroup Condition="'$(Configuration)'!='Standalone Hub'">
+    <ClCompile>
+      <PreprocessorDefinitions>ENABLE_JAPANESE=1;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+</Project>

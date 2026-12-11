@@ -1,0 +1,15 @@
+# Build environment for Aleph One JP on Linux. Used by build-linux.sh.
+FROM ubuntu:24.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        build-essential autoconf automake autoconf-archive libtool pkg-config \
+        ca-certificates \
+        libasio-dev libboost-all-dev libcurl4-gnutls-dev \
+        libmatroska-dev libebml-dev libglu1-mesa-dev libopenal-dev libpng-dev \
+        libsdl2-dev libsdl2-image-dev libsdl2-ttf-dev libsndfile-dev libyuv-dev \
+        libvorbis-dev libvorbisenc2 libzzip-dev libvpx-dev libminiupnpc-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /build

@@ -28,8 +28,7 @@
          "name":"boost-locale"
       },
       {
-         "name":"libiconv",
-         "platform": "!windows"
+         "name":"libiconv"
       },
       {
          "name":"sdl2",

@@ -966,6 +966,7 @@
       <Project>{d1a548ff-f15f-43ca-8891-f4b367122282}</Project>
     </ProjectReference>
   </ItemGroup>
+  <Import Project="..\Japanese.props" />
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>

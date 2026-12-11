@@ -168,13 +168,12 @@ AC_SEARCH_LIBS([socket], [socket],
 
 dnl Check for libraries.
 
-dnl On some systems iconv is in a separate library, and may actually be named
-dnl libiconv.
+dnl iconv is part of the C library on glibc; elsewhere it is a separate
+dnl library, and may actually be named libiconv.
 if test x$enable_japanese = xyes; then
-  AC_CHECK_LIB(iconv, libiconv)
-  if test $ac_cv_lib_iconv_libiconv = no; then
-    AC_CHECK_LIB(iconv, iconv, , AC_MSG_ERROR([You need iconv for Japanese support (--enable-japanese).]))
-  fi
+  AC_CHECK_LIB(iconv, libiconv, ,
+    [AC_SEARCH_LIBS(iconv, iconv, ,
+      AC_MSG_ERROR([You need iconv for Japanese support (--enable-japanese).]))])
 fi
 
 dnl AX_REQUIRE_PKG(desc, define, modules)

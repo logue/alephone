@@ -173,6 +173,7 @@
     <ClCompile Include="..\..\tests\main.cpp" />
     <ClCompile Include="..\..\tests\replay_film_test.cpp" />
   </ItemGroup>
+  <Import Project="..\Japanese.props" />
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
