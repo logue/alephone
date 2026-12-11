@@ -62,13 +62,50 @@
 
 ### 3. UIの日本語化
 
-**翻訳済みファイル:**
+**翻訳の仕組み:**
 
-- `Source_Files/Misc/DefaultStringSets.cpp` - エラーメッセージ、システムメッセージを日本語化
-- `Source_Files/Misc/interface.cpp` - About画面に日本語化タブとクレジット追加
-- `Source_Files/shell.cpp` - 日本語化スタッフのクレジット表示
-- `data/default_theme/resources/Themes.mml` - テーマ名を日本語化
-- `data/default_theme/Plugin.xml` - フォント設定
+- `JP_TEXT("English", "日本語")`（`Source_Files/CSeries/cseries.h`）- `ENABLE_JAPANESE` 定義時のみ日本語の文字列になるマクロ。
+  英語版は上流と同じ文字列のまま。UI文字列は原則これで書く
+- 文字列はすべて UTF-8（日本語版は内部で UTF-8 として描画。シナリオ由来の Shift_JIS は `converter.cpp` で変換）
+- 上流のマージで文字列がコンフリクトしたら、上流の英語文を `JP_TEXT` の第1引数に入れ、日本語を残す
+
+**翻訳（文字列）を含むファイル:**
+
+| ファイル | 内容 | 方式 |
+|---|---|---|
+| `Source_Files/Misc/DefaultStringSets_ja.h` | エラーメッセージ、メニュー項目、ネットワーク・進捗メッセージ、キー名、チーム色などの文字列表（STR#） | `DefaultStringSets.cpp` から `#ifdef ENABLE_JAPANESE` で読み込み |
+| `Source_Files/Misc/preferences.cpp` | 設定画面（グラフィック、サウンド、操作、マウス、コントローラー、プラグイン、環境など） | `JP_TEXT`（約240） |
+| `Source_Files/Network/network_dialogs.cpp` | ネットゲームの集合・参加ダイアログ、ゲーム後の結果画面 | `JP_TEXT` |
+| `Source_Files/Misc/preference_dialogs.cpp` | OpenGL 詳細設定ダイアログ（テクスチャフィルタなど） | `JP_TEXT` |
+| `Source_Files/Misc/sdl_widgets.cpp` | ウィジェットの共通文字列（色選択、ボタン、キー割り当ての「なし」など） | `JP_TEXT` |
+| `Source_Files/Misc/interface.cpp` | 終了確認、ゲーム再開ダイアログ、About 画面（「日本語化」タブとスタッフ一覧は `#ifdef`） | `JP_TEXT` ＋ `#ifdef` |
+| `Source_Files/Files/FileHandler.cpp` | ファイル選択・保存ダイアログ（並べ替え、保存ゲーム／フィルムを開く など） | `JP_TEXT` |
+| `Source_Files/shell_options.cpp` | コマンドラインのヘルプ（`--help`） | `JP_TEXT` |
+| `Source_Files/main.cpp` | 起動時のバナー（ライセンス表示）、致命的エラーのログ | `JP_TEXT` |
+| `Source_Files/shell.cpp` | 初期化エラー、無題レベル名、隠しメッセージ（「宣誓」） | `JP_TEXT` |
+| `Source_Files/Misc/preferences_widgets_sdl.cpp` | 設定画面用ウィジェット（プラグイン一覧の状態表示など） | `JP_TEXT` |
+| `Source_Files/CSeries/csalerts_sdl.cpp` | 情報・警告・エラーダイアログ、シナリオ選択（Windows/Linux） | `JP_TEXT` |
+| `Source_Files/Files/preprocess_map_sdl.cpp` | ゲーム保存の結果メッセージ（保存しました／失敗しました） | `JP_TEXT` |
+| `Source_Files/CSeries/csalerts.mm` | macOS のエラーダイアログ、シナリオ選択パネル | 直書き（※） |
+| `Source_Files/Misc/Statistics.cpp` | 統計情報アップロード中のダイアログ | 直書き（※） |
+| `Source_Files/Network/Metaserver/metaserver_dialogs.cpp` | 更新案内、メタサーバーに登録するゲーム名など | 直書き（※） |
+| `Source_Files/Network/network_dialog_widgets_sdl.cpp` | ゲーム一覧の「（募集中）」表記 | 直書き（※） |
+| `data/Carnage_Messages.mml` | 撃破メッセージの武器名 | 日本語版専用データ |
+| `data/default_theme/Plugin.xml` | テーマ名・説明 | 日本語版専用データ |
+
+※ 直書きの箇所は `JP_TEXT` 化されておらず、英語版でも日本語が表示される（要対応）。
+
+**関連する日本語版専用の処理（文字列ではないもの）:**
+
+- `Source_Files/CSeries/converter.cpp/h` - Shift_JIS ⇔ UTF-8 変換
+- `Source_Files/RenderOther/sdl_fonts.cpp`、`FontHandler.cpp`、`computer_interface.cpp` - 日本語フォントの組み込みと描画、ターミナルの折り返し
+- `Source_Files/XML/InfoTree.cpp` - 設定ファイルの文字列の Shift_JIS 変換
+- `Source_Files/Misc/jp-fonts/*.h`、`data/default_theme/resources/AlephJPSansMono-Bold.ttf` - 日本語フォント（`data/Japanese_Font/Readme.md` 参照）
+
+**未翻訳:**
+
+- 上流で新しく追加された UI（インターフェースサイズ、ゲーム内設定、RETURN TO GAME / QUIT TO DESKTOP など）
+- Steam ワークショップのアップロード画面（`interface.cpp`）
 
 **日本語化スタッフ:**
 
