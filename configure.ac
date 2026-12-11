@@ -62,7 +62,6 @@ AS_CASE([$target],
         [ make_windows=true
           ax_boost_user_system_lib="boost_system-mt"
           ax_boost_user_filesystem_lib="boost_filesystem-mt"
-          ax_boost_user_locale_lib="boost_locale-mt"
           AC_CHECK_TOOL([WINDRES], [windres], [:])
           AC_DEFINE([WIN32_DISABLE_MUSIC], [1], [Win32 music disabled])
           CPPFLAGS="-D__USE_MINGW_ANSI_STDIO $CPPFLAGS"
@@ -112,11 +111,7 @@ AS_IF([ test "x$BOOST_FILESYSTEM_LIB" != "x" ],
 dnl Check for Japanese language support dependencies
 if test "x$enable_japanese" = "xyes" ; then
   AC_DEFINE([ENABLE_JAPANESE], [1], [Define to enable Japanese language support])
-  AX_BOOST_LOCALE
-  AS_IF([ test "x$BOOST_LOCALE_LIB" != "x" ],
-        [ LIBS="$BOOST_LOCALE_LIB $LIBS" ],
-        [AC_MSG_ERROR([You need the Boost::Locale library for Japanese support.])])
-  dnl Check for iconv (done later with AC_CHECK_LIB)
+  dnl Shift_JIS conversion uses SDL_iconv_string(), so SDL must be built with iconv.
 fi
 
 AC_DEFUN([AX_CHECK_BOOST_HEADER],
@@ -167,14 +162,6 @@ AC_SEARCH_LIBS([socket], [socket],
                              [-lsocket])])
 
 dnl Check for libraries.
-
-dnl iconv is part of the C library on glibc; elsewhere it is a separate
-dnl library, and may actually be named libiconv.
-if test x$enable_japanese = xyes; then
-  AC_CHECK_LIB(iconv, libiconv, ,
-    [AC_SEARCH_LIBS(iconv, iconv, ,
-      AC_MSG_ERROR([You need iconv for Japanese support (--enable-japanese).]))])
-fi
 
 dnl AX_REQUIRE_PKG(desc, define, modules)
 AC_DEFUN([AX_REQUIRE_PKG],

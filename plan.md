@@ -22,8 +22,7 @@
 
 - Shift_JIS ⇔ UTF-8 変換
 - UTF-8 ⇔ UTF-16 変換
-- Boost.Locale を使用したエンコーディング処理
-- iconvによるフォールバック処理（MacRoman対応）
+- 変換はすべて `SDL_iconv_string` で行う（Shift_JIS として不正なバイト列は MacRoman として読む）
 - 2バイト文字（日本語）の検出関数
 
 **関連する変更:**
@@ -120,8 +119,7 @@
 **configure.ac:**
 
 - プロジェクト名を "Aleph One JP" に変更
-- Boost.Locale を必須依存に追加
-- iconv を必須依存に追加
+- 文字コード変換は SDL_iconv_string に統一したため、Boost.Locale と iconv の直接チェックは不要（SDL 側が iconv 付きでビルドされている必要がある）
 
 **Makefile.am:**
 
@@ -129,8 +127,13 @@
 
 **Xcode プロジェクト:**
 
-- `Xcode/AlephOneJP.xcodeproj` - `converter.h/cpp` を libalephone / libalephonesteam に追加、`-lboost_locale` をリンク
+- `Xcode/AlephOneJP.xcodeproj` - `converter.h/cpp` を libalephone / libalephonesteam に追加（`-liconv` は SDL2 が使う）
 - ローカライゼーションに "Japanese" を追加
+
+**vcpkg:**
+
+- `vcpkg/ports/sdl2` - SDL2 の overlay port。macOS / Windows で `SDL_SYSTEM_ICONV=ON` にし、MSVC 向けに libiconv を使うパッチ（`msvc-iconv.patch`）を当てる。`vcpkg-configuration.json` の `overlay-ports` で有効化
+- `vcpkg.json` から `boost-locale` と `libiconv` を削除（libiconv は SDL2 の依存として入る）
 
 **Windows Visual Studio:**
 
@@ -631,7 +634,7 @@ while (*start) {
 
 5. **Xcodeプロジェクト** (Commit: `3a90fb71`)
    - Aleph One JP ターゲットに `ENABLE_JAPANESE=1` を定義
-   - converter.cpp をターゲットに追加、`-lboost_locale` をリンク
+   - converter.cpp をターゲットに追加（`-liconv` は SDL2 が使う）
    - ヘッダー検索パスの再帰グロブ（include/**）を廃止
      （FLACの assert.h がシステムの <assert.h> を隠す問題の修正）
    - include と include/SDL2 のみを明示指定

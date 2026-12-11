@@ -1,0 +1,22 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -1048,6 +1048,19 @@
+     check_symbol_exists(M_PI math.h HAVE_M_PI)
+     target_compile_definitions(sdl-build-options INTERFACE "-D_USE_MATH_DEFINES") # needed for M_PI
+     set(STDC_HEADERS 1)
++    # vcpkg: MSVC has no iconv in its C runtime; use GNU libiconv when asked.
++    if(SDL_SYSTEM_ICONV)
++      find_package(Iconv)
++      if(Iconv_FOUND AND NOT Iconv_IS_BUILT_IN)
++        set(HAVE_ICONV 1)
++        set(HAVE_ICONV_H 1)
++        set(HAVE_SYSTEM_ICONV TRUE)
++        set(SDL_USE_LIBICONV 1)
++        set(HAVE_LIBICONV TRUE)
++        target_include_directories(sdl-build-options INTERFACE ${Iconv_INCLUDE_DIRS})
++        list(APPEND EXTRA_LIBS ${Iconv_LIBRARIES})
++      endif()
++    endif()
+   else()
+     set(HAVE_LIBC TRUE)
+     set(headers_to_check

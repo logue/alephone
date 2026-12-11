@@ -25,12 +25,6 @@
          "name":"boost-dll"
       },
       {
-         "name":"boost-locale"
-      },
-      {
-         "name":"libiconv"
-      },
-      {
          "name":"sdl2",
          "platform": "!linux"
       },
