@@ -1297,6 +1297,7 @@ void L_Call_Init(bool fRestoringSaved)
 {
 	if (LuaRunning())
 	{
+		Reset_Music_InternalIndexes();
 		// jkvw: Seeding our better random number
 		// generator from the lousy one is clearly not
 		// ideal, but it should be good enough for our
@@ -1923,8 +1924,20 @@ static state_map::iterator _LoadLuaScript(const char* buffer,
 {
 	assert(script_type >= _embedded_lua_script && script_type <= _achievements_lua_script);
 
-	auto state = LuaStateFactory(script_type, write_access);
-	
+	auto it = states.end();
+	if (script_type == _embedded_lua_script)
+	{
+		it = states.find(script_type);
+	}
+
+	if (it == states.end())
+	{
+		auto state = LuaStateFactory(script_type, write_access);
+		state->Initialize();
+
+		it = states.emplace(std::make_pair(script_type, std::move(state)));
+	}
+
 	const char *desc = "level_script";
 	switch (script_type) {
 		case _embedded_lua_script:
@@ -1944,9 +1957,8 @@ static state_map::iterator _LoadLuaScript(const char* buffer,
 			break;
 	}
 
-	state->Initialize();
-	state->Load(buffer, len, desc);
-	return states.emplace(std::make_pair(script_type, std::move(state)));
+	it->second->Load(buffer, len, desc);
+	return it;
 }
 
 void LoadLuaScript(const char *buffer, size_t len, ScriptType script_type)
@@ -2091,7 +2103,36 @@ void LoadSoloLua()
 		auto plugins = Plugins::instance()->find_solo_lua();
 		for (const auto& plugin : plugins)
 		{
-			LoadOneSoloLua(plugin->solo_lua, plugin->directory.GetPath(), plugin->solo_lua_write_access);
+			auto loaded = false;
+			auto state = LuaStateFactory(_solo_lua_script, plugin->solo_lua_write_access);
+			state->Initialize();
+			auto dir = plugin->directory.GetPath();
+
+			for (const auto& path : plugin->solo_luas)
+			{
+				FileSpecifier fs;
+				fs.SetNameWithPath(path.c_str(), dir);
+
+				OpenedFile script_file;
+				if (fs.Open(script_file))
+				{
+					int32_t script_length;
+					script_file.GetLength(script_length);
+
+					std::vector<char> script_buffer(script_length);
+					if (script_file.Read(script_length, script_buffer.data()))
+					{
+						state->Load(script_buffer.data(), script_length, fs.GetName().c_str());
+						loaded = true;
+					}
+				}
+			}
+
+			if (loaded)
+			{
+				state->SetSearchPath(dir);
+				states.emplace(std::make_pair(_solo_lua_script, std::move(state)));
+			}
 		}
 	}
 }

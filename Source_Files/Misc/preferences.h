@@ -281,6 +281,7 @@ struct environment_preferences_data
 #endif
 
 	bool auto_play_demos;
+	bool enforce_plugin_compatibility; // if off, loads all solo lua plugins
 };
 
 /* New preferences.. (this sorta defeats the purpose of this system, but not really) */
@@ -303,5 +304,9 @@ static inline int16 get_fps_target() {
 }
 
 void transition_preferences(const DirectorySpecifier& legacy_prefs_dir);
+
+void controls_dialog(bool in_game);
+void sound_dialog(bool in_game);
+void graphics_dialog_ingame();
 
 #endif

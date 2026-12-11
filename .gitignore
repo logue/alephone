@@ -37,3 +37,5 @@ lib*.a
 /*.tar.bz2
 
 .vscode/
+.cache/
+compile_commands.json

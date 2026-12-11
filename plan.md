@@ -92,7 +92,7 @@
 
 **Xcode プロジェクト:**
 
-- `PBProjects/AlephOne.xcodeproj` - `converter.h/cpp` を追加、`boost_locale.framework` をリンク
+- `Xcode/AlephOneJP.xcodeproj` - `converter.h/cpp` を libalephone / libalephonesteam に追加、`-lboost_locale` をリンク
 - ローカライゼーションに "Japanese" を追加
 
 **Windows Visual Studio:**
@@ -134,7 +134,7 @@
    - `resources/Themes.mml`
 
 8. **Xcodeプロジェクト設定**
-   - `PBProjects/AlephOne.xcodeproj/project.pbxproj`
+   - `Xcode/AlephOneJP.xcodeproj/project.pbxproj`（旧 `PBProjects/`）
 
 ---
 
@@ -252,7 +252,7 @@ cd vcpkg
 #### 2. Xcodeでビルド（推奨）
 
 ```bash
-open PBProjects/AlephOne.xcodeproj
+open Xcode/AlephOneJP.xcodeproj
 ```
 
 Xcodeで以下を設定：
@@ -590,4 +590,28 @@ while (*start) {
 
 ---
 
-_最終更新: 2026年7月3日_
+### 2026年12月12日 - 上流 1.12b1 マージ
+
+上流 master（`728bc217`, Aleph One 1.12b1, 60コミット）をマージ。
+
+#### 主な上流の変更
+
+- `PBProjects/` が `Xcode/` に改名・再構成（#464）。共通コードは静的ライブラリ
+  `libalephone` / `libalephonesteam` にまとめられ、各 .app はそれをリンクする
+- インターフェーススケール設定、ゲーム内設定、新音楽システムの Lua API、
+  ネットゲームの OOS 自動検出、vcpkg ベースライン更新（catch2 追加）など
+
+#### コンフリクト解決
+
+- **Xcodeプロジェクト**: 上流の新プロジェクトを採用し、JP差分を再適用
+  - `Xcode/AlephOne.xcodeproj` → `Xcode/AlephOneJP.xcodeproj`、ターゲット/スキーム "Aleph One" → "Aleph One JP"
+  - `ENABLE_JAPANESE=1` を全ターゲット（libalephone 含む）の Preprocessor Macros に追加
+    （ライブラリとアプリで定義を一致させるため）
+  - `converter.cpp/h` を両ライブラリに追加、プロジェクト共通設定に `-lboost_locale` と `include/SDL2` を追加
+  - アイコン `Xcode/App_Resources/AlephOne/AlephOneJP.icns`、DEVELOPMENT_TEAM / バンドルID（dev.logue.*）を再適用
+- **vcpkg.json**: 上流版を採用し、`boost-locale` と `libiconv` を再追加
+- **Marathon1-3 / Steam の Info.plist**: 上流版を採用
+
+---
+
+_最終更新: 2026年12月12日_

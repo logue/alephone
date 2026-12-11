@@ -5,10 +5,10 @@ on: [workflow_dispatch, workflow_call]
 jobs:
   release-steam-linux:
     runs-on: ubuntu-24.04
-    container: registry.gitlab.steamos.cloud/steamrt/sniper/sdk
+    container: registry.gitlab.steamos.cloud/steamrt/steamrt4/sdk
     steps:
     - name: Checkout code
-      uses: actions/checkout@v4
+      uses: actions/checkout@v5
 
     - name: Configure
       uses: ./.github/actions/configure-linux

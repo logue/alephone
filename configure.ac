@@ -48,9 +48,10 @@ AC_PROG_CC
 AC_PROG_CPP
 AC_PROG_CXX
 AC_PROG_CXXCPP
-AC_PROG_OBJCXX
 AC_PROG_INSTALL
+AC_PROG_OBJCXX
 AC_PROG_RANLIB
+AM_PROG_AR
 
 dnl Require C++17 or newer and enable C++17 if needed.
 AX_CXX_COMPILE_STDCXX([17], [noext], [mandatory])
@@ -299,9 +300,9 @@ fi
 
 AS_IF([test "x{with_nfd}" != "xno"],
     [AC_CHECK_HEADERS([nfd.h],
-        [AC_CHECK_LIB([nfd], [NFD_Quit], , , [-ldbus-1])])
+        [AC_CHECK_LIB([nfd], [NFD_Quit], , , [-ldbus-1 -lwayland-client])])
                AS_IF([test "x${ac_cv_lib_nfd_NFD_Quit}" = "xyes"],
-                         [ have_nfd=true LIBS="$LIBS -ldbus-1"
+                         [ have_nfd=true LIBS="$LIBS -ldbus-1 -lwayland-client"
                            AC_DEFINE([HAVE_NFD], [1], [${desc_nfd} enabled]) ],
                          [AS_IF([test "x${with_nfd}" = "xyes"],
                                 [AC_MSG_ERROR([${desc_nfd} requested but not found])])])
@@ -344,6 +345,7 @@ dnl Print summary of key compilation variables.
 AS_ECHO([""])
 AS_ECHO(["Compilation settings:"])
 AS_ECHO([""])
+AS_ECHO(["         AR: ${AR}"])
 AS_ECHO(["         CC: ${CC}"])
 AS_ECHO(["        CXX: ${CXX}"])
 AS_ECHO(["        CPP: ${CPP}"])

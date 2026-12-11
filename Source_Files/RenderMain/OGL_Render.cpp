@@ -538,16 +538,10 @@ bool OGL_StartRun()
 	    Wanting_sRGB = true;
 	}
 
-	npotTextures = false;
-	if (graphics_preferences->OGL_Configure.Use_NPOT)
+	npotTextures = OGL_CheckExtension("GL_ARB_texture_non_power_of_two");
+	if (!npotTextures)
 	{
-	  if (!OGL_CheckExtension("GL_ARB_texture_non_power_of_two"))
-	  {
-	    graphics_preferences->OGL_Configure.Use_NPOT = false;
 	    logWarning("Non-power-of-two textures are not available");
-	  }
-	  else
-	    npotTextures = true;
 	}
 
 	FBO_Allowed = false;
@@ -1879,7 +1873,7 @@ static bool RenderAsLandscape(polygon_definition& RenderPolygon)
 	LandscapeOptions *LandOpts = View_GetLandscapeOptions(RenderPolygon.ShapeDesc);
 	
 	// Adjusted using the texture azimuth (yaw)
-	double AdjustedYaw = Yaw + FullCircleReciprocal*(LandOpts->Azimuth);
+	double AdjustedYaw = Yaw + LandOpts->Azimuth / 360.0;
 	
 	// Horizontal is straightforward
 	double HorizScale = double(1 << LandOpts->HorizExp);

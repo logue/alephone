@@ -104,6 +104,11 @@ bool BigChunkOfZippedDataMessage::inflateFrom(const UninflatedMessage& inUninfla
 	inputStream >> temp_size;
 	size = temp_size;
 
+	if (size > max_size) {
+		logWarning("Error decompressing BigChunkOfZippedDataMessage; %lu is too many bytes", size);
+		return false;
+	}
+
 	// extra copy because we can't access private mBuffer
 	std::vector<byte> temp(size);
 	if (size == 0)
@@ -335,6 +340,10 @@ void TopologyMessage::reallyDeflateTo(AOStream& outputStream) const {
 bool TopologyMessage::reallyInflateFrom(AIStream& inputStream) {
   inputStream >> mTopology.tag;
   inputStream >> mTopology.player_count;
+  if (mTopology.player_count < 0 || mTopology.player_count > MAXIMUM_NUMBER_OF_NETWORK_PLAYERS) {
+	  return false;
+  }
+
   inputStream >> mTopology.nextIdentifier;
 
   inputStream >> mTopology.game_data.initial_random_seed;
@@ -381,6 +390,26 @@ bool RemoteHubCommandMessage::reallyInflateFrom(AIStream& inputStream) {
 	inputStream >> command;
 	mCommand = static_cast<RemoteHubCommand>(command);
 	inputStream >> mData;
+	return true;
+}
+
+void SynchronizationCheckMessage::reallyDeflateTo(AOStream& outputStream) const {
+	outputStream << mDynamicTickCount;
+	outputStream << mSeed;
+}
+
+bool SynchronizationCheckMessage::reallyInflateFrom(AIStream& inputStream) {
+	inputStream >> mDynamicTickCount;
+	inputStream >> mSeed;
+	return true;
+}
+
+void OutOfSynchronizationMessage::reallyDeflateTo(AOStream& outputStream) const {
+	outputStream << mPlayerIdentifier;
+}
+
+bool OutOfSynchronizationMessage::reallyInflateFrom(AIStream& inputStream) {
+	inputStream >> mPlayerIdentifier;
 	return true;
 }
 
