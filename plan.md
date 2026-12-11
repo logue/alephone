@@ -634,6 +634,16 @@ while (*start) {
 - 旧版にあったが現行コードで削除・変更された文字列（OpenGL詳細設定の一部、マイク設定など）は対象外
 - 英語ビルド: FontHandler.cpp の `next_utf8` が未定義でビルド不可（既存の問題、未対応）
 
+### 2026年12月12日 - AlephJPSansMono-Bold の作り直し
+
+- 和文を旧 M+ 2m（2019年）から新しい M+ FONTS の等幅書体 **M PLUS 1 Code Bold** に変更
+- 新M+にない文字（全角英数、半角カナ、ギリシャ・キリル、①■★※、矢印、JIS第2水準漢字など）は
+  **源ノ等幅 Bold** で補完。Shift_JIS文字リスト 7487文字をすべて収録（旧版は5942文字）
+- 欧文（AlephSansMono-Bold を75%縮小）を半角幅の中央に配置（旧版は右にはみ出していた）
+- FontForge + Windowsツール（サブセットフォントメーカー、bin2h.exe）の手順を、
+  fontTools を使う `data/Japanese_Font/build_fonts.py` に置き換え（`aleph` / `header` コマンド）
+- 源ノ等幅（1.002, 2019）と DotGothic16（1.001）は新版がないため変更なし
+
 ---
 
 _最終更新: 2026年12月12日_

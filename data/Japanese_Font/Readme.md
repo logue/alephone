@@ -28,8 +28,32 @@ AlephOne JPで使用できる文字は、Shift JISに含まれる文字のみで
 
 ## AlephJPSansMono-Boldについて
 
-これは、AlephSansMono-BoldにM+フォントの日本語部分を合成したフォントです。`build_AlephJPSansMono-Bold.sh`を実行すると合成処理が行われます。
-なお、この状態では生成されたチェックボックス（☐と☑）が横に縮んでしまうため、fontforgeであらためてチェックボックスのグリフをAlephSansMono-Boldからコピペする必要があります。
+ダイアログ表示用の書体で、次の3書体を合成しています（`AlephJPSansMonoLicense.txt` も参照）。
+
+1. 欧文: `../AlephSansMono-Bold.ttf` を横75%に縮小し、半角幅（1/2em）の中央に配置
+   （チェックボックス ☐ ☑ だけは元の形と幅のまま）
+2. 和文: `MPLUS1Code-Bold.ttf`（[M+ FONTS](https://mplusfonts.github.io/) の等幅書体 M PLUS 1 Code）
+3. 上記にないShift_JISの文字: `SourceHanMono-Bold.otf`（源ノ等幅）
+   - 新しいM+には全角英数、半角カナ、ギリシャ・キリル文字、①などの記号、JIS第2水準漢字の一部がないため
+   - 源ノ等幅の2/3em幅の文字は半角幅に縮め、矢印とダッシュは全角幅の中央に配置
+
+ヒンティングは変形後の輪郭と合わないため削除しています。
+
+### 生成方法
+
+[fontTools](https://github.com/fonttools/fonttools) が必要です（macOS / Linux / Windows で動作）。
+
+```sh
+python3 -m pip install fonttools
+python3 build_fonts.py aleph
+```
+
+次のファイルがまとめて更新されます。
+
+* `AlephJPSansMono-Bold.ttf` - 合成したフォント（サブセット前）
+* `Subset Font/AlephJPSansMono-Bold-subset.ttf` - Shift_JISの範囲にサブセット化したもの
+* `../default_theme/resources/AlephJPSansMono-Bold.ttf` - テーマで使用するフォント
+* `../../Source_Files/Misc/jp-fonts/AlephJPSansMono-Bold.h` - 組み込み用のヘッダーファイル
 
 ## Shift_JISの文字コード
 
@@ -44,17 +68,27 @@ AlephOneJPで使用できる文字は、原則的にはShift_JISの範囲のみ�
 
 ## ヘッダーファイル化
 
+`build_fonts.py header` で、Shift_JISの範囲へのサブセット化とヘッダーファイル化を一度に行えます。
+出力形式は従来の `bin2h -cz` と同じです（バイト配列の末尾にNULを付け、`変数名_size` にサイズを出力）。
+
+```sh
+python3 build_fonts.py header [対象ファイル名] [変数名] [出力先ファイル名].h
+python3 build_fonts.py header SourceHanMono-Regular.otf SourceHanMonoRegular ../../Source_Files/Misc/jp-fonts/SourceHanMono-Regular.h
+```
+
+従来の手順（[サブセットフォントメーカー](https://opentype.jp/subsetfontmk.htm)でサブセット化し、`Subset Font/bin2h.exe` で変換）も引き続き使えます。
+
 ```cmd
-bin2h.exe -cz [変数名] <[対象ファイル名]> [出力先ファイル名].h
 bin2h.exe -cz SourceHanMonoRegular <SourceHanMono-Regular-subset.otf> SourceHanMono-Regular.h
 ```
 
 ## リンク
 
 * フォント
-  * [M+ Font](https://mplusfonts.github.io/)
+  * [M+ FONTS](https://mplusfonts.github.io/)（[GitHub](https://github.com/coz-m/MPLUS_FONTS)）
   * [源ノ等幅](https://github.com/adobe-fonts/source-han-mono)
   * [DotGothic16](https://github.com/fontworks-fonts/DotGothic16)
 * ツール
+  * [fontTools](https://github.com/fonttools/fonttools)
   * [FontForge](https://fontforge.sf.net/)
   * [サブセットフォントメーカー](https://opentype.jp/subsetfontmk.htm)
