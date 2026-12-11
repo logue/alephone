@@ -2356,7 +2356,7 @@ static void display_about_dialog()
 	vertical_placer *jp_staff_placer = new vertical_placer();
 	jp_staff_placer->dual_add(new w_static_text("Aleph One日本語版"), d);
 	jp_staff_placer->add(new w_spacer, true);
-	jp_staff_placer->dual_add(new w_hyperlink("https://osdn.jp/projects/marathon/"), d);
+	jp_staff_placer->dual_add(new w_hyperlink("https://mjolnir.logue.be/"), d);
 	jp_staff_placer->add(new w_spacer(2 * get_theme_space(SPACER_WIDGET)), true);
 	jp_staff_placer->dual_add(new w_static_text("AlephOne日本語化スタッフ"), d);
 
