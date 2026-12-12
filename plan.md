@@ -108,7 +108,7 @@
 
 **日本語化スタッフ:**
 
-- Logue Takayama
+- Logue
 - Pfhore (ookawa_mi)
 - marathon
 - HogePiyo (EviHoge)

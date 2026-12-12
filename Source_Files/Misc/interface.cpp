@@ -188,6 +188,9 @@ const short max_handled_recording= RECORDING_VERSION_ALEPH_ONE_1_11;
 #include "OGL_Render.h"
 #include "OGL_Blitter.h"
 #include "alephversion.h"
+#ifdef ENABLE_JAPANESE
+#include "alephversion_jp.h"
+#endif
 
 // To tell it to stop playing,
 // and also to run the end-game script
@@ -2354,14 +2357,14 @@ static void display_about_dialog()
 
 #ifdef ENABLE_JAPANESE
 	vertical_placer *jp_staff_placer = new vertical_placer();
-	jp_staff_placer->dual_add(new w_static_text("Aleph One日本語版"), d);
+	jp_staff_placer->dual_add(new w_static_text("Aleph One日本語版 (" A1JP_DISPLAY_DATE_VERSION ")"), d);
 	jp_staff_placer->add(new w_spacer, true);
-	jp_staff_placer->dual_add(new w_hyperlink("https://mjolnir.logue.be/"), d);
+	jp_staff_placer->dual_add(new w_hyperlink(A1JP_HOMEPAGE_URL), d);
 	jp_staff_placer->add(new w_spacer(2 * get_theme_space(SPACER_WIDGET)), true);
 	jp_staff_placer->dual_add(new w_static_text("AlephOne日本語化スタッフ"), d);
 
 	std::vector<std::string> jp_staff;
-	jp_staff.push_back("Logue Takayama");
+	jp_staff.push_back("Logue");
 	jp_staff.push_back("Pfhore (ookawa_mi)");
 	jp_staff.push_back("marathon");
 	jp_staff.push_back("HogePiyo (EviHoge)");

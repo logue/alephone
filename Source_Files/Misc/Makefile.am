@@ -14,7 +14,7 @@ else
 STEAMSHIM_CHILD =
 endif
 
-libmisc_a_SOURCES = achievements.h ActionQueues.h alephversion.h binders.h CircularByteBuffer.h \
+libmisc_a_SOURCES = achievements.h ActionQueues.h alephversion.h alephversion_jp.h binders.h CircularByteBuffer.h \
   CircularQueue.h Console.h DefaultStringSets.h DefaultStringSets_ja.h game_errors.h \
   interface.h interface_menus.h key_definitions.h Logging.h \
   PlayerImage_sdl.h \
