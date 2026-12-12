@@ -5,6 +5,9 @@
 #   ./build-linux.sh             build inside Docker (Ubuntu 24.04, see Dockerfile.linux)
 #   ./build-linux.sh --native    build on this Linux machine with installed packages
 #                                (the package list is in Dockerfile.linux)
+#   --package                    also make dist/AlephOneJP-<YYYYMMDD>-Linux-<arch>.tar.gz
+#                                (the install tree plus README, licenses, documentation
+#                                and extras in usr/local/share/doc/AlephOneJP)
 #
 # The source tree is copied before building, so the checkout is not modified.
 # The result is installed into dist/linux (prefix /usr/local):
@@ -50,25 +53,47 @@ build_in() {
 	echo "==> Installed into $dest"
 }
 
-if [ "${1:-}" = "--inside" ]; then
-	build_in /src /out
-	exit 0
-fi
-
-if [ "${1:-}" = "--native" ]; then
-	mkdir -p "$OUT"
-	build_in "$ROOT" "$OUT"
-	exit 0
-fi
-
-echo "==> Preparing build image $IMAGE"
-"$DOCKER" build -t "$IMAGE" - < "$ROOT/Dockerfile.linux"
+NATIVE=
+PACKAGE=
+for arg in "$@"; do
+	case "$arg" in
+		--inside) build_in /src /out; exit 0 ;;
+		--native) NATIVE=1 ;;
+		--package) PACKAGE=1 ;;
+		*) echo "usage: $0 [--native] [--package]" >&2; exit 1 ;;
+	esac
+done
 
 mkdir -p "$OUT"
-"$DOCKER" run --rm \
-	--user "$(id -u):$(id -g)" \
-	-e CONFIGURE_OPTIONS="$CONFIGURE_OPTIONS" \
-	-v "$ROOT":/src:ro \
-	-v "$OUT":/out \
-	"$IMAGE" sh /src/build-linux.sh --inside
-echo "==> $OUT/usr/local/bin/alephone"
+if [ -n "$NATIVE" ]; then
+	build_in "$ROOT" "$OUT"
+else
+	echo "==> Preparing build image $IMAGE"
+	"$DOCKER" build -t "$IMAGE" - < "$ROOT/Dockerfile.linux"
+
+	"$DOCKER" run --rm \
+		--user "$(id -u):$(id -g)" \
+		-e CONFIGURE_OPTIONS="$CONFIGURE_OPTIONS" \
+		-v "$ROOT":/src:ro \
+		-v "$OUT":/out \
+		"$IMAGE" sh /src/build-linux.sh --inside
+	echo "==> $OUT/usr/local/bin/alephone"
+fi
+
+[ -n "$PACKAGE" ] || exit 0
+
+# --- Tarball -----------------------------------------------------------------
+. "$ROOT/tools/dist-common.sh"
+# Name the archive after the binary's architecture (the Docker build may differ from the host).
+case "$(file -b "$OUT/usr/local/bin/alephone")" in
+	*x86-64*) ARCH=x86_64 ;;
+	*aarch64*) ARCH=aarch64 ;;
+	*80386*) ARCH=i386 ;;
+	*) ARCH=$(uname -m) ;;
+esac
+TARBALL="$ROOT/dist/AlephOneJP-$(jp_version)-Linux-$ARCH.tar.gz"
+echo "==> Packaging $TARBALL"
+rm -rf "$OUT/usr/local/share/doc/AlephOneJP"
+stage_docs "$OUT/usr/local/share/doc/AlephOneJP"
+COPYFILE_DISABLE=1 tar czf "$TARBALL" -C "$OUT" usr
+echo "==> $TARBALL"

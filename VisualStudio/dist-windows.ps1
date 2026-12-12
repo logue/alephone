@@ -26,6 +26,12 @@ function GetCommonFiles() {
 	Copy-Item (Join-Path -Path $root_directory -ChildPath "/data/Carnage_Messages.mml") -Destination (Join-Path -Path $output_package_folder -ChildPath "/Extras")	
 	Copy-Item (Join-Path -Path $root_directory -ChildPath "/examples/lua/Cheats.lua") -Destination (Join-Path -Path $output_package_folder -ChildPath "/Extras")
 	Copy-Item (Join-Path -Path $root_directory -ChildPath "/Resources/Library Licenses") -Destination (Join-Path -Path $output_package_folder -ChildPath "/docs") -Recurse -Exclude $array_exclude_copy
+	#licenses of the Japanese fonts compiled into the executable (same list as tools/dist-common.sh)
+	$jp_fonts_folder = Join-Path -Path $output_package_folder -ChildPath "/docs/Japanese Fonts"
+	New-Item -Path $jp_fonts_folder -ItemType Directory -ErrorAction Stop | Out-Null
+	foreach ($jp_font_doc in @("Readme.md", "AlephJPSansMonoLicense.txt", "SourceHanMono-License.md", "SourceHanMono-Lisence.txt", "DotGothic16-Readme.md", "mplus-license.txt")) {
+		Copy-Item (Join-Path -Path $root_directory -ChildPath "/data/Japanese_Font/${jp_font_doc}") -Destination $jp_fonts_folder
+	}
 }
 
 function Package {
@@ -43,6 +49,12 @@ function Package {
 	$package_version_day = '{0:d2}' -f $package_version.Revision
 	$package_version_string = "${package_version_year}${package_version_month}${package_version_day}"
 	$package_fullname = "${package_name}-${package_version_string}"
+	if($package_name -eq "AlephOne") {
+		#the Japanese edition is named after its own release date (alephversion_jp.h)
+		$jp_version_header = Join-Path -Path $root_directory -ChildPath "/Source_Files/Misc/alephversion_jp.h"
+		$jp_date = (Select-String -Path $jp_version_header -Pattern '^#define A1JP_DISPLAY_DATE_VERSION "(.*)"').Matches[0].Groups[1].Value
+		$package_fullname = "AlephOneJP-" + $jp_date.Replace("-", "")
+	}
 	
 	$output_package_folder = Join-Path -Path $output_path -ChildPath $package_fullname
 	
@@ -52,7 +64,7 @@ function Package {
 	
 	GetCommonFiles -ErrorAction Stop
 	
-	if($package_name -eq "Release") {
+	if($package_name -eq "AlephOne") {
 		Copy-Item (Join-Path -Path $root_directory -ChildPath "/data/Transparent_Sprites.mml") -Destination (Join-Path -Path $output_package_folder -ChildPath "/Extras")
 		Copy-Item (Join-Path -Path $root_directory -ChildPath "/data/Transparent_Liquids.mml") -Destination (Join-Path -Path $output_package_folder -ChildPath "/Extras")
 		Copy-Item (Join-Path -Path $root_directory -ChildPath "/data/default_theme") -Destination (Join-Path -Path $output_package_folder -ChildPath "/Plugins/Default_Theme") -Recurse -Exclude $array_exclude_copy

@@ -20,9 +20,11 @@ Windows, and Linux Flatpak, visit
 
 | プラットフォーム | コマンド | 必要なもの | 出力先 |
 |---|---|---|---|
-| macOS | `./build-macos.sh [arm64\|x86_64]` | Xcode、[vcpkg](https://github.com/microsoft/vcpkg)（`VCPKG_ROOT`）、`brew install pkg-config nasm` | `dist/macos/<arch>/Aleph One.app` |
-| Linux | `./build-linux.sh`（Docker）／`./build-linux.sh --native` | Docker（`Dockerfile.linux` の Ubuntu 24.04 環境でビルド） | `dist/linux/usr/local/...` |
+| macOS | `./build-macos.sh [arm64\|x86_64] [--package]` | Xcode、[vcpkg](https://github.com/microsoft/vcpkg)（`VCPKG_ROOT`）、`brew install pkg-config nasm` | `dist/macos/<arch>/Aleph One.app`（`--package` で `dist/` に DMG） |
+| Linux | `./build-linux.sh [--native] [--package]`（既定は Docker） | Docker（`Dockerfile.linux` の Ubuntu 24.04 環境でビルド） | `dist/linux/usr/local/...`（`--package` で `dist/` に tar.gz） |
 | Windows | `.\build-windows.ps1 [-Platform x64\|x86] [-Package]` | Visual Studio 2022 以降（C++ デスクトップ開発） | `VisualStudio\x64\Release`（`-Package` で `dist\windows` に zip） |
+
+配布用パッケージ（`--package`／`-Package`）には、README・COPYING・THANKS、`docs/`（Lua・MML のリファレンス、ライブラリと日本語フォントのライセンス）、`Extras/`（MML と Lua の追加ファイル）が入ります。テーマは macOS では .app に、Linux と Windows ではプラグインとして同梱されます。シナリオは含みません。
 
 日本語対応は、macOS では Xcode プロジェクト、Windows では `VisualStudio/Japanese.props`、Linux では `./configure --enable-japanese` で有効になります。
 以下は上流（英語版）のビルド手順です。

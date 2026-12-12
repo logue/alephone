@@ -2,12 +2,14 @@
 #
 # Build Aleph One JP for macOS (Xcode + vcpkg).
 #
-#   ./build-macos.sh [arm64|x86_64]       (default: this Mac's architecture)
+#   ./build-macos.sh [arm64|x86_64] [--package]   (default: this Mac's architecture)
 #
 # Requirements: Xcode, vcpkg (https://github.com/microsoft/vcpkg), and
 #   brew install pkg-config nasm
 #
 # The app is written to dist/macos/<arch>/Aleph One.app (ad-hoc signed).
+# --package also makes dist/AlephOneJP-<YYYYMMDD>-Mac-<arch>.dmg with the app,
+# README, licenses, documentation and extras (see tools/dist-common.sh).
 #
 # Environment overrides:
 #   VCPKG_ROOT                  vcpkg checkout (otherwise ~/.vcpkg/vcpkg.path.txt or ~/vcpkg)
@@ -19,7 +21,14 @@
 set -eu
 
 ROOT=$(cd "$(dirname "$0")" && pwd)
-ARCH=${1:-$(uname -m)}
+ARCH=$(uname -m)
+PACKAGE=
+for arg in "$@"; do
+	case "$arg" in
+		--package) PACKAGE=1 ;;
+		*) ARCH=$arg ;;
+	esac
+done
 CONFIGURATION=${CONFIGURATION:-Release}
 MACOSX_DEPLOYMENT_TARGET=${MACOSX_DEPLOYMENT_TARGET:-12.0}
 CODE_SIGN_IDENTITY=${CODE_SIGN_IDENTITY:--}
@@ -28,7 +37,7 @@ DEVELOPMENT_TEAM=${DEVELOPMENT_TEAM:-}
 case "$ARCH" in
 	arm64)  TRIPLET=arm64-osx; INSTALL_ROOT=installed-arm64-osx ;;
 	x86_64) TRIPLET=x64-osx;   INSTALL_ROOT=installed-x64-osx ;;
-	*) echo "usage: $0 [arm64|x86_64]" >&2; exit 1 ;;
+	*) echo "usage: $0 [arm64|x86_64] [--package]" >&2; exit 1 ;;
 esac
 
 # --- vcpkg -------------------------------------------------------------------
@@ -82,3 +91,34 @@ rm -rf "$OUT"
 mkdir -p "$OUT"
 ditto "$ROOT/build/macos/Build/Products/$CONFIGURATION/Aleph One.app" "$OUT/Aleph One.app"
 echo "==> $OUT/Aleph One.app"
+
+[ -n "$PACKAGE" ] || exit 0
+
+# --- Disk image --------------------------------------------------------------
+. "$ROOT/tools/dist-common.sh"
+VERSION=$(jp_version)
+DMG="$ROOT/dist/AlephOneJP-$VERSION-Mac-$ARCH.dmg"
+STAGE=$(mktemp -d -t AlephOneJP)
+trap 'rm -rf "$STAGE"' EXIT
+
+echo "==> Packaging $DMG"
+ditto "$OUT/Aleph One.app" "$STAGE/Aleph One.app"
+ln -s /Applications "$STAGE/Applications"
+cat > "$STAGE/Aleph One JP home page.webloc" <<END
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>URL</key>
+	<string>$(sed -n 's/^#define A1JP_HOMEPAGE_URL "\(.*\)"/\1/p' "$ROOT/Source_Files/Misc/alephversion_jp.h")</string>
+</dict>
+</plist>
+END
+stage_docs "$STAGE"
+
+hdiutil create -ov -fs HFS+ -format ULFO -layout GPTSPUD \
+	-srcfolder "$STAGE" -volname "Aleph One JP" "$DMG"
+if [ "$CODE_SIGN_IDENTITY" != "-" ]; then
+	codesign --sign "$CODE_SIGN_IDENTITY" "$DMG"
+fi
+echo "==> $DMG"
