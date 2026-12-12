@@ -6,7 +6,7 @@
 
 #include <vector>
 #include <string>
-#include "SDL_ttf.h"
+#include <SDL2/SDL_ttf.h>
 
 #define MAC_LINE_END 13
 #define _SJIS(str) utf82sjis(str).c_str()

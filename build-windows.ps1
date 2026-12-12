@@ -14,7 +14,7 @@
 .EXAMPLE
   .\build-windows.ps1                       # x64 Release
   .\build-windows.ps1 -Platform x86
-  .\build-windows.ps1 -Package              # also make zip packages in dist\windows
+  .\build-windows.ps1 -Package              # also make dist\AlephOneJP-<YYYYMMDD>-Win-<arch>.zip
 #>
 param(
     [ValidateSet("x64", "x86")] [string]$Platform = "x64",
@@ -61,7 +61,7 @@ $binDir = if ($Platform -eq "x64") { "VisualStudio\x64\$Configuration" } else { 
 Write-Host "==> $(Join-Path $Root $binDir)"
 
 if ($Package) {
-    $out = Join-Path $Root "dist\windows"
+    $out = Join-Path $Root "dist"
     New-Item -ItemType Directory -Force -Path $out | Out-Null
     Push-Location (Join-Path $Root "VisualStudio")
     try {

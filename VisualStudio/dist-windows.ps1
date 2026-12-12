@@ -96,6 +96,10 @@ function Package {
 	  }
 	  
 	  $zip_name = "${package_fullname}-Win${os_target}.zip"
+	  if($package_name -eq "AlephOne") {
+		#same naming as the macOS/Linux packages: AlephOneJP-<YYYYMMDD>-<OS>-<arch>
+		$zip_name = "${package_fullname}-Win-${platform}.zip"
+	  }
 	  Compress-Archive -Path $output_package_folder -DestinationPath (Join-Path -Path $output_path -ChildPath $zip_name) -Force -ErrorAction Stop
 	}
 	

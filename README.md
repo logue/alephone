@@ -22,7 +22,7 @@ Windows, and Linux Flatpak, visit
 |---|---|---|---|
 | macOS | `./build-macos.sh [arm64\|x86_64] [--package]` | Xcode、[vcpkg](https://github.com/microsoft/vcpkg)（`VCPKG_ROOT`）、`brew install pkg-config nasm` | `dist/macos/<arch>/Aleph One.app`（`--package` で `dist/` に DMG） |
 | Linux | `./build-linux.sh [--native] [--package]`（既定は Docker） | Docker（`Dockerfile.linux` の Ubuntu 24.04 環境でビルド） | `dist/linux/usr/local/...`（`--package` で `dist/` に tar.gz） |
-| Windows | `.\build-windows.ps1 [-Platform x64\|x86] [-Package]` | Visual Studio 2022 以降（C++ デスクトップ開発） | `VisualStudio\x64\Release`（`-Package` で `dist\windows` に zip） |
+| Windows | `.\build-windows.ps1 [-Platform x64\|x86] [-Package]` | Visual Studio 2022 以降（C++ デスクトップ開発） | `VisualStudio\x64\Release`（`-Package` で `dist\` に zip） |
 
 配布用パッケージ（`--package`／`-Package`）には、README・COPYING・THANKS、`docs/`（Lua・MML のリファレンス、ライブラリと日本語フォントのライセンス）、`Extras/`（MML と Lua の追加ファイル）が入ります。テーマは macOS では .app に、Linux と Windows ではプラグインとして同梱されます。シナリオは含みません。
 
