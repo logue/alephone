@@ -935,7 +935,13 @@ static void draw_logon_text(
 	/* This is always just a line, so we can do this here.. */
 	font_info *terminal_font = GetInterfaceFont(_computer_interface_font);
 	uint16 terminal_style = GetInterfaceStyle(_computer_interface_font);
+#ifdef ENABLE_JAPANESE
+	// The text is Shift_JIS; measure the UTF-8 that _draw_computer_text draws
+	std::string logon_text = sjis2utf8(base_text + current_group->start_index, current_group->length);
+	width = text_width(logon_text.c_str(), logon_text.size(), terminal_font, terminal_style, true);
+#else
 	width = text_width(base_text + current_group->start_index, current_group->length, terminal_font, terminal_style);
+#endif
 	// width = text_width(base_text + current_group->start_index, current_group->length, terminal_font, _get_font_spec(_computer_interface_font)->style);
 	picture_bounds.left += (RECTANGLE_WIDTH(&picture_bounds) - width) / 2;
 	

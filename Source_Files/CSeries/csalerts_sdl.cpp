@@ -196,6 +196,41 @@ void alert_user(const char *message, short severity)
     char *t = strdup(message);
     char *p = t;
 
+#ifdef ENABLE_JAPANESE
+    // UTF-8 text: break at a space, or before a multibyte (Japanese) character,
+    // and never inside a character
+    while (*t) {
+      size_t len = strlen(t), i = 0, brk = 0;
+      bool brk_at_space = false;
+      while (i < len) {
+        unsigned char c = static_cast<unsigned char>(t[i]);
+        size_t n = c < 0x80 ? 1 : c < 0xe0 ? 2 : c < 0xf0 ? 3 : 4;
+        if (i + n > len)
+          n = len - i;
+        if (i > 0 && text_width(t, i + n, font, style, true) > MAX_ALERT_WIDTH)
+          break;
+        if (c == ' ') {
+          brk = i;
+          brk_at_space = true;
+        } else if (c >= 0x80 && i > 0) {
+          brk = i;
+          brk_at_space = false;
+        }
+        i += n;
+      }
+      if (i >= len) {
+        placer->dual_add(new w_static_text(t), d);
+        break;
+      }
+      if (brk == 0) {
+        brk = i; // no break opportunity: break at the overflowing character
+        brk_at_space = false;
+      }
+      std::string line(t, brk);
+      placer->dual_add(new w_static_text(line.c_str()), d);
+      t += brk + (brk_at_space ? 1 : 0);
+    }
+#else
     while (strlen(t)) {
       unsigned i = 0, last = 0;
       int width = 0;
@@ -213,6 +248,7 @@ void alert_user(const char *message, short severity)
       else
 	t += i;
     }
+#endif
     free(p);
     placer->add(new w_spacer, true);
     w_button *button = new w_button(box_button.c_str(), dialog_ok, &d);

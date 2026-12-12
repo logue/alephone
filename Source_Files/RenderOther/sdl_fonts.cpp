@@ -561,7 +561,9 @@ uint16 ttf_font_info::_text_width(const char *text, size_t length, uint16 style,
 	int width = 0;
 #ifdef ENABLE_JAPANESE
 	// AlephOne JPは常にUTF-8で処理をする。
-	TTF_SizeUTF8(get_ttf(style), text, &width, 0);
+	// text は NUL 終端とは限らないので、length 分だけを測る
+	std::string temp(text, strnlen(text, length));
+	TTF_SizeUTF8(get_ttf(style), temp.c_str(), &width, 0);
 #else
 	if (utf8)
 	{
