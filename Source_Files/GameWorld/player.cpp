@@ -666,7 +666,7 @@ void update_players(ActionQueues* inActionQueuesToUse, bool inPredictive)
 			 NONE, NONE, 10*FIXED_ONE);
 				}
 
-				screen_printf("%s has become disconnected", player->name);
+				screen_printf(JP_TEXT("%s has become disconnected", "%s の接続が切れました"), player->name);
 				player->netdead = true;
 			}
 
@@ -675,7 +675,7 @@ void update_players(ActionQueues* inActionQueuesToUse, bool inPredictive)
 
 		if (!inPredictive && player->net_oos && !player->net_oos_notified && !player->netdead)
 		{
-			screen_printf("%s has been desynchronized from the host", player->name);
+			screen_printf(JP_TEXT("%s has been desynchronized from the host", "%s はホストとの同期がずれました"), player->name);
 			player->net_oos_notified = true;
 		}
 
@@ -731,7 +731,7 @@ void update_players(ActionQueues* inActionQueuesToUse, bool inPredictive)
 				if(((GET_GAME_OPTIONS()&_suicide_is_penalized) || (GET_GAME_OPTIONS()&_dying_is_penalized)) && (player_index == message_player_index))
 				{
 					if(player->reincarnation_delay == 0)
-						screen_printf("You may rise to fight again");
+						screen_printf(JP_TEXT("You may rise to fight again", "再び戦えるようになりました"));
 					else if(player->reincarnation_delay < 4 * TICKS_PER_SECOND && (player->reincarnation_delay % TICKS_PER_SECOND) == 0)
 						screen_printf("%d...", player->reincarnation_delay / TICKS_PER_SECOND);
 				}
@@ -788,7 +788,7 @@ void update_players(ActionQueues* inActionQueuesToUse, bool inPredictive)
 							int theSeconds = player->reincarnation_delay / TICKS_PER_SECOND;
 							// If 3 or less, he'll be getting a countdown anyway, and may start spamming the action key.
 							if(theSeconds > 3)
-								screen_printf("%d penalty seconds remain", theSeconds);
+								screen_printf(JP_TEXT("%d penalty seconds remain", "ペナルティ残り %d 秒"), theSeconds);
 						}
 					}
 					else

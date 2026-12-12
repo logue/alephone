@@ -1303,16 +1303,16 @@ private:
 
 #ifdef HAVE_NFD
 static std::map<Typecode, std::vector<nfdu8filteritem_t>> typecode_filters {
-	{_typecode_scenario, { {"Map file", "sceA"} }},
-	{_typecode_savegame, { {"Saved game file", "sgaA"} }},
-	{_typecode_film,     { {"Recording file", "filA"} }},
-	{_typecode_physics,  { {"Physics file", "phyA"} }},
-	{_typecode_shapes,   { {"Shapes file", "shpA"} }},
-	{_typecode_sounds,   { {"Sounds file", "sndA"} }},
-	{_typecode_patch,    { {"Patch file", "ShPa"} }},
-	{_typecode_images,   { {"Images file", "imgA"} }},
-	{_typecode_music,    { {"Music file", "aif,ogg,wav"} }},
-	{_typecode_movie,    { {"Video file", "webm"} }} 
+	{_typecode_scenario, { {JP_TEXT("Map file", "マップファイル"), "sceA"} }},
+	{_typecode_savegame, { {JP_TEXT("Saved game file", "保存ゲームファイル"), "sgaA"} }},
+	{_typecode_film,     { {JP_TEXT("Recording file", "フィルムファイル"), "filA"} }},
+	{_typecode_physics,  { {JP_TEXT("Physics file", "物理モデルファイル"), "phyA"} }},
+	{_typecode_shapes,   { {JP_TEXT("Shapes file", "形態ファイル"), "shpA"} }},
+	{_typecode_sounds,   { {JP_TEXT("Sounds file", "サウンドファイル"), "sndA"} }},
+	{_typecode_patch,    { {JP_TEXT("Patch file", "パッチファイル"), "ShPa"} }},
+	{_typecode_images,   { {JP_TEXT("Images file", "画像ファイル"), "imgA"} }},
+	{_typecode_music,    { {JP_TEXT("Music file", "音楽ファイル"), "aif,ogg,wav"} }},
+	{_typecode_movie,    { {JP_TEXT("Video file", "動画ファイル"), "webm"} }} 
 };
 
 // from nativefiledialog-extended nfd_sdl2.h
@@ -1800,7 +1800,7 @@ static bool confirm_save_choice(FileSpecifier & file)
 
 	// Construct message
 	std::ostringstream oss;
-	oss << "'" << FileSpecifier::HideExtension(file.GetName()) << "' alredy exists.";
+	oss << JP_TEXT("'", "「") << FileSpecifier::HideExtension(file.GetName()) << JP_TEXT("' alredy exists.", "」は既に存在します。");
 
 	// Create dialog
 	dialog d;

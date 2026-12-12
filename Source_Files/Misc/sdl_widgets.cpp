@@ -2585,7 +2585,7 @@ void w_games_in_room::draw_item(const GameListMessage::GameListEntry& item, SDL_
 	else
 	{
 		game_and_map << item.game_string()
-			     << " on |i"
+			     << JP_TEXT(" on |i", " ／ |i")
 			     << item.m_description.m_mapName;
 	}
 	

@@ -85,6 +85,11 @@
 | `Source_Files/Misc/preferences_widgets_sdl.cpp` | 設定画面用ウィジェット（プラグイン一覧の状態表示など） | `JP_TEXT` |
 | `Source_Files/CSeries/csalerts_sdl.cpp` | 情報・警告・エラーダイアログ、シナリオ選択（Windows/Linux） | `JP_TEXT` |
 | `Source_Files/Files/preprocess_map_sdl.cpp` | ゲーム保存の結果メッセージ（保存しました／失敗しました） | `JP_TEXT` |
+| `Source_Files/XML/QuickSave.cpp` | セーブデータの選択・名前変更・削除ダイアログ | `JP_TEXT` |
+| `Source_Files/Network/Metaserver/SdlMetaserverClientUi.cpp` | インターネットゲームの一覧、ゲーム情報ダイアログ | `JP_TEXT` |
+| `Source_Files/Network/Metaserver/metaserver_dialogs.cpp`（一部） | ルームの入退室・切断メッセージ | `JP_TEXT` |
+| `Source_Files/Network/network_dialog_widgets_sdl.cpp`（一部） | レベル選択ダイアログ | `JP_TEXT` |
+| `Source_Files/Network/network.cpp`、`GameWorld/player.cpp`、`GameWorld/devices.cpp` | ゲーム中のメッセージ（切断、復活、無視リスト、ゲーム保存） | `JP_TEXT` |
 | `Source_Files/CSeries/csalerts.mm` | macOS のエラーダイアログ、シナリオ選択パネル | 直書き（※） |
 | `Source_Files/Misc/Statistics.cpp` | 統計情報アップロード中のダイアログ | 直書き（※） |
 | `Source_Files/Network/Metaserver/metaserver_dialogs.cpp` | 更新案内、メタサーバーに登録するゲーム名など | 直書き（※） |
@@ -101,10 +106,10 @@
 - `Source_Files/XML/InfoTree.cpp` - 設定ファイルの文字列の Shift_JIS 変換
 - `Source_Files/Misc/jp-fonts/*.h`、`data/default_theme/resources/AlephJPSansMono-Bold.ttf` - 日本語フォント（`data/Japanese_Font/Readme.md` 参照）
 
-**未翻訳:**
+**未翻訳（意図的に英語のまま）:**
 
-- 上流で新しく追加された UI（インターフェースサイズ、ゲーム内設定、RETURN TO GAME / QUIT TO DESKTOP など）
-- Steam ワークショップのアップロード画面（`interface.cpp`）
+- キー名・ショートカット表記（Escape、Cmd-Return など）、製品名（OpenGL、Direct3D、Marathon 2 など）、単位（ms）
+- 開発者向けのコンソール・Lua デバッグメッセージ
 
 **日本語化スタッフ:**
 
@@ -464,8 +469,9 @@ make
   - `Source_Files/Misc/Statistics.cpp` - 統計情報アップロード中のダイアログ
   - `Source_Files/Network/Metaserver/metaserver_dialogs.cpp` - 更新案内、メタサーバーに登録するゲーム名など
   - `Source_Files/Network/network_dialog_widgets_sdl.cpp` - ゲーム一覧の「（募集中）」表記
-- [ ] 上流で新しく追加された UI の翻訳（インターフェースサイズ、ゲーム内設定、RETURN TO GAME / QUIT TO DESKTOP など）
-- [ ] Steam ワークショップのアップロード画面の翻訳（`interface.cpp`）
+- [x] 上流で新しく追加された UI の翻訳（インターフェースサイズ、ゲーム内設定、RETURN TO GAME / QUIT TO DESKTOP など）
+- [x] Steam ワークショップのアップロード画面の翻訳（`interface.cpp`）
+- [ ] 新しく翻訳した文字列の確認（表示幅のはみ出しを含む）
 
 ### ビルド・動作確認
 

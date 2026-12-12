@@ -351,7 +351,7 @@ public:
 		billboard_placer->dual_add(perspective_w, m_dialog);
 		billboard_placer->add_flags(placeable::kFill);
 		billboard_placer->add(new w_spacer(), true);
-		billboard_placer->dual_add(billboard_w->label("Tilt Sprites with Camera"), m_dialog);
+		billboard_placer->dual_add(billboard_w->label(JP_TEXT("Tilt Sprites with Camera", "スプライトをカメラに合わせて傾ける")), m_dialog);
 		billboard_placer->dual_add(billboard_w, m_dialog);
 
 		perspective_w->add_dependent_widget(billboard_w);
@@ -411,7 +411,7 @@ public:
 		general_table->dual_add(texture_quality_wa[OGL_Txtr_WeaponsInHand], m_dialog);
 
 		texture_quality_wa[OGL_Txtr_HUD] = new w_select_popup();
-		general_table->dual_add(texture_quality_wa[OGL_Txtr_HUD]->label("HUD / Terminals"), m_dialog);
+		general_table->dual_add(texture_quality_wa[OGL_Txtr_HUD]->label(JP_TEXT("HUD / Terminals", "HUD／ターミナル")), m_dialog);
 		general_table->dual_add(texture_quality_wa[OGL_Txtr_HUD], m_dialog);
 
 		w_select_popup *model_quality_w = new w_select_popup();
@@ -456,7 +456,7 @@ public:
 		near_filter_labels[OGL_Txtr_Inhabitant] = new w_label(JP_TEXT("Sprites", "スプライト"));
 		near_filter_labels[OGL_Txtr_Landscape] = new w_label(JP_TEXT("Landscapes", "背景"));
 		near_filter_labels[OGL_Txtr_WeaponsInHand] = new w_label(JP_TEXT("Weapons in Hand", "手中の武器"));
-		near_filter_labels[OGL_Txtr_HUD] = new w_label("HUD / Terminals");
+		near_filter_labels[OGL_Txtr_HUD] = new w_label(JP_TEXT("HUD / Terminals", "HUD／ターミナル"));
 	
 		table_placer *ftable = new table_placer(3, get_theme_space(ITEM_WIDGET));
 		
@@ -502,7 +502,7 @@ public:
 		texture_labels[OGL_Txtr_Landscape] = new w_label(JP_TEXT("Landscapes", "背景"));
 		texture_labels[OGL_Txtr_Inhabitant] = new w_label(JP_TEXT("Sprites", "スプライト"));
 		texture_labels[OGL_Txtr_WeaponsInHand] = new w_label(JP_TEXT("Weapons in Hand", "手中の武器"));
-		texture_labels[OGL_Txtr_HUD] = new w_label("HUD / Terminals");
+		texture_labels[OGL_Txtr_HUD] = new w_label(JP_TEXT("HUD / Terminals", "HUD／ターミナル"));
 
 		m_tabs->add(general_table, true);
 		m_tabs->add(advanced_placer, true);
@@ -511,7 +511,7 @@ public:
 		placer->add(new w_spacer(), true);
 
 		horizontal_placer *button_placer = new horizontal_placer;
-		w_button* ok_w = new w_button("ACCEPT");
+		w_button* ok_w = new w_button(JP_TEXT("ACCEPT", "OK"));
 		button_placer->dual_add(ok_w, m_dialog);
 		
 		w_button* cancel_w = new w_button(JP_TEXT("CANCEL", "キャンセル"));

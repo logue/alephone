@@ -46,7 +46,7 @@ static const char* sStringSetNumber128[] = {
     "$appName$は、この映画を記録した地図を見つけることができませんでした。このため映画を再生することができません。",
     "$appName$をネットワーク上で遊ぶには 6000k 以上の空きRAMが必要です。$appName$の割当メモリ量を増やしてもう一度実行してください。",
     "スクリプト同士が競合を起こしているようです。MMLとネットスクリプトで誰をLuaでコントロールするか異なっていると思われます。予期しない動きや同期乱れが起こるかもしれません。",
-    "This replay was created with a newer version of $appName$ and cannot be played with this version. Upgrade $appName$ and try again.",
+    "このリプレイは新しいバージョンの$appName$で作成されたため、このバージョンでは再生できません。$appName$をアップデートしてから、もう一度お試しください。",
     "すまん。スクロールホイールは、武器の切り替えで使用されている。",
 };
 
@@ -336,7 +336,7 @@ static const char* sStringSetNumber140[] = {
     "チーム",
     "ボールの保持時間",
     "旗の捕獲",
-    "Time 'It'",
+    "鬼だった時間",
     "ゴール",
     "陣地にいた時間",
     "陣地にいた時間",

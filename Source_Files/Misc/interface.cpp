@@ -393,7 +393,7 @@ void initialize_game_state(
 	toggle_menus(false);
 
 	if(shell_options.insecure_lua) {
-	  alert_user(expand_app_variables("Insecure Lua has been manually enabled. Malicious Lua scripts can use Insecure Lua to take over your computer. Unless you specifically trust every single Lua script that will be running, you should quit $appName$ IMMEDIATELY.").c_str());
+	  alert_user(expand_app_variables(JP_TEXT("Insecure Lua has been manually enabled. Malicious Lua scripts can use Insecure Lua to take over your computer. Unless you specifically trust every single Lua script that will be running, you should quit $appName$ IMMEDIATELY.", "安全でないLuaが手動で有効化されています。悪意のあるLuaスクリプトは、安全でないLuaを使ってコンピューターを乗っ取ることができます。実行されるすべてのLuaスクリプトを信頼できる場合を除き、今すぐ$appName$を終了してください。")).c_str());
 	}
 
 	if (!shell_options.editor && shell_options.replay_directory.empty())
@@ -1014,19 +1014,19 @@ void show_ingame_menu()
 {
 	auto d = std::make_unique<dialog>();
 	vertical_placer* placer = new vertical_placer;
-	w_button* resume_button = new w_button("RETURN TO GAME", [](void* p) { dialog_cancel(p); }, d.get());
+	w_button* resume_button = new w_button(JP_TEXT("RETURN TO GAME", "ゲームに戻る"), [](void* p) { dialog_cancel(p); }, d.get());
 	placer->dual_add(resume_button, *d);
 
 	placer->add(new w_spacer{static_cast<uint16_t>(get_theme_space(BUTTON_WIDGET, BUTTON_HEIGHT)/2)}, true);
 
-	w_button* graphics_button = new w_button("GRAPHICS", [](void*) { graphics_dialog_ingame(); });
+	w_button* graphics_button = new w_button(JP_TEXT("GRAPHICS", "グラフィック"), [](void*) { graphics_dialog_ingame(); });
 	placer->dual_add(graphics_button, *d);
 
 
-	w_button* controls_button = new w_button("CONTROLS", [](void*) { controls_dialog(true); });
+	w_button* controls_button = new w_button(JP_TEXT("CONTROLS", "操作"), [](void*) { controls_dialog(true); });
 	placer->dual_add(controls_button, *d);
 
-	w_button* sound_button = new w_button("SOUND", [](void*) { sound_dialog(true); });
+	w_button* sound_button = new w_button(JP_TEXT("SOUND", "サウンド"), [](void*) { sound_dialog(true); });
 	placer->dual_add(sound_button, *d);
 
 	const auto quit_callback = [](void* d)
@@ -1048,7 +1048,7 @@ void show_ingame_menu()
 	
 	placer->add(new w_spacer{static_cast<uint16_t>(get_theme_space(BUTTON_WIDGET, BUTTON_HEIGHT)/2)}, true);
 
-	w_button* quit_button = new w_button("EXIT GAME", quit_callback, d.get());
+	w_button* quit_button = new w_button(JP_TEXT("EXIT GAME", "ゲーム終了"), quit_callback, d.get());
 	placer->dual_add(quit_button, *d);
 	
 	const auto desktop_callback = [](void* d)
@@ -1057,7 +1057,7 @@ void show_ingame_menu()
 		set_game_state(_quit_game);
 	};
 	
-	w_button* desktop_button = new w_button("QUIT TO DESKTOP", desktop_callback, d.get());
+	w_button* desktop_button = new w_button(JP_TEXT("QUIT TO DESKTOP", "デスクトップに戻る"), desktop_callback, d.get());
 	placer->dual_add(desktop_button, *d);
 	
 	d->set_widget_placer(placer);
@@ -1843,7 +1843,7 @@ static item_upload_data steam_workshop_prepare_upload(steam_workshop_uploader_ui
 
 		if (scenario_name.empty())
 		{
-			throw std::runtime_error("The scenario for this item couldn't be deduced");
+			throw std::runtime_error(JP_TEXT("The scenario for this item couldn't be deduced", "このアイテムのシナリオを特定できませんでした"));
 		}
 
 		workshop_item.required_scenario = scenario_name;
@@ -1917,7 +1917,7 @@ static void steam_workshop_upload_item_callback(void* arg)
 
 	if (!item->item_id && (!item->directory_path.IsDir() || !item->directory_path.Exists()))
 	{
-		alert_user("The item directory is not valid.");
+		alert_user(JP_TEXT("The item directory is not valid.", "アイテムのフォルダーが正しくありません。"));
 		return;
 	}
 
@@ -1940,20 +1940,20 @@ static void steam_workshop_upload_item_callback(void* arg)
 	{
 		if (result->okay)
 		{
-			std::string message = "Your item was correctly uploaded on Steam.";
-			message += result->needs_to_accept_workshop_agreement ? " However, your item will remain hidden until you accept the Steam workshop legal agreement." : "";
+			std::string message = JP_TEXT("Your item was correctly uploaded on Steam.", "アイテムはSteamに正常にアップロードされました。");
+			message += result->needs_to_accept_workshop_agreement ? JP_TEXT(" However, your item will remain hidden until you accept the Steam workshop legal agreement.", "ただし、Steamワークショップの利用規約に同意するまで、アイテムは非公開のままです。") : "";
 			alert_user(message.c_str(), infoNoError);
 			dialog->quit(0);
 		}
 		else
 		{
 			std::string error_code = std::to_string(result->ivalue);
-			std::string message = "Your item couldn't be uploaded on Steam. Steam error code was: " + error_code;
+			std::string message = JP_TEXT("Your item couldn't be uploaded on Steam. Steam error code was: ", "アイテムをSteamにアップロードできませんでした。Steamのエラーコード：") + error_code;
 			alert_user(message.c_str());
 		}
 	}
 	else
-		alert_user("Something went wrong while uploading to Steam. Restart the game and try again.");
+		alert_user(JP_TEXT("Something went wrong while uploading to Steam. Restart the game and try again.", "Steamへのアップロード中に問題が発生しました。ゲームを再起動して、もう一度お試しください。"));
 }
 
 static item_owned_query_result steam_get_owned_items(const std::string& scenario_name)
@@ -1990,7 +1990,7 @@ static void display_steam_workshop_uploader_dialog(void* arg)
 
 	item_owned_query_result::item new_item;
 	new_item.id = 0;
-	new_item.title = "New Item";
+	new_item.title = JP_TEXT("New Item", "新しいアイテム");
 	new_item.item_type = ItemType::Plugin;
 	new_item.content_type = ContentType::Graphics;
 	new_item.is_scenarios_compatible = true;
@@ -1999,7 +1999,7 @@ static void display_steam_workshop_uploader_dialog(void* arg)
 	if (item_list.result_code != 1)
 	{
 		std::string error_code = std::to_string(item_list.result_code);
-		std::string message = "Your workshop items couldn't be retrieved from Steam. Steam error code was: " + error_code;
+		std::string message = JP_TEXT("Your workshop items couldn't be retrieved from Steam. Steam error code was: ", "Steamからワークショップのアイテムを取得できませんでした。Steamのエラーコード：") + error_code;
 		alert_user(message.c_str());
 	}
 
@@ -2019,7 +2019,7 @@ static void display_steam_workshop_uploader_dialog(void* arg)
 
 	auto placer = new vertical_placer;
 
-	placer->dual_add(new w_title("STEAM WORKSHOP UPLOADER"), d);
+	placer->dual_add(new w_title(JP_TEXT("STEAM WORKSHOP UPLOADER", "Steamワークショップへのアップロード")), d);
 	placer->add(new w_spacer, true);
 
 	auto table = new table_placer(2, get_theme_space(ITEM_WIDGET), true);
@@ -2028,15 +2028,15 @@ static void display_steam_workshop_uploader_dialog(void* arg)
 	auto items_popup = new w_select_popup();
 	items_popup->set_labels(item_labels);
 	items_popup->set_selection(0);
-	table->dual_add(items_popup->label("Upload For"), d);
+	table->dual_add(items_popup->label(JP_TEXT("Upload For", "アップロード先")), d);
 	table->dual_add(items_popup, d);
 
 	auto get_content_types_tags = [&](ItemType item_type) -> std::vector<std::string>
 	{
 		static const std::vector<std::string> content_types_tags[] = {
 			{ },
-			{ "Graphics", "HUD", "Music", "Script", "Theme" },
-			{ "Solo & Net", "Solo Only", "Net Only" }
+			{ JP_TEXT("Graphics", "グラフィック"), "HUD", JP_TEXT("Music", "音楽"), JP_TEXT("Script", "スクリプト"), JP_TEXT("Theme", "テーマ") },
+			{ JP_TEXT("Solo & Net", "ソロ＆ネット"), JP_TEXT("Solo Only", "ソロのみ"), JP_TEXT("Net Only", "ネットのみ") }
 		};
 
 		switch (item_type)
@@ -2050,29 +2050,29 @@ static void display_steam_workshop_uploader_dialog(void* arg)
 		}
 	};
 
-	std::vector<std::string> item_types = { "Plugin", "Map", "Physics", "Script", "Sounds", "Shapes" };
+	std::vector<std::string> item_types = { JP_TEXT("Plugin", "プラグイン"), JP_TEXT("Map", "マップ"), JP_TEXT("Physics", "物理モデル"), JP_TEXT("Script", "スクリプト"), JP_TEXT("Sounds", "サウンド"), JP_TEXT("Shapes", "形態") };
 
 	if (steam_game_info.support_workshop_item_scenario)
 	{
-		item_types.insert(item_types.begin(), "Scenario");
+		item_types.insert(item_types.begin(), JP_TEXT("Scenario", "シナリオ"));
 	}
 
 	auto item_types_popup = new w_select_popup();
 	item_types_popup->set_labels(item_types);
 	item_types_popup->set_selection(steam_game_info.support_workshop_item_scenario ? static_cast<int>(new_item.item_type) : static_cast<int>(new_item.item_type) - 1);
 
-	table->dual_add(item_types_popup->label("Item Type"), d);
+	table->dual_add(item_types_popup->label(JP_TEXT("Item Type", "アイテムの種類")), d);
 	table->dual_add(item_types_popup, d);
 
 	auto content_types_popup = new w_select_popup();
 	content_types_popup->set_labels(get_content_types_tags(new_item.item_type));
 	content_types_popup->set_selection(0);
 
-	table->dual_add(content_types_popup->label("Content Type"), d);
+	table->dual_add(content_types_popup->label(JP_TEXT("Content Type", "内容の種類")), d);
 	table->dual_add(content_types_popup, d);
 
 	char label[64];
-	snprintf(label, 64, "%s Only", Scenario::instance()->GetName().c_str());
+	snprintf(label, 64, JP_TEXT("%s Only", "%s 専用"), Scenario::instance()->GetName().c_str());
 	auto custom_scenarios_label = new w_label(label);
 	auto custom_scenarios = new w_toggle(false);
 	custom_scenarios->associate_label(custom_scenarios_label);
@@ -2087,12 +2087,12 @@ static void display_steam_workshop_uploader_dialog(void* arg)
 		table->add_row(new w_spacer(), true);
 	}
 
-	auto thumbnail_path = new w_file_chooser("Choose Preview Image", _typecode_unknown);
-	table->dual_add(thumbnail_path->label("Preview Image"), d);
+	auto thumbnail_path = new w_file_chooser(JP_TEXT("Choose Preview Image", "プレビュー画像を選択"), _typecode_unknown);
+	table->dual_add(thumbnail_path->label(JP_TEXT("Preview Image", "プレビュー画像")), d);
 	table->dual_add(thumbnail_path, d);
 
 	auto directory_path = new w_directory_chooser();
-	table->dual_add(directory_path->label("Item Directory"), d);
+	table->dual_add(directory_path->label(JP_TEXT("Item Directory", "アイテムのフォルダー")), d);
 	table->dual_add(directory_path, d);
 
 	placer->add(table, true);
@@ -2100,15 +2100,15 @@ static void display_steam_workshop_uploader_dialog(void* arg)
 	placer->add(new w_spacer, true);
 
 	placer->dual_add(new w_hyperlink("https://steamcommunity.com/sharedfiles/workshoplegalagreement",
-		"By submitting this item, you agree to the workshop terms of service"), d);
+		JP_TEXT("By submitting this item, you agree to the workshop terms of service", "このアイテムを投稿すると、ワークショップの利用規約に同意したことになります")), d);
 
 	placer->add(new w_spacer, true);
 
 	auto button_placer = new horizontal_placer;
 
 	auto callback_params = std::make_pair<steam_workshop_uploader_ui_data*, dialog*>(&ui_data, &d);
-	button_placer->dual_add(new w_button("UPLOAD", steam_workshop_upload_item_callback, &callback_params), d);
-	button_placer->dual_add(new w_button("RETURN", dialog_cancel, &d), d);
+	button_placer->dual_add(new w_button(JP_TEXT("UPLOAD", "アップロード"), steam_workshop_upload_item_callback, &callback_params), d);
+	button_placer->dual_add(new w_button(JP_TEXT("RETURN", "戻る"), dialog_cancel, &d), d);
 
 	placer->add(button_placer, true);
 
@@ -2260,7 +2260,7 @@ static void display_about_dialog()
 	
 	if (strcmp(get_application_name().c_str(), "Aleph One") != 0)
 	{
-		about_placer->dual_add(new w_static_text(expand_app_variables("$appName$ is powered by").c_str()), d);
+		about_placer->dual_add(new w_static_text(expand_app_variables(JP_TEXT("$appName$ is powered by", "$appName$ は以下のエンジンで動作しています：")).c_str()), d);
 	}
 #ifdef HAVE_STEAM
 	about_placer->dual_add(new w_static_text(expand_app_variables("Aleph One $appVersion$ Steam ($appDate$)").c_str()), d);
@@ -2288,7 +2288,7 @@ static void display_about_dialog()
 
 #ifdef HAVE_STEAM
 	about_placer->add(new w_spacer, true);
-	about_placer->dual_add(new w_button("STEAM WORKSHOP UPLOADER", display_steam_workshop_uploader_dialog, &d), d);
+	about_placer->dual_add(new w_button(JP_TEXT("STEAM WORKSHOP UPLOADER", "Steamワークショップへのアップロード"), display_steam_workshop_uploader_dialog, &d), d);
 #endif
 
 	vertical_placer *authors_placer = new vertical_placer();

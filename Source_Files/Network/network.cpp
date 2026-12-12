@@ -241,24 +241,24 @@ struct ignore_player {
 		int player_index = atoi(s.c_str());
 		if (player_index == localPlayerIndex)
 		{
-			screen_printf("you can't ignore yourself");
+			screen_printf(JP_TEXT("you can't ignore yourself", "自分自身は無視できません"));
 		} 
 		else if (player_index >= 0 && player_index < topology->player_count)
 		{
 			if (sIgnoredPlayers.find(player_index) != sIgnoredPlayers.end())
 			{
-				screen_printf("removing player %i from the ignore list", player_index);
+				screen_printf(JP_TEXT("removing player %i from the ignore list", "プレイヤー %i を無視リストから外しました"), player_index);
 				sIgnoredPlayers.erase(player_index);
 			} 
 			else
 			{
-				screen_printf("adding player %i to the ignore list", player_index);
+				screen_printf(JP_TEXT("adding player %i to the ignore list", "プレイヤー %i を無視リストに追加しました"), player_index);
 				sIgnoredPlayers.insert(player_index);
 			}
 		} 
 		else
 		{
-			screen_printf("invalid player %i", player_index);
+			screen_printf(JP_TEXT("invalid player %i", "プレイヤー %i は存在しません"), player_index);
 		}
 	}
 };
@@ -877,7 +877,7 @@ static void handleCapabilitiesMessage(CapabilitiesMessage* capabilitiesMessage,
 			connection_to_server->enqueueOutgoingMessage(capabilitiesMessageReply);
 			my_capabilities[Capabilities::kGatherable] = Capabilities::kGatherableVersion;
 			
-			alert_user(expand_app_variables("The gatherer is using an old version of $appName$. You will not appear in the list of available players.").c_str());
+			alert_user(expand_app_variables(JP_TEXT("The gatherer is using an old version of $appName$. You will not appear in the list of available players.", "募集者は古いバージョンの$appName$を使用しています。参加可能なプレイヤーの一覧には表示されません。")).c_str());
 		} else {
 			// everything else is version 1
 			CapabilitiesMessage capabilitiesMessageReply(my_capabilities);

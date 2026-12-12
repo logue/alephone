@@ -293,7 +293,7 @@ bool network_gather(bool inResumingGame, bool& outUseRemoteHub)
 						}
 						else
 						{
-							sprintf(message, "There was a problem connecting to the server that tracks Internet games (%s). Please try again later.", e.what());
+							sprintf(message, JP_TEXT("There was a problem connecting to the server that tracks Internet games (%s). Please try again later.", "インターネットゲームを管理するサーバーへの接続中に問題が発生しました（%s）。しばらくしてから、もう一度お試しください。"), e.what());
 						}
 
 						gather_success = false;
@@ -665,7 +665,7 @@ const int JoinDialog::JoinNetworkGameByRunning ()
 	join_result = kNetworkJoinFailedUnjoined;
 	
 	vector<string> chat_choice_labels;
-	chat_choice_labels.push_back ("with joiners/gatherer");
+	chat_choice_labels.push_back (JP_TEXT("with joiners/gatherer", "参加者／募集者"));
 	chat_choice_labels.push_back (JP_TEXT("with Internet players", "ネット上のプレイヤー"));
 	m_chatChoiceWidget->set_labels (chat_choice_labels);
 
@@ -881,27 +881,27 @@ void JoinDialog::getJoinAddressFromMetaserver ()
 		char message[1024];
 		if (e.code() == MetaserverClient::LoginDeniedException::BadUserOrPassword)
 		{
-			strncpy(message, "Login denied: bad username or password.", 1024);
+			strncpy(message, JP_TEXT("Login denied: bad username or password.", "ログイン拒否：ユーザー名もしくは、パスワードが間違っています。"), 1024);
 		}
 		else if (e.code() == MetaserverClient::LoginDeniedException::UserAlreadyLoggedIn)
 		{
-			strncpy(message, "Login denied: that user is already logged in.", 1024);
+			strncpy(message, JP_TEXT("Login denied: that user is already logged in.", "ログイン拒否：そのユーザは、すでにログインしています。"), 1024);
 		}
 		else if (e.code() == MetaserverClient::LoginDeniedException::AccountAlreadyLoggedIn)
 		{
-			strncpy(message, "Login denied: that account is already logged in.", 1024);
+			strncpy(message, JP_TEXT("Login denied: that account is already logged in.", "ログイン拒否：そのアカウントは、すでにログインしています。"), 1024);
 		}
 		else if (e.code() == MetaserverClient::LoginDeniedException::RoomFull)
 		{
-			strncpy(message, "Login denied: room is full!?", 1024);
+			strncpy(message, JP_TEXT("Login denied: room is full!?", "ログイン拒否：ルームが満室です！？"), 1024);
 		}
 		else if (e.code() == MetaserverClient::LoginDeniedException::AccountLocked)
 		{
-			strncpy(message, "Login denied: your account is locked.", 1024);
+			strncpy(message, JP_TEXT("Login denied: your account is locked.", "ログイン拒否：あなたのアカウントはロックされています。"), 1024);
 		}
 		else
 		{
-			sprintf(message, "There was a problem connecting to the server that tracks Internet games (%s). Please try again later.", e.what());
+			sprintf(message, JP_TEXT("There was a problem connecting to the server that tracks Internet games (%s). Please try again later.", "インターネットゲームを管理するサーバーへの接続中に問題が発生しました（%s）。しばらくしてから、もう一度お試しください。"), e.what());
 		}
 
 		alert_user(message, 0);
@@ -1217,7 +1217,7 @@ bool SetupNetgameDialog::SetupNetworkGameByRunning (
 	toleranceLabels.push_back("100 ms");
 	toleranceLabels.push_back("133 ms");
 	toleranceLabels.push_back("166 ms");
-	toleranceLabels.push_back("2 sec");
+	toleranceLabels.push_back(JP_TEXT("2 sec", "2 秒"));
 	m_latencyToleranceWidget->set_labels (toleranceLabels);
 	
 	BinderSet binders;
@@ -2671,7 +2671,7 @@ public:
 	{
 		vertical_placer *placer = new vertical_placer;
 
-		placer->dual_add(new w_title("SETUP NETWORK GAME"), m_dialog);
+		placer->dual_add(new w_title(JP_TEXT("SETUP NETWORK GAME", "ネットワークゲーム設定")), m_dialog);
 		placer->add(new w_spacer(), true);
 
 		table_placer *table = new table_placer(2, 10);
@@ -2707,7 +2707,7 @@ public:
 		w_toggle* use_remote_hub_w = new w_toggle(true);
 
 		network_table->dual_add(use_remote_hub_w, m_dialog);
-		network_table->dual_add(use_remote_hub_w->label("Use Dedicated Server"), m_dialog);
+		network_table->dual_add(use_remote_hub_w->label(JP_TEXT("Use Dedicated Server", "専用サーバーを使用")), m_dialog);
 
 #ifdef HAVE_MINIUPNPC
 		w_toggle *use_upnp_w = new w_toggle (true);
@@ -2736,7 +2736,7 @@ public:
 
 		// Could eventually store this path in network_preferences somewhere, so to have separate map file
 		// prefs for single- and multi-player.
-		w_env_select* map_w = new w_env_select ("", "AVAILABLE MAPS", _typecode_scenario, &m_dialog);
+		w_env_select* map_w = new w_env_select ("", JP_TEXT("AVAILABLE MAPS", "利用可能なマップ"), _typecode_scenario, &m_dialog);
 		map_w->set_prefer_net(true);
 #ifndef MAC_APP_STORE
 		player_table->dual_add(map_w->label(JP_TEXT("Map", "マップ")), m_dialog);
@@ -2767,7 +2767,7 @@ public:
 		network_table->dual_add(use_netscript_w->label(JP_TEXT("Use Netscript", "ネットスクリプトを使用")), m_dialog);
 #endif
 
-		w_env_select* choose_script_w = new w_env_select ("", "AVAILABLE NETSCRIPTS", _typecode_netscript, &m_dialog);
+		w_env_select* choose_script_w = new w_env_select ("", JP_TEXT("AVAILABLE NETSCRIPTS", "利用可能なネットスクリプト"), _typecode_netscript, &m_dialog);
 		choose_script_w->set_prefer_net(true);
 #ifndef MAC_APP_STORE
 		network_table->add(new w_spacer(), true);

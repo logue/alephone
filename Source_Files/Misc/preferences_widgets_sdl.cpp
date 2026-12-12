@@ -106,9 +106,9 @@ static void add_workshop_items(std::vector<env_item>& items, Typecode type,
 
 static void add_workshop_items(std::vector<env_item>& items, Typecode type, bool prefer_net)
 {
-	static const char* solo = "Steam Workshop (Solo)";
-	static const char* net = "Steam Workshop (Net)";
-	static const char* both = "Steam Workshop";
+	static const char* solo = JP_TEXT("Steam Workshop (Solo)", "Steamワークショップ（ソロ）");
+	static const char* net = JP_TEXT("Steam Workshop (Net)", "Steamワークショップ（ネット）");
+	static const char* both = JP_TEXT("Steam Workshop", "Steamワークショップ");
 	switch (type)
 	{
 		case _typecode_scenario:
@@ -204,7 +204,7 @@ void w_env_select::select_item(dialog *parent)
 	auto load_other = false;
 	horizontal_placer* button_placer = new horizontal_placer;
 #ifndef MAC_APP_STORE
-	w_button* other_w = new w_button("LOAD OTHER", [&](void* p) { load_other = true; dialog_cancel(p); }, &d);
+	w_button* other_w = new w_button(JP_TEXT("LOAD OTHER", "ほかのファイルを開く"), [&](void* p) { load_other = true; dialog_cancel(p); }, &d);
 	button_placer->dual_add(other_w, d);
 #endif
 	button_placer->dual_add(new w_button(JP_TEXT("CANCEL", "キャンセル"), dialog_cancel, &d), d);
@@ -365,7 +365,7 @@ void w_plugins::draw_item(Plugins::iterator it, SDL_Surface* s, int16 x, int16 y
 	}
 	if (it->map_patches.size())
 	{
-		types += ", Map Patch";
+		types += JP_TEXT(", Map Patch", ", マップパッチ");
 	}
 	types.erase(0, 2);
 	right_text_width = text_width(types.c_str(), font, style | styleItalic);

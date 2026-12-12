@@ -716,7 +716,7 @@ somebody_save_full_auto(player_data* inWhoSaved, bool inOverwrite)
         }
         else
         {
-                screen_printf("%s has saved the game", inWhoSaved->name);
+                screen_printf(JP_TEXT("%s has saved the game", "%s がゲームを保存しました"), inWhoSaved->name);
         }
 }
 

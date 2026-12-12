@@ -181,11 +181,11 @@ void GlobalMetaserverChatNotificationAdapter::playersInRoomChanged(const std::ve
 	{
 		if (playerChanges[i].verb() == MetaserverClient::PlayersInRoom::kAdd)
 		{
-			receivedLocalMessage(playerChanges[i].name() + "|p has joined the room");
+			receivedLocalMessage(playerChanges[i].name() + JP_TEXT("|p has joined the room", "|p がルームに入室しました"));
 		}
 		else if (playerChanges[i].verb() == MetaserverClient::PlayersInRoom::kDelete)
 		{
-			receivedLocalMessage(playerChanges[i].name() + "|p has left the room");
+			receivedLocalMessage(playerChanges[i].name() + JP_TEXT("|p has left the room", "|p がルームから退室しました"));
 		}
 	}
 }
@@ -268,7 +268,7 @@ void GlobalMetaserverChatNotificationAdapter::roomDisconnected()
 {
 	ColoredChatEntry e;
 	e.type = ColoredChatEntry::LocalMessage;
-	e.message = "|iConnection to room lost.";
+	e.message = JP_TEXT("|iConnection to room lost.", "|iルームとの接続が切れました。");
 	
 	gMetaserverChatHistory.append(e);
 }

@@ -155,7 +155,7 @@ void alert_user(const char *message, short severity)
 				box_type = SDL_MESSAGEBOX_ERROR;
 				break;
 			case infoNoError:
-				title = "Information";
+				title = JP_TEXT("Information", "情報");
 				box_type = SDL_MESSAGEBOX_INFORMATION;
 				break;
 			case infoError:
@@ -175,7 +175,7 @@ void alert_user(const char *message, short severity)
 			box_button = JP_TEXT("QUIT", "終了");
 			break;
 		case infoNoError:
-			title = "INFORMATION";
+			title = JP_TEXT("INFORMATION", "情報");
 			box_button = "OK";
 			break;
 		case infoError:
@@ -236,7 +236,7 @@ void alert_user(short severity, short resid, short item, int error)
   char str[256];
   getcstr(str, resid, item);
   char msg[300];
-  sprintf(msg, "%s (error %d)", str, error);
+  sprintf(msg, JP_TEXT("%s (error %d)", "%s（エラー %d）"), str, error);
   if (severity == infoError) {
     logError("alert (ID=%hd): %s", error, str);
   } else if (severity == fatalError) {

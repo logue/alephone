@@ -931,7 +931,7 @@ w_entry_point_selector::validateEntryPoint() {
 
     if(mEntryPoints.size() <= 0) {
         mEntryPoint.level_number = NONE;
-        strncpy(mEntryPoint.level_name, "(no valid options)", 66);
+        strncpy(mEntryPoint.level_name, JP_TEXT("(no valid options)", "（有効な選択肢なし）"), 66);
         mCurrentIndex = NONE;
     }
     else {
@@ -966,7 +966,7 @@ w_entry_point_selector::gotSelected() {
         dialog theDialog;
 
 	vertical_placer *placer = new vertical_placer;
-        placer->dual_add(new w_title("SELECT LEVEL"), theDialog);
+        placer->dual_add(new w_title(JP_TEXT("SELECT LEVEL", "レベル選択")), theDialog);
 
 	placer->add(new w_spacer(), true);
 
@@ -980,7 +980,7 @@ w_entry_point_selector::gotSelected() {
 
         placer->add(new w_spacer(), true);
 
-        sprintf(temporary, "%zu %s levels available",
+        sprintf(temporary, JP_TEXT("%zu %s levels available", "%zu 個の %s 用レベルがあります"),
             mEntryPoints.size(),
             TS_GetCString(kNetworkGameTypesStringSetID, mGameType)
         );
@@ -988,7 +988,7 @@ w_entry_point_selector::gotSelected() {
 
         placer->add(new w_spacer(), true);
 
-        placer->dual_add(new w_button("CANCEL", dialog_cancel, &theDialog), theDialog);
+        placer->dual_add(new w_button(JP_TEXT("CANCEL", "キャンセル"), dialog_cancel, &theDialog), theDialog);
 
 	theDialog.set_widget_placer(placer);
 

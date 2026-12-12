@@ -304,7 +304,7 @@ void initialize_application(void)
 #ifdef HAVE_STEAM
 	if (!STEAMSHIM_init())
 	{
-		alert_user("You must launch the Steam version of Classic Marathon using the Classic Marathon Launcher.", fatalError);
+		alert_user(JP_TEXT("You must launch the Steam version of Classic Marathon using the Classic Marathon Launcher.", "Steam版のClassic Marathonは、Classic Marathon Launcherから起動してください。"), fatalError);
 		exit(1);
 	}
 
@@ -464,7 +464,7 @@ void initialize_application(void)
 
 	// Check for presence of strings
 	if (!TS_IsPresent(strERRORS) || !TS_IsPresent(strFILENAMES)) {
-		throw std::runtime_error("Can't find required text strings (missing MML?)");
+		throw std::runtime_error(JP_TEXT("Can't find required text strings (missing MML?)", "必要なテキスト文字列が見つかりません（MMLが不足していませんか？）"));
 	}
 	
 	// Check for presence of files (one last chance to change data_search_path)
@@ -562,7 +562,7 @@ void initialize_application(void)
 	if (TTF_Init() < 0)
 	{
 		std::ostringstream oss;
-		oss << "Couldn't initialize SDL_ttf (" << TTF_GetError() << ")";
+		oss << JP_TEXT("Couldn't initialize SDL_ttf (", "SDL_ttfを初期化できませんでした（") << TTF_GetError() << JP_TEXT(")", "）");
 
 		throw std::runtime_error(oss.str());
 	}
@@ -661,14 +661,14 @@ short get_level_number_from_user(void)
 
 	} else {
 		// no stringset or no strings in stringset - use default message
-		placer->dual_add(new w_static_text("Before proceeding any further, you"), d);
-		placer->dual_add(new w_static_text ("must take the oath of the vidmaster:"), d);
+		placer->dual_add(new w_static_text(JP_TEXT("Before proceeding any further, you", "先に進む前に、")), d);
+		placer->dual_add(new w_static_text (JP_TEXT("must take the oath of the vidmaster:", "ビッドマスターの誓いを立てなければならない：")), d);
 		placer->add(new w_spacer(), true);
 		placer->dual_add(new w_static_text(JP_TEXT("\xd2I pledge to punch all switches,", "『宣誓、")), d);
 		placer->dual_add(new w_static_text(JP_TEXT("to never shoot where I could use grenades,", "全てのスイッチを拳で殴ってオンにし、")), d);
 		placer->dual_add(new w_static_text(JP_TEXT("to admit the existence of no level", "グレネードを使える場所でも決して発射せず、")), d);
 		placer->dual_add(new w_static_text(JP_TEXT("except Total Carnage,", "最高難易度「虐殺」以外で遊ばず、")), d);
-		placer->dual_add(new w_static_text(JP_TEXT("to never use Caps Lock as my \xd4run\xd5 key,", "Caps Loockを「走る」キーとしては決して使わず、")), d);
+		placer->dual_add(new w_static_text(JP_TEXT("to never use Caps Lock as my \xd4run\xd5 key,", "Caps Lockを「走る」キーとしては決して使わず、")), d);
 		placer->dual_add(new w_static_text(JP_TEXT("and to never, ever, leave a single Bob alive.\xd3", "そして、一人残らずボブ市民を皆殺しにしまーす。』")), d);
 	}
 
