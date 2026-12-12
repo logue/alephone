@@ -53,6 +53,7 @@ int main(int argc, char** argv)
 		main_event_loop();
 	}
 	catch (std::exception& e) {
+		fprintf(stderr, "Unhandled exception: %s\n", e.what());
 		try
 		{
 			logFatal(JP_TEXT("Unhandled exception: %s", "捕捉されなかった例外が発生しました：%s"), e.what());

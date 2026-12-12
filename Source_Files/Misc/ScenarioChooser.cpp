@@ -119,12 +119,27 @@ bool ScenarioChooserScenario::load(const std::string& path)
 				continue;
 			}
 
+			// Read through OpenedFile rather than passing the path to
+			// read_xml: on Windows that opens a narrow (ANSI) path, which
+			// fails for UTF-8 paths with non-ASCII characters.
 			FileSpecifier mml = scripts + it->name;
-			boost::property_tree::ptree tree;
-			boost::property_tree::read_xml(mml.GetPath(), tree);
+			OpenedFile mml_file;
+			int32 length = 0;
+			if (!mml.Open(mml_file) || !mml_file.GetLength(length))
+			{
+				continue;
+			}
+			std::string contents(length, '\0');
+			if (length > 0 && !mml_file.Read(length, &contents[0]))
+			{
+				continue;
+			}
+			std::istringstream stream(contents);
 
 			try
 			{
+				boost::property_tree::ptree tree;
+				boost::property_tree::read_xml(stream, tree);
 				name = tree.get<std::string>("marathon.scenario.<xmlattr>.name");
 				break;
 			}
